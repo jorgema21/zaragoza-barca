@@ -1,0 +1,28 @@
+# R y RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# Node.js y Svelte
+node_modules/
+.svelte-kit/
+dist/
+build/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Photoshop
+*.psb
