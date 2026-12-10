@@ -118,6 +118,52 @@ stopifnot(
   all(control_marcadores$coincide)
 )
 
+goles <- goles |>
+  mutate(
+    desempate_orden = case_when(
+      id_partido == "5202" &
+        minuto_original == "22" &
+        equipo_beneficiado == "Barcelona" ~ 1L,
+      id_partido == "5202" &
+        minuto_original == "22" &
+        equipo_beneficiado == "Zaragoza" ~ 2L,
+      .default = 0L
+    )
+  ) |>
+  group_by(id_partido) |>
+  arrange(
+    minuto_base,
+    coalesce(minuto_anadido, 0L),
+    desempate_orden,
+    .by_group = TRUE
+  ) |>
+  mutate(
+    orden_gol = row_number(),
+    marcador_local = cumsum(equipo_beneficiado == local),
+    marcador_visitante = cumsum(equipo_beneficiado == visitante)
+  ) |>
+  ungroup() |>
+  select(-desempate_orden)
+
+control_secuencias <- goles |>
+  group_by(id_partido) |>
+  slice_tail(n = 1) |>
+  ungroup() |>
+  left_join(
+    partidos |>
+      select(id_partido, goles_local, goles_visitante),
+    by = "id_partido",
+    relationship = "one-to-one"
+  )
+
+stopifnot(
+  all(control_secuencias$marcador_local == control_secuencias$goles_local),
+  all(
+    control_secuencias$marcador_visitante ==
+      control_secuencias$goles_visitante
+  )
+)
+
 dir.create(
   "data/clean",
   recursive = TRUE,
