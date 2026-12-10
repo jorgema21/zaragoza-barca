@@ -1,6 +1,7 @@
 library(readr)
 library(dplyr)
 
+fecha_cruce_previsto <- as.Date("2026-12-15")
 
 partidos <- read_csv(
   "data/clean/partidos.csv",
@@ -22,59 +23,33 @@ balance_partidos <- partidos |>
     goles_barcelona = if_else(
       local == "Barcelona", goles_local, goles_visitante
     ),
+    diferencia_zaragoza = goles_zaragoza - goles_barcelona,
+    margen = abs(diferencia_zaragoza),
+    goles_totales = goles_zaragoza + goles_barcelona,
     resultado = case_when(
-      goles_zaragoza > goles_barcelona ~ "Victoria Zaragoza",
-      goles_zaragoza < goles_barcelona ~ "Victoria Barcelona",
-      goles_zaragoza == goles_barcelona ~ "Empate"
+      diferencia_zaragoza > 0 ~ "Victoria Zaragoza",
+      diferencia_zaragoza < 0 ~ "Victoria Barcelona",
+      diferencia_zaragoza == 0 ~ "Empate"
     )
-  )
-
+  ) |>
+  arrange(fecha)
 
 balance_general <- balance_partidos |>
   count(resultado, name = "partidos")
-
-print(balance_general)
-
 
 ultimos_16 <- balance_partidos |>
   arrange(desc(fecha)) |>
   slice_head(n = 16)
 
-print(
-  ultimos_16 |>
-    select(
-      fecha, competicion_normalizada,
-      local, goles_local, goles_visitante, visitante,
-      resultado
-    ),
-  n = Inf,
-  width = Inf
-)
-
-print(
-  ultimos_16 |>
-    count(resultado, name = "partidos")
-)
+balance_ultimos_16 <- ultimos_16 |>
+  count(resultado, name = "partidos")
 
 partidos_copa <- balance_partidos |>
   filter(competicion_normalizada == "Copa del Rey") |>
   arrange(desc(fecha))
 
-print(
-  partidos_copa |>
-    select(
-      fecha, competicion,
-      local, goles_local, goles_visitante, visitante,
-      resultado
-    ),
-  n = Inf,
-  width = Inf
-)
-
-print(
-  partidos_copa |>
-    count(resultado, name = "partidos")
-)
+balance_copa <- partidos_copa |>
+  count(resultado, name = "partidos")
 
 resumen_competiciones <- balance_partidos |>
   group_by(competicion_normalizada) |>
@@ -89,8 +64,6 @@ resumen_competiciones <- balance_partidos |>
   ) |>
   arrange(competicion_normalizada)
 
-print(resumen_competiciones, n = Inf, width = Inf)
-
 balance_decadas <- balance_partidos |>
   group_by(decada) |>
   summarise(
@@ -104,8 +77,6 @@ balance_decadas <- balance_partidos |>
   ) |>
   arrange(decada)
 
-print(balance_decadas, n = Inf, width = Inf)
-
 frecuencia_decadas_competicion <- balance_partidos |>
   count(
     decada,
@@ -113,8 +84,6 @@ frecuencia_decadas_competicion <- balance_partidos |>
     name = "partidos"
   ) |>
   arrange(decada, competicion_normalizada)
-
-print(frecuencia_decadas_competicion, n = Inf)
 
 balance_sesenta <- balance_partidos |>
   filter(decada == 1960) |>
@@ -127,27 +96,8 @@ balance_sesenta <- balance_partidos |>
     .groups = "drop"
   )
 
-print(balance_sesenta, n = Inf, width = Inf)
-
 partidos_por_diferencia <- balance_partidos |>
-  mutate(
-    diferencia_zaragoza = goles_zaragoza - goles_barcelona,
-    margen = abs(diferencia_zaragoza)
-  ) |>
   arrange(desc(margen), fecha)
-
-print(
-  partidos_por_diferencia |>
-    select(
-      fecha, competicion_normalizada,
-      local, goles_local, goles_visitante, visitante,
-      diferencia_zaragoza, margen
-    ) |>
-    slice_head(n = 10),
-  n = Inf,
-  width = Inf
-)
-
 
 mayores_victorias <- partidos_por_diferencia |>
   filter(resultado != "Empate") |>
@@ -160,6 +110,163 @@ mayores_victorias <- partidos_por_diferencia |>
   ungroup() |>
   arrange(resultado, fecha)
 
+distribucion_diferencias <- balance_partidos |>
+  count(diferencia_zaragoza, name = "partidos") |>
+  arrange(diferencia_zaragoza)
+
+partidos_por_goles <- balance_partidos |>
+  arrange(desc(goles_totales), fecha)
+
+partidos_mas_goles <- partidos_por_goles |>
+  slice_max(
+    order_by = goles_totales,
+    n = 5,
+    with_ties = TRUE
+  ) |>
+  arrange(desc(goles_totales), fecha)
+
+intervalos_partidos <- balance_partidos |>
+  mutate(
+    fecha_anterior = lag(fecha),
+    dias_sin_cruce = as.integer(fecha - fecha_anterior)
+  ) |>
+  filter(!is.na(fecha_anterior)) |>
+  arrange(desc(dias_sin_cruce))
+
+intervalo_reencuentro <- tibble(
+  ultimo_cruce = max(balance_partidos$fecha),
+  cruce_previsto = fecha_cruce_previsto,
+  dias_entre_fechas = as.integer(
+    fecha_cruce_previsto - max(balance_partidos$fecha)
+  )
+)
+
+secuencias_resultados <- balance_partidos |>
+  mutate(
+    nueva_racha = coalesce(
+      resultado != lag(resultado),
+      TRUE
+    ),
+    id_racha = cumsum(nueva_racha)
+  )
+
+rachas_victorias <- secuencias_resultados |>
+  group_by(id_racha, resultado) |>
+  summarise(
+    partidos = n(),
+    inicio = min(fecha),
+    fin = max(fecha),
+    .groups = "drop"
+  ) |>
+  filter(resultado != "Empate") |>
+  group_by(resultado) |>
+  slice_max(
+    order_by = partidos,
+    n = 1,
+    with_ties = TRUE
+  ) |>
+  ungroup()
+
+detalle_racha_zaragoza <- secuencias_resultados |>
+  semi_join(
+    rachas_victorias |>
+      filter(resultado == "Victoria Zaragoza"),
+    by = c("id_racha", "resultado")
+  ) |>
+  arrange(fecha)
+
+resultados_por_equipo <- bind_rows(
+  balance_partidos |>
+    transmute(
+      id_partido,
+      fecha,
+      equipo = "Zaragoza",
+      victoria = resultado == "Victoria Zaragoza",
+      empate = resultado == "Empate",
+      derrota = resultado == "Victoria Barcelona"
+    ),
+  balance_partidos |>
+    transmute(
+      id_partido,
+      fecha,
+      equipo = "Barcelona",
+      victoria = resultado == "Victoria Barcelona",
+      empate = resultado == "Empate",
+      derrota = resultado == "Victoria Zaragoza"
+    )
+)
+
+rachas_sin_perder <- resultados_por_equipo |>
+  arrange(equipo, fecha) |>
+  group_by(equipo) |>
+  mutate(id_racha = cumsum(derrota)) |>
+  ungroup() |>
+  filter(!derrota) |>
+  group_by(equipo, id_racha) |>
+  summarise(
+    partidos = n(),
+    victorias = sum(victoria),
+    empates = sum(empate),
+    inicio = min(fecha),
+    fin = max(fecha),
+    .groups = "drop"
+  ) |>
+  group_by(equipo) |>
+  slice_max(
+    order_by = partidos,
+    n = 1,
+    with_ties = TRUE
+  ) |>
+  ungroup()
+
+print(balance_general)
+
+print(
+  ultimos_16 |>
+    select(
+      fecha, competicion_normalizada,
+      local, goles_local, goles_visitante, visitante,
+      resultado
+    ),
+  n = Inf,
+  width = Inf
+)
+
+print(balance_ultimos_16)
+
+print(
+  partidos_copa |>
+    select(
+      fecha, competicion,
+      local, goles_local, goles_visitante, visitante,
+      resultado
+    ),
+  n = Inf,
+  width = Inf
+)
+
+print(balance_copa)
+
+print(resumen_competiciones, n = Inf, width = Inf)
+
+print(balance_decadas, n = Inf, width = Inf)
+
+print(frecuencia_decadas_competicion, n = Inf)
+
+print(balance_sesenta, n = Inf, width = Inf)
+
+print(
+  partidos_por_diferencia |>
+    slice_head(n = 10) |>
+    select(
+      fecha, competicion_normalizada,
+      local, goles_local, goles_visitante, visitante,
+      diferencia_zaragoza, margen
+    ),
+  n = Inf,
+  width = Inf
+)
+
 print(
   mayores_victorias |>
     select(
@@ -171,33 +278,40 @@ print(
   width = Inf
 )
 
-
-distribucion_diferencias <- partidos_por_diferencia |>
-  count(diferencia_zaragoza, name = "partidos") |>
-  arrange(diferencia_zaragoza)
-
 print(distribucion_diferencias, n = Inf)
 
-
-partidos_por_goles <- balance_partidos |>
-  mutate(
-    goles_totales = goles_zaragoza + goles_barcelona
-  ) |>
-  arrange(desc(goles_totales), fecha)
-
 print(
-  partidos_por_goles |>
+  partidos_mas_goles |>
     select(
       fecha, competicion_normalizada,
       local, goles_local, goles_visitante, visitante,
       goles_totales
-    ) |>
-    slice_max(
-      order_by = goles_totales,
-      n = 5,
-      with_ties = TRUE
-    ) |>
-    arrange(desc(goles_totales), fecha),
+    ),
   n = Inf,
   width = Inf
 )
+
+print(
+  intervalos_partidos |>
+    slice_head(n = 5) |>
+    select(fecha_anterior, fecha, dias_sin_cruce),
+  n = Inf,
+  width = Inf
+)
+
+print(intervalo_reencuentro, width = Inf)
+
+print(rachas_victorias, n = Inf, width = Inf)
+
+print(
+  detalle_racha_zaragoza |>
+    select(
+      fecha, competicion_normalizada,
+      local, goles_local, goles_visitante, visitante,
+      resultado
+    ),
+  n = Inf,
+  width = Inf
+)
+
+print(rachas_sin_perder, n = Inf, width = Inf)
