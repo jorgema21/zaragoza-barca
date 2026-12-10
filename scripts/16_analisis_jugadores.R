@@ -16,7 +16,8 @@ goles <- read_csv(
   col_types = cols(
     .default = col_character(),
     es_penalti = col_logical(),
-    es_propia_puerta = col_logical()
+    es_propia_puerta = col_logical(),
+    orden_gol = col_integer()
   )
 )
 
