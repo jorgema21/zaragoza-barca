@@ -74,3 +74,55 @@ stopifnot(
 )
 
 message("Control superado: los 144 marcadores coinciden.")
+
+
+
+alineaciones_raw <- read_csv(
+  "data/raw/alineaciones.csv",
+  col_types = cols(.default = col_character())
+)
+
+entrenadores_raw <- read_csv(
+  "data/raw/entrenadores.csv",
+  col_types = cols(.default = col_character())
+)
+
+equipos_esperados <- bind_rows(
+  partidos |>
+    transmute(url_partido, equipo = local),
+  partidos |>
+    transmute(url_partido, equipo = visitante)
+)
+
+control_alineaciones <- equipos_esperados |>
+  left_join(
+    alineaciones_raw |>
+      filter(rol == "titular") |>
+      count(url_partido, equipo),
+    by = c("url_partido", "equipo")
+  )
+
+control_entrenadores <- equipos_esperados |>
+  left_join(
+    entrenadores_raw |>
+      count(url_partido, equipo),
+    by = c("url_partido", "equipo")
+  )
+
+stopifnot(
+  !anyNA(alineaciones_raw$id_jugador),
+  !anyNA(entrenadores_raw$id_entrenador),
+  nrow(alineaciones_raw) ==
+    n_distinct(
+      alineaciones_raw$id_partido,
+      alineaciones_raw$equipo,
+      alineaciones_raw$id_jugador
+    ),
+  nrow(control_alineaciones) == 288,
+  all(control_alineaciones$n == 11),
+  nrow(entrenadores_raw) == 288,
+  nrow(control_entrenadores) == 288,
+  all(control_entrenadores$n == 1)
+)
+
+message("Control superado: alineaciones y entrenadores de los 144 partidos.")
