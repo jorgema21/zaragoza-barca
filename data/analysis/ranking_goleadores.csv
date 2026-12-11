@@ -1,0 +1,211 @@
+equipo_autor,id_jugador,nombres_fuente,goles,partidos_con_gol,goles_penalti
+Barcelona,1753,Messi,14,8,1
+Barcelona,8390,César,10,5,0
+Barcelona,34,Begiristain,9,5,0
+Barcelona,3936,Rexach,9,8,1
+Barcelona,2398,Koeman,8,6,5
+Barcelona,2399,Ronaldinho,7,6,5
+Barcelona,2614,Rivaldo,7,4,0
+Barcelona,8231,Luis Suárez,7,4,1
+Barcelona,9633,Basora,7,4,0
+Barcelona,3934,Asensi,6,4,0
+Barcelona,5961,Fusté,6,5,0
+Barcelona,7444,Kubala,6,4,2
+Barcelona,1037,Stoichkov,5,3,1
+Barcelona,1213,Saviola,5,5,0
+Barcelona,2400,Ronaldo,5,2,1
+Barcelona,10478,Martín,4,3,0
+Barcelona,2444,Eto'o,4,3,0
+Barcelona,2915,Lineker,4,3,2
+Barcelona,316,Schuster,4,4,0
+Barcelona,3213,Archibald,4,3,0
+Barcelona,4015,Keita,4,2,0
+Barcelona,5053,Marcial,4,3,0
+Barcelona,5749,Pujol,4,2,0
+Barcelona,7874,Eulogio Martínez,4,3,0
+Barcelona,7889,Kocsis,4,4,0
+Barcelona,8019,Evaristo,4,2,0
+Barcelona,8343,Mendonça,4,2,0
+Barcelona,1001,Amor,3,3,0
+Barcelona,1029,Larsson,3,3,0
+Barcelona,10386,Bravo,3,2,0
+Barcelona,12399,Ibrahimović,3,2,1
+Barcelona,1517,Bakero,3,3,0
+Barcelona,1803,Figo,3,3,0
+Barcelona,1966,Laudrup,3,3,0
+Barcelona,2193,Kluivert,3,2,0
+Barcelona,2347,Robert,3,3,1
+Barcelona,2650,Xavi,3,3,0
+Barcelona,2914,Carrasco,3,3,0
+Barcelona,3268,Quini,3,3,1
+Barcelona,3935,Krankl,3,2,0
+Barcelona,5160,Neeskens,3,2,1
+Barcelona,5941,Zaldúa,3,3,0
+Barcelona,7142,Pereda,3,3,0
+Barcelona,7913,Tejada,3,3,0
+Barcelona,9640,Manchón,3,2,0
+Barcelona,9659,Moreno,3,1,0
+Barcelona,10065,Aldecoa,2,2,0
+Barcelona,10429,Herrerita,2,1,0
+Barcelona,10548,Escolà,2,1,2
+Barcelona,10549,Valle,2,2,0
+Barcelona,1141,De la Peña,2,1,0
+Barcelona,159,Iniesta,2,2,0
+Barcelona,1711,Julio Salinas,2,2,0
+Barcelona,1799,Luis Enrique,2,2,0
+Barcelona,2272,Márquez,2,2,0
+Barcelona,2394,Romário,2,1,0
+Barcelona,300494,Tello,2,1,0
+Barcelona,350,Puyol,2,2,0
+Barcelona,3843,Simonsen,2,2,0
+Barcelona,3888,Juan Carlos,2,1,0
+Barcelona,5417,Zabalza,2,2,0
+Barcelona,5418,Alfonseda,2,1,0
+Barcelona,5427,Rifé,2,2,0
+Barcelona,5849,Vicente,2,2,0
+Barcelona,5960,Eladio,2,2,0
+Barcelona,7150,Zaballa,2,2,0
+Barcelona,7487,Cayetano Ré,2,2,0
+Barcelona,8096,Villaverde,2,2,0
+Barcelona,8378,Seminario,2,2,0
+Barcelona,9497,Vila,2,1,0
+Barcelona,966,Giovanni,2,2,0
+Barcelona,10507,Emilín,1,1,0
+Barcelona,10765,Llácer,1,1,0
+Barcelona,11167,Vergara,1,1,0
+Barcelona,1293,Jordi Cruyff,1,1,0
+Barcelona,1403,Martín Domínguez,1,1,0
+Barcelona,1552,Alexanco,1,1,0
+Barcelona,1770,Giuly,1,1,0
+Barcelona,1787,Milla,1,1,0
+Barcelona,18000,Song,1,1,0
+Barcelona,1805,Luis García,1,1,0
+Barcelona,1867,Overmars,1,1,0
+Barcelona,1964,Kodro,1,1,0
+Barcelona,2132,Òscar,1,1,0
+Barcelona,2247,Cocu,1,1,0
+Barcelona,2481,Sergi,1,1,0
+Barcelona,2561,Urbano,1,1,0
+Barcelona,2702,Esteban Vigo,1,1,0
+Barcelona,2933,Pichi Alonso,1,1,0
+Barcelona,2937,Calderé,1,1,0
+Barcelona,2950,Clos,1,1,0
+Barcelona,3012,Amarilla,1,1,0
+Barcelona,3374,Morán,1,1,0
+Barcelona,3449,Bueno,1,1,0
+Barcelona,3453,Lobo,1,1,1
+Barcelona,3654,Zuviría,1,1,0
+Barcelona,3703,Olmo,1,1,0
+Barcelona,4095,Henry,1,1,0
+Barcelona,4097,Pedro,1,1,0
+Barcelona,486,Dani,1,1,0
+Barcelona,5,Abelardo,1,1,0
+Barcelona,5085,Heredia,1,1,0
+Barcelona,5101,Clares,1,1,0
+Barcelona,5159,De la Cruz,1,1,0
+Barcelona,5282,Cruyff,1,1,0
+Barcelona,554,Villa,1,1,0
+Barcelona,5662,Martí Filosia,1,1,0
+Barcelona,685,Quique Estebaranz,1,1,0
+Barcelona,709,Eusebio,1,1,0
+Barcelona,7819,Gracia,1,1,0
+Barcelona,7821,Vergés,1,1,0
+Barcelona,7914,Bosch,1,1,0
+Barcelona,7965,Gensana,1,1,0
+Barcelona,7966,Segarra,1,1,0
+Barcelona,8119,Sampedro,1,1,0
+Barcelona,8169,Czibor,1,1,0
+Barcelona,8452,Thiago Alcántara,1,1,0
+Barcelona,943,Gerard,1,1,0
+Barcelona,944,Piqué,1,1,0
+Barcelona,960,Popescu,1,1,1
+Barcelona,967,Van Bronckhorst,1,1,0
+Zaragoza,7999,Murillo,9,8,1
+Zaragoza,8322,Marcelino,8,7,0
+Zaragoza,815,Higuera,7,5,0
+Zaragoza,1634,Esnáider,6,4,0
+Zaragoza,5856,Villa,6,6,0
+Zaragoza,7662,Canario,6,5,0
+Zaragoza,3736,Diarte,5,3,0
+Zaragoza,1985,Pardeza,4,4,1
+Zaragoza,2737,Señor,4,4,2
+Zaragoza,589,Diego Milito,4,3,1
+Zaragoza,7737,Isasi,4,3,0
+Zaragoza,8202,Wilson,4,3,0
+Zaragoza,1008,Poyet,3,3,0
+Zaragoza,138,Garitano,3,2,1
+Zaragoza,2434,Milošević,3,2,0
+Zaragoza,3241,Valdano,3,3,0
+Zaragoza,10959,Ruiz,2,1,0
+Zaragoza,1440,José Ignacio,2,2,0
+Zaragoza,2201,Jamelli,2,2,0
+Zaragoza,2419,Rubén Sosa,2,2,0
+Zaragoza,2450,Aragón,2,2,0
+Zaragoza,2933,Pichi Alonso,2,2,0
+Zaragoza,3012,Amarilla,2,2,0
+Zaragoza,3494,Šurjak,2,1,0
+Zaragoza,5166,Arrúa,2,2,0
+Zaragoza,5368,García Castany,2,1,1
+Zaragoza,5373,Planas II,2,2,0
+Zaragoza,554,Villa,2,2,1
+Zaragoza,6051,Santos,2,2,0
+Zaragoza,6359,Adrián Colunga,2,1,0
+Zaragoza,711,Ewerthon,2,1,0
+Zaragoza,7613,Reija,2,2,0
+Zaragoza,919,Milito,2,2,0
+Zaragoza,10004,Mariano,1,1,0
+Zaragoza,10009,Zubeldia,1,1,0
+Zaragoza,1010,Gustavo López,1,1,0
+Zaragoza,10113,Sárosi,1,1,0
+Zaragoza,10419,Antón,1,1,0
+Zaragoza,10613,Deva,1,1,1
+Zaragoza,10799,Rey,1,1,1
+Zaragoza,10961,Sauer II,1,1,0
+Zaragoza,11215,Doro,1,1,0
+Zaragoza,11218,Primo,1,1,0
+Zaragoza,1336,Yordi,1,1,0
+Zaragoza,1339,Jorge López,1,1,0
+Zaragoza,1417,Gay,1,1,0
+Zaragoza,1500,Mejías,1,1,0
+Zaragoza,1639,Juanito,1,1,1
+Zaragoza,168,Geli,1,1,0
+Zaragoza,1768,Galletti,1,1,0
+Zaragoza,1882,Lanna,1,1,0
+Zaragoza,2069,Sirakov,1,1,0
+Zaragoza,2139,Óscar,1,1,0
+Zaragoza,2325,Oliveira,1,1,0
+Zaragoza,2412,Cani,1,1,0
+Zaragoza,2591,Víctor Muñoz,1,1,0
+Zaragoza,2884,Pineda,1,1,0
+Zaragoza,2944,Yáñez,1,1,0
+Zaragoza,3391,Pérez Aguerri,1,1,0
+Zaragoza,370,Aranda,1,1,0
+Zaragoza,382,Diogo,1,1,0
+Zaragoza,3954,Trobbiani,1,1,0
+Zaragoza,5094,Lasa,1,1,0
+Zaragoza,5374,Porta,1,1,0
+Zaragoza,5377,Rubial,1,1,0
+Zaragoza,5378,Violeta,1,1,0
+Zaragoza,5765,Oliveros,1,1,0
+Zaragoza,5835,Quirós,1,1,0
+Zaragoza,6048,Martín,1,1,0
+Zaragoza,6050,Pepe Juan,1,1,0
+Zaragoza,63,Belsué,1,1,0
+Zaragoza,76,Zapater,1,1,0
+Zaragoza,7611,Lapetra,1,1,0
+Zaragoza,7682,Endériz,1,1,0
+Zaragoza,773,Soriano,1,1,0
+Zaragoza,7738,Pepín,1,1,0
+Zaragoza,781,Cáceres,1,1,0
+Zaragoza,7838,Duca,1,1,1
+Zaragoza,798,Montañés,1,1,0
+Zaragoza,8378,Seminario,1,1,0
+Zaragoza,944,Piqué,1,1,0
+Zaragoza,9484,Csabai,1,1,0
+Zaragoza,9485,Domingo,1,1,0
+Zaragoza,9489,Rubio,1,1,0
+Zaragoza,9490,Serer,1,1,0
+Zaragoza,9553,Manolín,1,1,0
+Zaragoza,9658,Lara,1,1,0
+Zaragoza,9836,Belló,1,1,0
+Zaragoza,9950,Daví,1,1,0
