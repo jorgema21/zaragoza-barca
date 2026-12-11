@@ -161,3 +161,36 @@ comparacion_goleadora <- clasificaciones |>
   )
 
 print(comparacion_goleadora, n = Inf, width = Inf)
+
+dir.create(
+  "data/analysis",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+tablas_exportar <- list(
+  resumen_actualidad = resumen_actualidad,
+  ultimos_cinco = ultimos_cinco,
+  resumen_ultimos_cinco = resumen_ultimos_cinco,
+  comparacion_goleadora = comparacion_goleadora
+)
+
+for (nombre in names(tablas_exportar)) {
+  write_csv(
+    tablas_exportar[[nombre]],
+    file.path(
+      "data/analysis",
+      paste0(nombre, ".csv")
+    )
+  )
+}
+
+tibble(
+  tabla = names(tablas_exportar),
+  filas = vapply(
+    tablas_exportar,
+    nrow,
+    integer(1)
+  )
+) |>
+  print(n = Inf)
