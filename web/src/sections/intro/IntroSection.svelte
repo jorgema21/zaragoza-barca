@@ -4,6 +4,7 @@
   import zaragozaCrest from "../../assets/crests/real-zaragoza.svg";
   import { introCopy } from "./copy";
   import { startIntroTiming } from "./timing";
+  import { untrack } from "svelte";
 
   let {
     language,
@@ -23,7 +24,7 @@
 
   $effect(() =>
     startIntroTiming({
-      valueCount: copy.elapsedValues.length,
+      valueCount: untrack(() => copy.elapsedValues.length),
       onValueChange: (index) => {
         elapsedIndex = index;
       },

@@ -42,3 +42,9 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# CSV locales del análisis
+/data/raw/candidatos_activos.csv
+/data/raw/clasificaciones_actuales.csv
+/data/raw/registro_jugadores.csv
+/data/raw/trayectorias_jugadores.csv

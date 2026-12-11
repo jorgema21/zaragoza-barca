@@ -14,9 +14,8 @@
   grid-row: var(--row-start, auto) / span var(--row-span, 1);
 }
 
-.grid-full {
-  --column-start: 1;
-  --column-end: -1;
+.grid-item.grid-full {
+  grid-column: 1 / -1;
 }
 
 @media (min-width: 64rem) {
