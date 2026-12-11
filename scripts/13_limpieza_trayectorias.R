@@ -38,16 +38,6 @@ stopifnot(
   all(trayectorias$posicion >= 1L)
 )
 
-trayectorias |>
-  group_by(equipo) |>
-  summarise(
-    temporadas = n(),
-    primera = min(temporada),
-    ultima = max(temporada),
-    .groups = "drop"
-  ) |>
-  print()
-
 control_temporadas <- trayectorias |>
   group_by(id_equipo) |>
   summarise(

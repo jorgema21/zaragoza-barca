@@ -1,16 +1,6 @@
 library(readr)
 library(dplyr)
 
-partidos <- read_csv(
-  "data/clean/partidos.csv",
-  col_types = cols(
-    .default = col_character(),
-    fecha = col_date(),
-    goles_local = col_integer(),
-    goles_visitante = col_integer()
-  )
-)
-
 goles <- read_csv(
   "data/clean/goles.csv",
   col_types = cols(
@@ -46,7 +36,6 @@ top_goleadores <- ranking_goleadores |>
   ungroup() |>
   arrange(equipo_autor, desc(goles), id_jugador)
 
-print(top_goleadores, n = Inf, width = Inf)
 
 participaciones <- read_csv(
   "data/clean/participaciones.csv",
@@ -79,7 +68,6 @@ top_participaciones <- ranking_participaciones |>
   ungroup() |>
   arrange(equipo, desc(partidos_jugados), id_jugador)
 
-print(top_participaciones, n = Inf, width = Inf)
 
 participantes_ambos <- participaciones |>
   filter(jugo) |>
@@ -96,8 +84,6 @@ participantes_ambos <- participaciones |>
     .groups = "drop"
   ) |>
   arrange(id_jugador, equipo)
-
-print(participantes_ambos, n = Inf, width = Inf)
 
 
 resumen_participantes_ambos <- participantes_ambos |>
@@ -118,38 +104,11 @@ resumen_participantes_ambos <- participantes_ambos |>
   ) |>
   arrange(desc(partidos_totales), id_jugador)
 
-print(resumen_participantes_ambos, n = Inf, width = Inf)
-
-
 goleadores_ambos <- ranking_goleadores |>
   group_by(id_jugador) |>
   filter(n_distinct(equipo_autor) == 2) |>
   ungroup() |>
   arrange(id_jugador, equipo_autor)
-
-print(goleadores_ambos, n = Inf, width = Inf)
-
-
-goles_con_ambos <- goles |>
-  filter(!es_propia_puerta) |>
-  semi_join(
-    goleadores_ambos |> distinct(id_jugador),
-    by = "id_jugador"
-  ) |>
-  left_join(
-    partidos |>
-      select(id_partido, fecha, competicion_normalizada),
-    by = "id_partido",
-    relationship = "many-to-one"
-  ) |>
-  arrange(id_jugador, fecha, orden_gol) |>
-  select(
-    id_jugador, jugador_original, equipo_autor,
-    fecha, competicion_normalizada,
-    local, visitante, minuto_original
-  )
-
-print(goles_con_ambos, n = Inf, width = Inf)
 
 jugadores_para_rotular <- bind_rows(
   top_goleadores |>

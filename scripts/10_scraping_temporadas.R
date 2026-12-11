@@ -51,7 +51,8 @@ extraer_temporada <- function(url, competicion) {
 temporadas_partidos <- map2(
   partidos_raw$url_partido,
   partidos_raw$competicion,
-  extraer_temporada
+  extraer_temporada,
+  .progress = TRUE
 ) |>
   list_rbind()
 
@@ -65,9 +66,3 @@ write_csv(
   temporadas_partidos,
   "data/raw/temporadas_partidos.csv"
 )
-
-temporadas_partidos |>
-  slice_head(n = 6) |>
-  print(width = Inf)
-
-print(nrow(temporadas_partidos))

@@ -2,6 +2,7 @@ library(rvest)
 library(dplyr)
 library(stringr)
 library(readr)
+library(purrr)
 
 trayectorias <- read_csv(
   "data/clean/trayectorias.csv",
@@ -81,7 +82,6 @@ stopifnot(!anyNA(entradas$url_temporada))
 cache_clasificaciones <- new.env(parent = emptyenv())
 
 extraer_participantes <- function(fila) {
-  message(fila$equipo, " · ", fila$temporada)
   
   enlaces <- leer_pagina(fila$url_temporada) |>
     html_elements("a") |>
@@ -176,11 +176,14 @@ extraer_participantes <- function(fila) {
   )
 }
 
-participantes <- bind_rows(
-  lapply(seq_len(nrow(entradas)), function(i) {
+participantes <- map(
+  seq_len(nrow(entradas)),
+  function(i) {
     extraer_participantes(entradas[i, ])
-  })
-)
+  },
+  .progress = TRUE
+) |>
+  list_rbind()
 
 stopifnot(
   nrow(participantes) == 28L,
@@ -190,7 +193,6 @@ stopifnot(
   all(participantes$posicion <= participantes$participantes)
 )
 
-print(participantes, n = Inf, width = Inf)
 
 dir.create(
   "data/raw",

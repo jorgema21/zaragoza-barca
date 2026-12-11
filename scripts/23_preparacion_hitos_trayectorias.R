@@ -335,7 +335,3 @@ write_csv(
   hitos_trayectorias,
   "data/manual/hitos_trayectorias.csv"
 )
-
-hitos_trayectorias |>
-  count(grupo_hito, uso_previsto) |>
-  print(n = Inf, width = Inf)

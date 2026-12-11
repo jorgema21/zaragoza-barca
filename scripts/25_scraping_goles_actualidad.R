@@ -285,21 +285,3 @@ write_csv(
   goles_actualidad,
   "data/raw/goles_actualidad_bdfutbol.csv"
 )
-
-control |>
-  summarise(
-    fichas = n(),
-    marcadores_correctos = sum(coincide)
-  ) |>
-  print()
-
-goles_actualidad |>
-  count(codigo, name = "goles") |>
-  print(n = Inf)
-
-pendientes |>
-  select(
-    equipo, fecha, local, visitante,
-    goles_local, goles_visitante
-  ) |>
-  print(n = Inf, width = Inf)

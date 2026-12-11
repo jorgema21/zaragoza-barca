@@ -239,16 +239,3 @@ write_csv(
   desglose,
   "data/analysis/goleadores_actualidad_competiciones.csv"
 )
-
-control_clubes |>
-  summarise(
-    partidos = n(),
-    marcadores_correctos = sum(coincide)
-  ) |>
-  print()
-
-print(
-  top_goleadores_actualidad,
-  n = Inf,
-  width = Inf
-)

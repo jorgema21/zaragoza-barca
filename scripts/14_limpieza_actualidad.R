@@ -54,9 +54,6 @@ actualidad <- actualidad |>
   ) |>
   arrange(equipo, fecha)
 
-actualidad |>
-  count(equipo, origen) |>
-  print()
 
 duplicados_actualidad <- actualidad |>
   group_by(equipo, fecha, local, visitante) |>
@@ -69,8 +66,6 @@ duplicados_actualidad <- actualidad |>
     .groups = "drop"
   ) |>
   filter(registros > 1)
-
-print(duplicados_actualidad, n = 10)
 
 stopifnot(
   all(duplicados_actualidad$marcadores_distintos == 1L)
@@ -91,17 +86,6 @@ actualidad <- actualidad |>
     goles_contra = if_else(es_local, goles_visitante, goles_local)
   ) |>
   arrange(equipo, fecha)
-
-actualidad |>
-  group_by(equipo) |>
-  summarise(
-    partidos = n(),
-    goles_favor = sum(goles_favor),
-    goles_contra = sum(goles_contra),
-    ultimo_partido = max(fecha),
-    .groups = "drop"
-  ) |>
-  print()
 
 actualidad <- actualidad |>
   mutate(
@@ -132,7 +116,3 @@ write_csv(
   actualidad,
   "data/clean/actualidad.csv"
 )
-
-actualidad |>
-  count(equipo, resultado) |>
-  print()

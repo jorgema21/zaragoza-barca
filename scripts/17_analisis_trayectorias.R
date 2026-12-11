@@ -104,14 +104,24 @@ cruces_distinta_categoria <- comparacion_categorias |>
     liga_zaragoza, liga_barcelona
   )
 
-categorias_actuales <- historial_categorias |>
-  filter(Temporada == "2026-27") |>
-  arrange(equipo)
+dir.create(
+  "data/analysis",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
 
-print(resumen_trayectorias, n = Inf, width = Inf)
+tablas_exportar <- list(
+  resumen_trayectorias = resumen_trayectorias,
+  cambios_categoria = cambios_categoria,
+  cruces_distinta_categoria = cruces_distinta_categoria
+)
 
-print(cambios_categoria, n = Inf, width = Inf)
-
-print(cruces_distinta_categoria, n = Inf, width = Inf)
-
-print(categorias_actuales, n = Inf, width = Inf)
+for (nombre in names(tablas_exportar)) {
+  write_csv(
+    tablas_exportar[[nombre]],
+    file.path(
+      "data/analysis",
+      paste0(nombre, ".csv")
+    )
+  )
+}

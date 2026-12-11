@@ -38,7 +38,6 @@ resumen_actualidad <- actualidad |>
   ) |>
   arrange(equipo, competicion_normalizada)
 
-print(resumen_actualidad, n = Inf, width = Inf)
 
 ultimos_cinco <- actualidad |>
   group_by(equipo) |>
@@ -49,17 +48,6 @@ ultimos_cinco <- actualidad |>
   ) |>
   ungroup() |>
   arrange(equipo, fecha)
-
-print(
-  ultimos_cinco |>
-    select(
-      equipo, fecha, competicion_normalizada,
-      es_local, rival, goles_favor, goles_contra,
-      resultado
-    ),
-  n = Inf,
-  width = Inf
-)
 
 
 resumen_ultimos_cinco <- ultimos_cinco |>
@@ -74,8 +62,6 @@ resumen_ultimos_cinco <- ultimos_cinco |>
     goles_contra = sum(goles_contra),
     .groups = "drop"
   )
-
-print(resumen_ultimos_cinco, n = Inf, width = Inf)
 
 clasificaciones <- read_csv(
   "data/raw/clasificaciones_actuales.csv",
@@ -160,8 +146,6 @@ comparacion_goleadora <- clasificaciones |>
     )
   )
 
-print(comparacion_goleadora, n = Inf, width = Inf)
-
 dir.create(
   "data/analysis",
   recursive = TRUE,
@@ -184,13 +168,3 @@ for (nombre in names(tablas_exportar)) {
     )
   )
 }
-
-tibble(
-  tabla = names(tablas_exportar),
-  filas = vapply(
-    tablas_exportar,
-    nrow,
-    integer(1)
-  )
-) |>
-  print(n = Inf)

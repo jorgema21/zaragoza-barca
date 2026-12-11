@@ -111,10 +111,3 @@ write_csv(
   clasificaciones_actuales,
   "data/raw/clasificaciones_actuales.csv"
 )
-
-print(
-  clasificaciones_actuales |>
-    filter(equipo == club_referencia),
-  n = Inf,
-  width = Inf
-)

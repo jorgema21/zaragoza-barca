@@ -179,12 +179,3 @@ write_csv(
   partidos_por_racha,
   "data/analysis/partidos_por_racha.csv"
 )
-
-print(
-  rachas |>
-    select(equipo, tipo, partidos, inicio, fin),
-  n = Inf,
-  width = Inf
-)
-
-print(decadas, n = Inf)

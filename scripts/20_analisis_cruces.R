@@ -80,12 +80,6 @@ finales_directas <- resumen_cruces |>
     ganador_cruce
   )
 
-print(resumen_cruces, n = Inf, width = Inf)
-
-print(balance_cruces, n = Inf, width = Inf)
-
-print(finales_directas, n = Inf, width = Inf)
-
 
 claves_cruce <- c(
   "temporada",
@@ -153,13 +147,3 @@ for (nombre in names(tablas_exportar)) {
     )
   )
 }
-
-tibble(
-  tabla = names(tablas_exportar),
-  filas = vapply(
-    tablas_exportar,
-    nrow,
-    integer(1)
-  )
-) |>
-  print(n = Inf)

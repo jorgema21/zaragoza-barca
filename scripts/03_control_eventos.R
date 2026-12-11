@@ -11,12 +11,23 @@ eventos_raw <- read_csv(
   col_types = cols(.default = col_character())
 )
 
+alineaciones_raw <- read_csv(
+  "data/raw/alineaciones.csv",
+  col_types = cols(.default = col_character())
+)
+
+entrenadores_raw <- read_csv(
+  "data/raw/entrenadores.csv",
+  col_types = cols(.default = col_character())
+)
+
 goles_comprobacion <- eventos_raw |>
   filter(codigo %in% c("G", "GP", "GPP")) |>
   left_join(
     partidos |>
       select(url_partido, local, visitante),
-    by = "url_partido"
+    by = "url_partido",
+    relationship = "many-to-one"
   ) |>
   mutate(
     equipo_beneficiado = case_when(
@@ -40,7 +51,11 @@ marcadores_extraidos <- goles_comprobacion |>
   )
 
 control_goles <- partidos |>
-  left_join(marcadores_extraidos, by = "url_partido") |>
+  left_join(
+    marcadores_extraidos,
+    by = "url_partido",
+    relationship = "one-to-one"
+  ) |>
   mutate(
     extraidos_local = coalesce(extraidos_local, 0L),
     extraidos_visitante = coalesce(extraidos_visitante, 0L),
@@ -48,43 +63,21 @@ control_goles <- partidos |>
       goles_visitante == extraidos_visitante
   )
 
-control_goles |>
-  count(coincide) |>
-  print()
-
 discrepancias <- control_goles |>
   filter(is.na(coincide) | !coincide) |>
   select(
-    fecha,
-    local,
-    visitante,
-    goles_local,
-    goles_visitante,
-    extraidos_local,
-    extraidos_visitante
+    fecha, local, visitante,
+    goles_local, goles_visitante,
+    extraidos_local, extraidos_visitante
   )
 
-if (nrow(discrepancias) > 0) {
+if (nrow(discrepancias) > 0L) {
   print(discrepancias, n = Inf)
+  stop("Los goles extraídos no coinciden con los marcadores.")
 }
 
 stopifnot(
-  nrow(control_goles) == 144,
-  all(control_goles$coincide)
-)
-
-message("Control superado: los 144 marcadores coinciden.")
-
-
-
-alineaciones_raw <- read_csv(
-  "data/raw/alineaciones.csv",
-  col_types = cols(.default = col_character())
-)
-
-entrenadores_raw <- read_csv(
-  "data/raw/entrenadores.csv",
-  col_types = cols(.default = col_character())
+  nrow(control_goles) == 144L
 )
 
 equipos_esperados <- bind_rows(
@@ -99,14 +92,16 @@ control_alineaciones <- equipos_esperados |>
     alineaciones_raw |>
       filter(rol == "titular") |>
       count(url_partido, equipo),
-    by = c("url_partido", "equipo")
+    by = c("url_partido", "equipo"),
+    relationship = "one-to-one"
   )
 
 control_entrenadores <- equipos_esperados |>
   left_join(
     entrenadores_raw |>
       count(url_partido, equipo),
-    by = c("url_partido", "equipo")
+    by = c("url_partido", "equipo"),
+    relationship = "one-to-one"
   )
 
 stopifnot(
@@ -118,11 +113,9 @@ stopifnot(
       alineaciones_raw$equipo,
       alineaciones_raw$id_jugador
     ),
-  nrow(control_alineaciones) == 288,
-  all(control_alineaciones$n == 11),
-  nrow(entrenadores_raw) == 288,
-  nrow(control_entrenadores) == 288,
-  all(control_entrenadores$n == 1)
+  nrow(control_alineaciones) == 288L,
+  all(control_alineaciones$n == 11L),
+  nrow(entrenadores_raw) == 288L,
+  nrow(control_entrenadores) == 288L,
+  all(control_entrenadores$n == 1L)
 )
-
-message("Control superado: alineaciones y entrenadores de los 144 partidos.")

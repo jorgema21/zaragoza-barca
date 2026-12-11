@@ -61,10 +61,6 @@ stopifnot(
   ) == 0L
 )
 
-participaciones |>
-  count(tipo_participacion, jugo) |>
-  print()
-
 partidos <- read_csv(
   "data/clean/partidos.csv",
   col_types = cols(.default = col_character())

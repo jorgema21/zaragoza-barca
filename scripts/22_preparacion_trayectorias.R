@@ -149,21 +149,7 @@ stopifnot(
   sum(trayectorias_grafico$estado == "provisional") == 2L
 )
 
-print(
-  trayectorias_grafico |>
-    filter(estado == "provisional") |>
-    select(
-      equipo, temporada, categoria, grupo,
-      posicion, participantes, fecha_corte, estado
-    ),
-  width = Inf
-)
-
 write_csv(
   trayectorias_grafico,
   "data/clean/trayectorias_grafico.csv"
 )
-
-trayectorias_grafico |>
-  count(equipo, categoria, participantes, estado) |>
-  print(n = Inf, width = Inf)

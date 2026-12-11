@@ -243,10 +243,3 @@ write_csv(
   episodios_partidos,
   "data/clean/episodios_partidos.csv"
 )
-
-episodios_partidos |>
-  select(
-    orden, id_episodio, papel,
-    fecha, local, marcador, visitante
-  ) |>
-  print(n = Inf, width = Inf)

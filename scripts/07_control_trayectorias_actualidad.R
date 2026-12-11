@@ -54,5 +54,3 @@ stopifnot(
   all(control_calendarios$resultados_incompletos == 0),
   all(control_calendarios$equipos_incorrectos == 0)
 )
-
-message("Control superado: trayectorias y calendarios actuales.")
