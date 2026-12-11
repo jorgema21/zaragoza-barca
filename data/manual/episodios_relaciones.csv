@@ -1,0 +1,13 @@
+id_episodio,orden_partido,id_partido,papel,sede_neutral
+copa_1965,1,503750,principal,FALSE
+copa_1965,2,503752,contexto,FALSE
+ferias_1966,1,470135,contexto,FALSE
+ferias_1966,2,470136,principal,FALSE
+copa_1986,1,515760,principal,TRUE
+liga_1994,1,19229,principal,FALSE
+supercopa_1994,1,490080,contexto,FALSE
+supercopa_1994,2,490081,principal,FALSE
+liga_1996,1,20353,principal,FALSE
+copa_2006,1,500971,principal,FALSE
+copa_2006,2,500974,contexto,FALSE
+liga_2010,1,25866,principal,FALSE

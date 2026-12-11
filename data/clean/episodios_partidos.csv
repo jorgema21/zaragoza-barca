@@ -1,0 +1,13 @@
+id_episodio,orden_partido,id_partido,papel,sede_neutral,fecha_original,fecha,temporada,competicion,competicion_normalizada,ronda,local,visitante,goles_local,goles_visitante,url_partido,orden,marcador
+copa_1965,1,503750,principal,FALSE,06/06/1965,1965-06-06,1964-65,Copa del Generalísimo,Copa del Rey,Cuartos de final (ida),Zaragoza,Barcelona,6,4,https://www.bdfutbol.com/es/p/p.php?id=503750,1,6–4
+copa_1965,2,503752,contexto,FALSE,12/06/1965,1965-06-12,1964-65,Copa del Generalísimo,Copa del Rey,Cuartos de final (vuelta),Barcelona,Zaragoza,0,1,https://www.bdfutbol.com/es/p/p.php?id=503752,1,0–1
+ferias_1966,1,470135,contexto,FALSE,14/09/1966,1966-09-14,1965-66,Copa de Ferias,Copa de Ferias,Final (ida),Barcelona,Zaragoza,0,1,https://www.bdfutbol.com/es/p/p.php?id=470135,2,0–1
+ferias_1966,2,470136,principal,FALSE,21/09/1966,1966-09-21,1965-66,Copa de Ferias,Copa de Ferias,Final (vuelta),Zaragoza,Barcelona,2,4,https://www.bdfutbol.com/es/p/p.php?id=470136,2,2–4
+copa_1986,1,515760,principal,TRUE,26/04/1986,1986-04-26,1985-86,Copa del Rey,Copa del Rey,Final,Zaragoza,Barcelona,1,0,https://www.bdfutbol.com/es/p/p.php?id=515760,3,1–0
+liga_1994,1,19229,principal,FALSE,13/02/1994,1994-02-13,1993-94,Primera División,Primera División,Jornada 23,Zaragoza,Barcelona,6,3,https://www.bdfutbol.com/es/p/p.php?id=19229,4,6–3
+supercopa_1994,1,490080,contexto,FALSE,27/08/1994,1994-08-27,1994-95,Supercopa,Supercopa,Final (ida),Zaragoza,Barcelona,0,2,https://www.bdfutbol.com/es/p/p.php?id=490080,5,0–2
+supercopa_1994,2,490081,principal,FALSE,30/08/1994,1994-08-30,1994-95,Supercopa,Supercopa,Final (vuelta),Barcelona,Zaragoza,4,5,https://www.bdfutbol.com/es/p/p.php?id=490081,5,4–5
+liga_1996,1,20353,principal,FALSE,29/09/1996,1996-09-29,1996-97,Primera División,Primera División,Jornada 5,Zaragoza,Barcelona,3,5,https://www.bdfutbol.com/es/p/p.php?id=20353,6,3–5
+copa_2006,1,500971,principal,FALSE,26/01/2006,2006-01-26,2005-06,Copa del Rey,Copa del Rey,Cuartos de final (ida),Zaragoza,Barcelona,4,2,https://www.bdfutbol.com/es/p/p.php?id=500971,7,4–2
+copa_2006,2,500974,contexto,FALSE,01/02/2006,2006-02-01,2005-06,Copa del Rey,Copa del Rey,Cuartos de final (vuelta),Barcelona,Zaragoza,2,1,https://www.bdfutbol.com/es/p/p.php?id=500974,7,2–1
+liga_2010,1,25866,principal,FALSE,21/03/2010,2010-03-21,2009-10,Primera División,Primera División,Jornada 27,Zaragoza,Barcelona,2,4,https://www.bdfutbol.com/es/p/p.php?id=25866,8,2–4
