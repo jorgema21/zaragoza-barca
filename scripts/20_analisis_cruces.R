@@ -85,3 +85,81 @@ print(resumen_cruces, n = Inf, width = Inf)
 print(balance_cruces, n = Inf, width = Inf)
 
 print(finales_directas, n = Inf, width = Inf)
+
+
+claves_cruce <- c(
+  "temporada",
+  "competicion_normalizada",
+  "fase"
+)
+
+cruces_exportar <- resumen_cruces |>
+  mutate(
+    id_cruce = paste(
+      temporada,
+      competicion_normalizada,
+      fase,
+      sep = "__"
+    )
+  ) |>
+  relocate(id_cruce)
+
+partidos_por_cruce <- partidos_cruces |>
+  left_join(
+    cruces_exportar |>
+      select(
+        all_of(claves_cruce),
+        id_cruce,
+        ganador_cruce
+      ),
+    by = claves_cruce,
+    relationship = "many-to-one"
+  ) |>
+  select(
+    id_cruce, id_partido, fecha,
+    temporada, competicion_normalizada,
+    fase, ronda, local, visitante,
+    goles_local, goles_visitante,
+    ganador_cruce
+  ) |>
+  arrange(fecha, id_partido)
+
+stopifnot(
+  anyDuplicated(cruces_exportar$id_cruce) == 0L,
+  anyDuplicated(partidos_por_cruce$id_partido) == 0L,
+  !anyNA(partidos_por_cruce$id_cruce),
+  nrow(partidos_por_cruce) == nrow(partidos_cruces)
+)
+
+dir.create(
+  "data/analysis",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+tablas_exportar <- list(
+  cruces = cruces_exportar,
+  partidos_por_cruce = partidos_por_cruce,
+  balance_cruces = balance_cruces,
+  finales_directas = finales_directas
+)
+
+for (nombre in names(tablas_exportar)) {
+  write_csv(
+    tablas_exportar[[nombre]],
+    file.path(
+      "data/analysis",
+      paste0(nombre, ".csv")
+    )
+  )
+}
+
+tibble(
+  tabla = names(tablas_exportar),
+  filas = vapply(
+    tablas_exportar,
+    nrow,
+    integer(1)
+  )
+) |>
+  print(n = Inf)

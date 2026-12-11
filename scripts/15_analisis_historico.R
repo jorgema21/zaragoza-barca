@@ -315,3 +315,42 @@ print(
 )
 
 print(rachas_sin_perder, n = Inf, width = Inf)
+
+
+dir.create(
+  "data/analysis",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+tablas_exportar <- list(
+  historico_partidos = balance_partidos,
+  balance_general = balance_general,
+  balance_competiciones = resumen_competiciones,
+  balance_decadas = balance_decadas,
+  frecuencia_decadas_competicion = frecuencia_decadas_competicion,
+  distribucion_diferencias = distribucion_diferencias,
+  rachas_victorias = rachas_victorias,
+  rachas_sin_perder = rachas_sin_perder,
+  intervalo_reencuentro = intervalo_reencuentro
+)
+
+for (nombre in names(tablas_exportar)) {
+  write_csv(
+    tablas_exportar[[nombre]],
+    file.path(
+      "data/analysis",
+      paste0(nombre, ".csv")
+    )
+  )
+}
+
+tibble(
+  tabla = names(tablas_exportar),
+  filas = vapply(
+    tablas_exportar,
+    nrow,
+    integer(1)
+  )
+) |>
+  print(n = Inf)

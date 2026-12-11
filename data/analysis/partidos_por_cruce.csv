@@ -1,0 +1,27 @@
+id_cruce,id_partido,fecha,temporada,competicion_normalizada,fase,ronda,local,visitante,goles_local,goles_visitante,ganador_cruce
+1944-45__Copa del Rey__Ronda Previa,512367,1944-12-31,1944-45,Copa del Rey,Ronda Previa,Ronda Previa (ida),Barcelona,Zaragoza,5,1,Barcelona
+1944-45__Copa del Rey__Ronda Previa,512380,1945-01-21,1944-45,Copa del Rey,Ronda Previa,Ronda Previa (vuelta),Zaragoza,Barcelona,0,5,Barcelona
+1957-58__Copa del Rey__Octavos de final,503020,1958-05-18,1957-58,Copa del Rey,Octavos de final,Octavos de final (ida),Zaragoza,Barcelona,3,4,Barcelona
+1957-58__Copa del Rey__Octavos de final,503028,1958-05-25,1957-58,Copa del Rey,Octavos de final,Octavos de final (vuelta),Barcelona,Zaragoza,8,0,Barcelona
+1962-63__Copa del Rey__Final,503560,1963-06-23,1962-63,Copa del Rey,Final,Final,Barcelona,Zaragoza,3,1,Barcelona
+1963-64__Copa del Rey__Semifinal,503655,1964-06-06,1963-64,Copa del Rey,Semifinal,Semifinal (ida),Barcelona,Zaragoza,3,2,Zaragoza
+1963-64__Copa del Rey__Semifinal,503657,1964-06-28,1963-64,Copa del Rey,Semifinal,Semifinal (vuelta),Zaragoza,Barcelona,2,0,Zaragoza
+1964-65__Copa del Rey__Cuartos de final,503750,1965-06-06,1964-65,Copa del Rey,Cuartos de final,Cuartos de final (ida),Zaragoza,Barcelona,6,4,Zaragoza
+1964-65__Copa del Rey__Cuartos de final,503752,1965-06-12,1964-65,Copa del Rey,Cuartos de final,Cuartos de final (vuelta),Barcelona,Zaragoza,0,1,Zaragoza
+1965-66__Copa del Rey__Semifinal,503856,1966-05-19,1965-66,Copa del Rey,Semifinal,Semifinal (ida),Barcelona,Zaragoza,2,2,Zaragoza
+1965-66__Copa del Rey__Semifinal,503858,1966-05-22,1965-66,Copa del Rey,Semifinal,Semifinal (vuelta),Zaragoza,Barcelona,1,0,Zaragoza
+1965-66__Copa de Ferias__Final,470135,1966-09-14,1965-66,Copa de Ferias,Final,Final (ida),Barcelona,Zaragoza,0,1,Barcelona
+1965-66__Copa de Ferias__Final,470136,1966-09-21,1965-66,Copa de Ferias,Final,Final (vuelta),Zaragoza,Barcelona,2,4,Barcelona
+1974-75__Copa del Rey__Cuartos de final,512014,1975-06-08,1974-75,Copa del Rey,Cuartos de final,Cuartos de final (ida),Barcelona,Zaragoza,0,0,Zaragoza
+1974-75__Copa del Rey__Cuartos de final,512017,1975-06-14,1974-75,Copa del Rey,Cuartos de final,Cuartos de final (vuelta),Zaragoza,Barcelona,1,0,Zaragoza
+1985-86__Copa del Rey__Final,515760,1986-04-26,1985-86,Copa del Rey,Final,Final,Zaragoza,Barcelona,1,0,Zaragoza
+1994-95__Supercopa__Final,490080,1994-08-27,1994-95,Supercopa,Final,Final (ida),Zaragoza,Barcelona,0,2,Barcelona
+1994-95__Supercopa__Final,490081,1994-08-30,1994-95,Supercopa,Final,Final (vuelta),Barcelona,Zaragoza,4,5,Barcelona
+1997-98__Copa del Rey__Semifinal,502156,1998-02-18,1997-98,Copa del Rey,Semifinal,Semifinal (ida),Barcelona,Zaragoza,5,2,Barcelona
+1997-98__Copa del Rey__Semifinal,502159,1998-02-26,1997-98,Copa del Rey,Semifinal,Semifinal (vuelta),Zaragoza,Barcelona,0,0,Barcelona
+2003-04__Copa del Rey__Cuartos de final,501312,2004-01-22,2003-04,Copa del Rey,Cuartos de final,Cuartos de final (ida),Barcelona,Zaragoza,0,1,Zaragoza
+2003-04__Copa del Rey__Cuartos de final,501317,2004-01-29,2003-04,Copa del Rey,Cuartos de final,Cuartos de final (vuelta),Zaragoza,Barcelona,1,1,Zaragoza
+2005-06__Copa del Rey__Cuartos de final,500971,2006-01-26,2005-06,Copa del Rey,Cuartos de final,Cuartos de final (ida),Zaragoza,Barcelona,4,2,Zaragoza
+2005-06__Copa del Rey__Cuartos de final,500974,2006-02-01,2005-06,Copa del Rey,Cuartos de final,Cuartos de final (vuelta),Barcelona,Zaragoza,2,1,Zaragoza
+2006-07__Copa del Rey__Cuartos de final,500851,2007-01-31,2006-07,Copa del Rey,Cuartos de final,Cuartos de final (ida),Barcelona,Zaragoza,0,1,Barcelona
+2006-07__Copa del Rey__Cuartos de final,500855,2007-02-28,2006-07,Copa del Rey,Cuartos de final,Cuartos de final (vuelta),Zaragoza,Barcelona,1,2,Barcelona
