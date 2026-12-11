@@ -26,3 +26,19 @@ Thumbs.db
 
 # Photoshop
 *.psb
+
+# VS Code
+.vscode/
+
+# Salidas y archivos locales de la web
+/web/logs/
+/web/dist-ssr/
+/web/*.local
+
+# JetBrains y Visual Studio
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

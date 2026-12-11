@@ -1,0 +1,32 @@
+.editorial-grid {
+  --grid-columns: 4;
+  --grid-gap: var(--space-2);
+
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.grid-item {
+  min-inline-size: 0;
+  grid-column: var(--column-start, auto) /
+    var(--column-end, span var(--column-span, 1));
+  grid-row: var(--row-start, auto) / span var(--row-span, 1);
+}
+
+.grid-full {
+  --column-start: 1;
+  --column-end: -1;
+}
+
+@media (min-width: 64rem) {
+  .editorial-grid {
+    --grid-columns: 12;
+    --grid-gap: var(--space-3);
+  }
+
+  .grid-item {
+    grid-column: var(--wide-column-start, var(--column-start, auto)) /
+      var(--column-end, span var(--wide-column-span, var(--column-span, 1)));
+  }
+}
