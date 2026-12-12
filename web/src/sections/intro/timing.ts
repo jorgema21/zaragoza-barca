@@ -5,6 +5,7 @@ const BYLINE_DELAY_MS = 7000;
 const CONTENT_DELAY_MS = 8000;
 
 type IntroTimingOptions = {
+  skipAnimation: boolean;
   valueCount: number;
   onValueChange: (index: number) => void;
   onTitleReady: () => void;
@@ -14,6 +15,7 @@ type IntroTimingOptions = {
 };
 
 export function startIntroTiming({
+  skipAnimation,
   valueCount,
   onValueChange,
   onTitleReady,
@@ -21,6 +23,19 @@ export function startIntroTiming({
   onBylineReady,
   onContentReady,
 }: IntroTimingOptions) {
+  function showCompleteIntro() {
+    onValueChange(0);
+    onTitleReady();
+    onCrestsReady();
+    onBylineReady();
+    onContentReady();
+  }
+
+  if (skipAnimation) {
+    showCompleteIntro();
+    return;
+  }
+
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let elapsedIndex = 0;
   let rotationTimer: number | undefined;
@@ -44,11 +59,7 @@ export function startIntroTiming({
     if (motion.matches) {
       stopStageTimers();
       elapsedIndex = 0;
-      onValueChange(elapsedIndex);
-      onTitleReady();
-      onCrestsReady();
-      onBylineReady();
-      onContentReady();
+      showCompleteIntro();
       return;
     }
 

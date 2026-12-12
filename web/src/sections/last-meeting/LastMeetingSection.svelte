@@ -2,7 +2,6 @@
   import type { Language } from "../../app/language";
   import { lastMeetingCopy } from "./copy";
   import { onMount } from "svelte";
-  import { observeSteps } from "../../shared/scrollytelling/observeSteps";
 
   let { language }: { language: Language } = $props();
 
@@ -10,34 +9,27 @@
   let section: HTMLElement;
   let revealed = $state(false);
 
-  function revealFromAnchor() {
-    if (window.location.hash === "#last-meeting") {
-      revealed = true;
-    }
-  }
-
   onMount(() => {
-    const stopObserving = observeSteps(
-      [section],
-      {
-        onEnter: () => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.15) {
           revealed = true;
-        },
+          observer.disconnect();
+        }
       },
-      0.8,
+      { threshold: 0.15 },
     );
 
-    revealFromAnchor();
-
-    return stopObserving;
+    observer.observe(section);
+    return () => observer.disconnect();
   });
 </script>
 
-<svelte:window onhashchange={revealFromAnchor} />
 <section
   class="last-meeting editorial-grid"
   class:revealed
   id="last-meeting"
+  tabindex="-1"
   bind:this={section}
 >
   <p class="meeting-text grid-item" style="--column-span: 4">
@@ -56,10 +48,10 @@
 
 <style>
   .last-meeting {
-    --meeting-space: clamp(7rem, 24svh, 50rem);
-
     align-items: center;
-    padding-block: var(--meeting-space);
+    align-content: center;
+    min-block-size: 100svh;
+    padding-block: var(--space-3);
   }
 
   .meeting-text {
@@ -83,11 +75,11 @@
     }
 
     .revealed .meeting-text {
-      animation: meeting-reveal 650ms ease-out 1s both;
+      animation: meeting-reveal 650ms ease-out both;
     }
 
     .revealed .score {
-      animation: meeting-reveal 800ms ease-out 1.5s both;
+      animation: meeting-reveal 800ms ease-out 150ms both;
     }
   }
 

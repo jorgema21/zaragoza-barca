@@ -9,10 +9,12 @@
   let {
     language,
     contentReady,
+    skipAnimation,
     onContentReady,
   }: {
     language: Language;
     contentReady: boolean;
+    skipAnimation: boolean;
     onContentReady: () => void;
   } = $props();
 
@@ -21,9 +23,18 @@
   let titleVisible = $state(false);
   let crestsVisible = $state(false);
   let bylineVisible = $state(false);
+  let scrollY = $state(0);
+  let introHeight = $state(0);
+
+  const exitProgress = $derived(
+    contentReady && introHeight > 0
+      ? Math.min(1, Math.max(0, scrollY / introHeight))
+      : 0,
+  );
 
   $effect(() =>
     startIntroTiming({
+      skipAnimation,
       valueCount: untrack(() => copy.elapsedValues.length),
       onValueChange: (index) => {
         elapsedIndex = index;
@@ -42,9 +53,13 @@
   );
 </script>
 
+<svelte:window bind:scrollY />
+
 <section
   class="intro editorial-grid"
   class:title-visible={titleVisible}
+  bind:clientHeight={introHeight}
+  style:--intro-opacity={1 - exitProgress}
   aria-labelledby="intro-title"
 >
   <p class="sr-only">
@@ -80,7 +95,7 @@
     {#if contentReady}
       <a
         class="scroll-cue"
-        href="#trajectories-title"
+        href="#last-meeting"
         aria-label={copy.continueLabel}
       ></a>
     {/if}
@@ -277,6 +292,12 @@
   @keyframes chevron-bob {
     50% {
       transform: translateY(0.3rem) rotate(45deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .intro {
+      opacity: var(--intro-opacity, 1);
     }
   }
 

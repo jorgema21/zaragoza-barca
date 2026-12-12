@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import LanguageSwitcher from "./app/LanguageSwitcher.svelte";
   import type { Language } from "./app/language";
   import IntroSection from "./sections/intro/IntroSection.svelte";
@@ -9,9 +10,19 @@
 
   const base = import.meta.env.BASE_URL;
   const englishPath = `${base}en/`;
+  const fragment = window.location.hash.slice(1);
+  const entryTarget = ["last-meeting", "trajectories-title"].includes(fragment)
+    ? fragment
+    : undefined;
 
   let language = $derived(initialLanguage);
-  let contentReady = $state(false);
+  let contentReady = $state(entryTarget !== undefined);
+
+  onMount(() => {
+    if (entryTarget) {
+      document.getElementById(entryTarget)?.scrollIntoView({ behavior: "instant" });
+    }
+  });
 
   function syncLanguage() {
     const path = window.location.pathname.replace(/\/(?:index\.html)?$/, "");
@@ -40,8 +51,13 @@
 
 <LanguageSwitcher {language} onLanguageChange={changeLanguage} />
 
-<main>
-  <IntroSection {language} {contentReady} onContentReady={revealContent} />
+<main class:intro-pending={!contentReady}>
+  <IntroSection
+    {language}
+    {contentReady}
+    skipAnimation={entryTarget !== undefined}
+    onContentReady={revealContent}
+  />
 
   {#if contentReady}
     <div class="report-content">

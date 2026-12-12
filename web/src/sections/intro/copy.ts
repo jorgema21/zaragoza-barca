@@ -4,7 +4,7 @@ export const introCopy = {
     elapsedPrefix: 'Han pasado',
     elapsedValues: ['4.993 días', '13 años', '164 meses'],
     elapsedSuffix: 'desde la última vez.',
-    continueLabel: 'Ir a trayectorias',
+    continueLabel: 'Ir al último encuentro',
     byline: 'Un proyecto de Nombre Apellido',
   },
   'en-GB': {
@@ -12,7 +12,7 @@ export const introCopy = {
     elapsedPrefix: 'It’s been',
     elapsedValues: ['4,993 days', '13 years', '164 months'],
     elapsedSuffix: 'since they last met.',
-    continueLabel: 'Go to league positions',
+    continueLabel: 'Go to the last meeting',
     byline: 'A project by Nombre Apellido',
   },
 }

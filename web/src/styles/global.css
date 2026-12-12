@@ -28,3 +28,14 @@ a {
   outline: 2px solid var(--color-link);
   outline-offset: 3px;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  :root:has(.intro-pending) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
