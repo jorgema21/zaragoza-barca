@@ -1,13 +1,8 @@
-@import "./tokens.css";
-@import "./layout.css";
-
 :root {
-  color-scheme: light;
   color: var(--color-text);
   background: var(--color-background);
   font-family: var(--font-body);
   line-height: 1.5;
-  scrollbar-width: none;
 }
 
 *,
@@ -27,15 +22,4 @@ a {
 :focus-visible {
   outline: 2px solid var(--color-link);
   outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :root {
-    scroll-behavior: smooth;
-  }
-
-  :root:has(.intro-pending) {
-    overflow: hidden;
-    overscroll-behavior: none;
-  }
 }

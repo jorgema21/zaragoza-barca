@@ -1,0 +1,14 @@
+:root {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  :root:has(.intro-pending) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}

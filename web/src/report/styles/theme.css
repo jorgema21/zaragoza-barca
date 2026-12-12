@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light;
+
+  --color-background: #ebebeb;
+  --color-text: #252323;
+  --color-border: #d8d2c8;
+  --color-link: #234d77;
+  --color-heading: #1d1917;
+  --color-editorial-accent: #792b3b;
+
+  --color-club-zaragoza: #234d77;
+  --color-club-barcelona: #792b3b;
+
+  --font-body: system-ui, "Segoe UI", sans-serif;
+  --font-display: "Baskerville", "Baskerville Old Face", Georgia, serif;
+}
