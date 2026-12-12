@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Language } from "../../app/language";
-  import { observeSteps } from "../../core/scrollytelling/observeSteps";
+  import type { Language } from "@app/language";
+  import { observeSteps } from "@core/scrollytelling/observeSteps";
   import { trajectoryNoteCopy, trajectoryCopy } from "./copy";
   import { trajectories } from "./data";
   import TrajectoryChart from "./components/TrajectoryChart.svelte";

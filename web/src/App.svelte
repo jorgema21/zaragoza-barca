@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import LanguageSwitcher from "./app/LanguageSwitcher.svelte";
-  import type { Language } from "./app/language";
-  import IntroSection from "./sections/intro/IntroSection.svelte";
-  import TrajectoriesSection from "./sections/trajectories/TrajectoriesSection.svelte";
-  import LastMeetingSection from "./sections/last-meeting/LastMeetingSection.svelte";
+  import LanguageSwitcher from "@app/LanguageSwitcher.svelte";
+  import type { Language } from "@app/language";
+  import IntroSection from "@sections/intro/IntroSection.svelte";
+  import LastMeetingSection from "@sections/last-meeting/LastMeetingSection.svelte";
+  import TrajectoriesSection from "@sections/trajectories/TrajectoriesSection.svelte";
 
   let { language: initialLanguage }: { language: Language } = $props();
 

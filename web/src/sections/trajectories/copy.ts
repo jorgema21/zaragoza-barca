@@ -1,4 +1,4 @@
-import type { Language } from "../../app/language";
+import type { Language } from "@app/language";
 import type { AnnotationId } from "./annotations";
 
 export const trajectoryCopy = {

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Tween } from "svelte/motion";
-  import type { Language } from "../../../app/language";
+  import type { Language } from "@app/language";
   import { sportsMilestones } from "../annotations";
   import {
     leagueChampionLabel,

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Language } from "../../app/language";
-  import barcelonaCrest from "../../assets/crests/fc-barcelona.svg";
-  import zaragozaCrest from "../../assets/crests/real-zaragoza.svg";
+  import type { Language } from "@app/language";
+  import barcelonaCrest from "@assets/crests/fc-barcelona.svg";
+  import zaragozaCrest from "@assets/crests/real-zaragoza.svg";
   import { introCopy } from "./copy";
   import { startIntroTiming } from "./timing";
   import { untrack } from "svelte";

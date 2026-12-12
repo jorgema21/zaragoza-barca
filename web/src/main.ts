@@ -1,11 +1,11 @@
 import { mount } from "svelte";
 import App from "./App.svelte";
 
-import "./core/styles/tokens.css";
-import "./report/styles/theme.css";
-import "./core/styles/base.css";
-import "./core/styles/layout.css";
-import "./report/styles/report.css";
+import "@core/styles/tokens.css";
+import "@report/styles/theme.css";
+import "@core/styles/base.css";
+import "@core/styles/layout.css";
+import "@report/styles/report.css";
 
 const target = document.getElementById("app");
 
