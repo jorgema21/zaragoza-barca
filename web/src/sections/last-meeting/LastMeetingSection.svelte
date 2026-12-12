@@ -2,6 +2,7 @@
   import type { Language } from "../../app/language";
   import { lastMeetingCopy } from "./copy";
   import { onMount } from "svelte";
+  import { lastMeeting } from "../../shared/matches/lastMeeting";
 
   let { language }: { language: Language } = $props();
 
@@ -42,7 +43,7 @@
     role="img"
     aria-label={copy.scoreLabel}
   >
-    0–3
+    {lastMeeting.homeGoals}–{lastMeeting.awayGoals}
   </div>
 </section>
 
