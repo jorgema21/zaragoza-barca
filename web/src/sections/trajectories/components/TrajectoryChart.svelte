@@ -1,14 +1,14 @@
 <script lang="ts">
-  import type { Language } from "../../app/language";
-  import { sportsMilestones } from "./annotations";
+  import { Tween } from "svelte/motion";
+  import type { Language } from "../../../app/language";
+  import { sportsMilestones } from "../annotations";
   import {
     leagueChampionLabel,
     trajectoryCopy,
     trajectoryMilestoneCopy,
-  } from "./copy";
-  import type { Trajectory } from "./data";
-  import { createTrajectoryLayout } from "./layout";
-  import { Tween } from "svelte/motion";
+  } from "../copy";
+  import type { Trajectory } from "../data";
+  import { createTrajectoryLayout } from "../layout";
 
   type Milestone = (typeof sportsMilestones)[number];
   type Orientation = "horizontal" | "vertical";

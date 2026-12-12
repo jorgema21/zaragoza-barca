@@ -4,7 +4,7 @@
   import { trajectoryCartelaCopy, trajectoryCopy } from "./copy";
   import { trajectories } from "./data";
   import { trajectoryStorySteps } from "./storySteps";
-  import TrajectoryChart from "./TrajectoryChart.svelte";
+  import TrajectoryChart from "./components/TrajectoryChart.svelte";
   import { mobileStepHeights } from "./verticalStoryLayout";
 
   const DESKTOP_MEDIA = "(min-width: 64rem)";
