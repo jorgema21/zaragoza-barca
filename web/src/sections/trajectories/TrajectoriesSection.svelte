@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Language } from "../../app/language";
-  import { observeSteps } from "../../shared/scrollytelling/observeSteps";
+  import { observeSteps } from "../../core/scrollytelling/observeSteps";
   import { trajectoryCartelaCopy, trajectoryCopy } from "./copy";
   import { trajectories } from "./data";
   import { trajectoryStorySteps } from "./storySteps";

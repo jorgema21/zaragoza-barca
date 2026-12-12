@@ -2,7 +2,7 @@
   import type { Language } from "../../app/language";
   import { lastMeetingCopy } from "./copy";
   import { onMount } from "svelte";
-  import { lastMeeting } from "../../shared/matches/lastMeeting";
+  import { lastMeeting } from "../../report/data/lastMeeting";
 
   let { language }: { language: Language } = $props();
 
