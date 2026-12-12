@@ -22,17 +22,37 @@ export function createTrajectoryLayout(
   { width, height, orientation, seasonCoordinates }: LayoutOptions,
 ) {
   const horizontal = orientation === "horizontal";
+  const axisLength = horizontal ? width : height;
   const years = [...new Set(rows.map((row) => row.startYear))].sort(
     (a, b) => a - b,
   );
 
   const seasonScale = scalePoint<number>()
     .domain(years)
-    .range([0, horizontal ? width : height])
+    .range([0, axisLength])
     .padding(0.5);
 
   function seasonCoordinate(year: number) {
     return seasonCoordinates?.get(year) ?? seasonScale(year);
+  }
+
+  function getRevealCoordinate(year?: number) {
+    if (year === undefined) return axisLength;
+
+    const nextIndex = years.findIndex((seasonYear) => seasonYear >= year);
+    if (nextIndex === -1) return axisLength;
+
+    const nextYear = years[nextIndex];
+    if (nextIndex === 0) {
+      return year < nextYear ? 0 : (seasonCoordinate(nextYear) ?? 0);
+    }
+
+    const previousYear = years[nextIndex - 1];
+    const start = seasonCoordinate(previousYear) ?? 0;
+    const end = seasonCoordinate(nextYear) ?? start;
+    const fraction = (year - previousYear) / (nextYear - previousYear);
+
+    return start + fraction * (end - start);
   }
 
   const divisionScale = scaleBand<string>()
@@ -105,5 +125,6 @@ export function createTrajectoryLayout(
       coordinate: seasonCoordinate(year),
     })),
     referenceCoordinate: seasonCoordinate(REFERENCE_YEAR),
+    getRevealCoordinate,
   };
 }

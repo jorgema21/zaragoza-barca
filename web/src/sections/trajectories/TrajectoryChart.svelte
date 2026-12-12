@@ -89,27 +89,7 @@
     }),
   );
 
-  const revealCoordinate = $derived.by(() => {
-    const axisLength = horizontal ? plotWidth : plotHeight;
-    if (revealYear === undefined) return axisLength;
-
-    const { seasons } = layout;
-    const nextIndex = seasons.findIndex(({ year }) => year >= revealYear);
-
-    if (nextIndex === -1) return axisLength;
-
-    const next = seasons[nextIndex];
-    if (nextIndex === 0) {
-      return revealYear < next.year ? 0 : (next.coordinate ?? 0);
-    }
-
-    const previous = seasons[nextIndex - 1];
-    const start = previous.coordinate ?? 0;
-    const end = next.coordinate ?? start;
-    const fraction = (revealYear - previous.year) / (next.year - previous.year);
-
-    return start + fraction * (end - start);
-  });
+  const revealCoordinate = $derived(layout.getRevealCoordinate(revealYear));
 
   const REVEAL_SMOOTHING_MS = 100;
   const animatedReveal = new Tween(0);
