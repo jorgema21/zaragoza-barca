@@ -1,11 +1,10 @@
 <script lang="ts">
   import type { Language } from "../../app/language";
   import { observeSteps } from "../../core/scrollytelling/observeSteps";
-  import { trajectoryCartelaCopy, trajectoryCopy } from "./copy";
+  import { trajectoryNoteCopy, trajectoryCopy } from "./copy";
   import { trajectories } from "./data";
-  import { trajectoryStorySteps } from "./storySteps";
   import TrajectoryChart from "./components/TrajectoryChart.svelte";
-  import { mobileStepHeights } from "./verticalStoryLayout";
+  import { mobileStepHeights, trajectoryStorySteps } from "./story";
 
   const DESKTOP_MEDIA = "(min-width: 64rem)";
   const REDUCED_MOTION_MEDIA = "(prefers-reduced-motion: reduce)";
@@ -25,10 +24,10 @@
     storyEnabled && activeStep?.kind === "pause" ? activeStep : undefined,
   );
   const activeMilestones = $derived(activePause?.milestones ?? []);
-  const activeCartelaId = $derived(
-    desktopLayout ? undefined : activePause?.cartelaId,
+  const activeNoteId = $derived(
+    desktopLayout ? undefined : activePause?.noteId,
   );
-  const cartelaOffset = $derived(
+  const noteOffset = $derived(
     `calc(${(1 - progress) * 100}svh - ${progress * 100}%)`,
   );
 
@@ -134,9 +133,9 @@
           data-story-step
           style:--mobile-step-height={`${mobileStepHeights[index]}px`}
         >
-          {#if step.kind === "pause" && step.cartelaId}
+          {#if step.kind === "pause" && step.noteId}
             <p class="story-note" class:active={index === activeIndex}>
-              {trajectoryCartelaCopy[language][step.cartelaId]}
+              {trajectoryNoteCopy[language][step.noteId]}
             </p>
           {/if}
         </div>
@@ -144,12 +143,9 @@
     </div>
   </div>
 
-  {#if activeCartelaId}
-    <p
-      class="story-note travelling-note"
-      style:--cartela-offset={cartelaOffset}
-    >
-      {trajectoryCartelaCopy[language][activeCartelaId]}
+  {#if activeNoteId}
+    <p class="story-note travelling-note" style:--note-offset={noteOffset}>
+      {trajectoryNoteCopy[language][activeNoteId]}
     </p>
   {/if}
 </section>
@@ -230,7 +226,7 @@
       margin-inline: auto;
       padding: var(--space-2);
       background: var(--color-background);
-      transform: translateY(var(--cartela-offset));
+      transform: translateY(var(--note-offset));
       pointer-events: none;
     }
   }

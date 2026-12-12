@@ -2,6 +2,13 @@ import { group } from "d3";
 import { sportsMilestones, trajectoryAnnotations } from "./annotations";
 import { trajectories } from "./data";
 
+const MOBILE_STEP_HEIGHTS = {
+  opening: 64,
+  advance: 96,
+  pause: 240,
+  narrativePause: 1320,
+} as const;
+
 type StoryStep =
   | { kind: "opening"; year: number }
   | { kind: "advance"; fromYear: number; toYear: number }
@@ -9,7 +16,7 @@ type StoryStep =
       kind: "pause";
       year: number;
       milestones: (typeof sportsMilestones)[number][];
-      cartelaId?: (typeof trajectoryAnnotations)[number]["id"];
+      noteId?: (typeof trajectoryAnnotations)[number]["id"];
     };
 
 const seasons = [
@@ -20,13 +27,15 @@ const milestonesBySeason = group(
   sportsMilestones,
   (milestone) => milestone.season,
 );
-const cartelasBySeason = new Map(
+
+const notesBySeason = new Map(
   trajectoryAnnotations.map(({ season, id }) => [season, id]),
 );
 
 export const trajectoryStorySteps = seasons.flatMap<StoryStep>(
   ([year, season], index) => {
     const previousSeason = seasons[index - 1];
+
     const arrival: StoryStep = previousSeason
       ? { kind: "advance", fromYear: previousSeason[0], toYear: year }
       : { kind: "opening", year };
@@ -41,8 +50,17 @@ export const trajectoryStorySteps = seasons.flatMap<StoryStep>(
         kind: "pause",
         year,
         milestones,
-        cartelaId: cartelasBySeason.get(season),
+        noteId: notesBySeason.get(season),
       },
     ];
   },
 );
+
+export const mobileStepHeights = trajectoryStorySteps.map((step) => {
+  if (step.kind === "opening") return MOBILE_STEP_HEIGHTS.opening;
+  if (step.kind === "advance") return MOBILE_STEP_HEIGHTS.advance;
+
+  return step.noteId
+    ? MOBILE_STEP_HEIGHTS.narrativePause
+    : MOBILE_STEP_HEIGHTS.pause;
+});

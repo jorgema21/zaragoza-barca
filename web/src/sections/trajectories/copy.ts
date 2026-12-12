@@ -38,7 +38,7 @@ export const trajectoryCopy = {
   },
 };
 
-export const trajectoryCartelaCopy = {
+export const trajectoryNoteCopy = {
   es: {
     zgz_descenso_2013:
       "Aquella temporada, el Barça ganó la Liga y el Real Zaragoza descendió. Desde entonces, no ha vuelto a Primera.",
