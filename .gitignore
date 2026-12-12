@@ -24,7 +24,10 @@ Thumbs.db
 *.tmp
 *.log
 
-# Photoshop
+# Graphic source files
+/assets/originals/
+/assets/photoshop/
+*.psd
 *.psb
 
 # VS Code
