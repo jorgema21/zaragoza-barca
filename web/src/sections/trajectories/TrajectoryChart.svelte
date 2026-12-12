@@ -169,7 +169,7 @@
       {#each mobileNotes as club (club.id)}
         <div
           class={`note-slot grid-item ${club.className}`}
-          style:--column-start={club.id === "1" ? 1 : 2}
+          style:--column-start={club.id === "1" ? 1 : 3}
           style:--column-span={2}
         >
           {#each club.labels as label (label)}
