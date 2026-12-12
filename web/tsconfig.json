@@ -11,5 +11,11 @@
     "noEmit": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src/**/*.js", "src/**/*.ts", "src/**/*.svelte", "vite.config.js", "eslint.config.js"]
+  "include": [
+    "src/**/*.js",
+    "src/**/*.ts",
+    "src/**/*.svelte",
+    "vite.config.js",
+    "eslint.config.js"
+  ]
 }

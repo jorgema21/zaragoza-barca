@@ -20,7 +20,9 @@
 
   onMount(() => {
     if (entryTarget) {
-      document.getElementById(entryTarget)?.scrollIntoView({ behavior: "instant" });
+      document
+        .getElementById(entryTarget)
+        ?.scrollIntoView({ behavior: "instant" });
     }
   });
 

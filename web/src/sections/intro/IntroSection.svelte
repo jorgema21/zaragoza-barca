@@ -93,10 +93,7 @@
     {/if}
 
     {#if contentReady}
-      <a
-        class="scroll-cue"
-        href="#last-meeting"
-        aria-label={copy.continueLabel}
+      <a class="scroll-cue" href="#last-meeting" aria-label={copy.continueLabel}
       ></a>
     {/if}
   </div>

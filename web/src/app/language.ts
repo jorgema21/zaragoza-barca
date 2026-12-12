@@ -1,1 +1,1 @@
-export type Language = 'es' | 'en-GB'
+export type Language = "es" | "en-GB";
