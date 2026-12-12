@@ -1,49 +1,47 @@
 <script lang="ts">
   import type { Language } from "../../app/language";
   import { observeSteps } from "../../shared/scrollytelling/observeSteps";
-  import { trajectoryCopy } from "./copy";
+  import { trajectoryCartelaCopy, trajectoryCopy } from "./copy";
   import { trajectories } from "./data";
   import { trajectoryStorySteps } from "./storySteps";
   import TrajectoryChart from "./TrajectoryChart.svelte";
+  import { mobileStepHeights } from "./verticalStoryLayout";
 
-  const STORY_MEDIA =
-    "(min-width: 64rem) and (prefers-reduced-motion: no-preference)";
-  const PREVIEW_END_YEAR = 2014;
-
-  const previewSteps = trajectoryStorySteps.filter(
-    (step) =>
-      (step.kind === "advance" ? step.toYear : step.year) <= PREVIEW_END_YEAR,
-  );
-
-  const pauseCopy = {
-    es: {
-      2012: "Aquella temporada, el Barça ganó la Liga y el Real Zaragoza descendió. Desde entonces, no ha vuelto a Primera.",
-      2014: "El Barça ganó la Liga. El Zaragoza se quedó sin ascenso en la final del playoff ante Las Palmas.",
-    },
-    "en-GB": {
-      2012: "Barcelona won La Liga that season, while Real Zaragoza were relegated. Zaragoza have yet to return to the top flight.",
-      2014: "Barcelona won La Liga. Real Zaragoza missed out on promotion in the play-off final against Las Palmas.",
-    },
-  } satisfies Record<Language, Readonly<Record<number, string>>>;
+  const DESKTOP_MEDIA = "(min-width: 64rem)";
+  const REDUCED_MOTION_MEDIA = "(prefers-reduced-motion: reduce)";
 
   let { language }: { language: Language } = $props();
 
   let stepContainer = $state<HTMLElement>();
+  let desktopLayout = $state(false);
   let storyEnabled = $state(false);
   let activeIndex = $state(-1);
   let progress = $state(0);
-
   let chartHeight = $state(0);
+
+  const orientation = $derived(desktopLayout ? "horizontal" : "vertical");
+  const activeStep = $derived(trajectoryStorySteps[activeIndex]);
+  const activePause = $derived(
+    storyEnabled && activeStep?.kind === "pause" ? activeStep : undefined,
+  );
+  const activeMilestones = $derived(activePause?.milestones ?? []);
+  const activeCartelaId = $derived(
+    desktopLayout ? undefined : activePause?.cartelaId,
+  );
+  const cartelaOffset = $derived(
+    `calc(${(1 - progress) * 100}svh - ${progress * 100}%)`,
+  );
 
   const revealYear = $derived.by(() => {
     if (!storyEnabled) return undefined;
+    if (!activeStep) return trajectories[0].startYear - 1;
 
-    const step = previewSteps[activeIndex];
-    if (!step) return trajectories[0].startYear - 1;
+    if (activeStep.kind === "advance") {
+      const { fromYear, toYear } = activeStep;
+      return fromYear + (toYear - fromYear) * progress;
+    }
 
-    return step.kind === "advance"
-      ? step.fromYear + (step.toYear - step.fromYear) * progress
-      : step.year;
+    return activeStep.year;
   });
 
   $effect(() => {
@@ -52,17 +50,20 @@
     const steps = Array.from(
       stepContainer.querySelectorAll<HTMLElement>("[data-story-step]"),
     );
-    const media = window.matchMedia(STORY_MEDIA);
+    const desktop = window.matchMedia(DESKTOP_MEDIA);
+    const reducedMotion = window.matchMedia(REDUCED_MOTION_MEDIA);
     let stopObserving: (() => void) | undefined;
 
     function configure() {
       stopObserving?.();
       stopObserving = undefined;
-      storyEnabled = media.matches;
+
+      desktopLayout = desktop.matches;
+      storyEnabled = !reducedMotion.matches && steps.length > 0;
       activeIndex = -1;
       progress = 0;
 
-      if (!media.matches) return;
+      if (reducedMotion.matches || steps.length === 0) return;
 
       stopObserving = observeSteps(steps, {
         onEnter: ({ index, direction }) => {
@@ -85,28 +86,40 @@
     }
 
     configure();
-    media.addEventListener("change", configure);
+    desktop.addEventListener("change", configure);
+    reducedMotion.addEventListener("change", configure);
 
     return () => {
       stopObserving?.();
-      media.removeEventListener("change", configure);
+      desktop.removeEventListener("change", configure);
+      reducedMotion.removeEventListener("change", configure);
     };
   });
 </script>
 
-<section class="editorial-grid" aria-labelledby="trajectories-title">
+<section
+  class="trajectories editorial-grid"
+  aria-labelledby="trajectories-title"
+>
   <h2 class="grid-item grid-full" id="trajectories-title">
     {trajectoryCopy[language].title}
   </h2>
 
-  <div class="story grid-item grid-full editorial-grid">
+  <div class="story-stage grid-item grid-full editorial-grid">
     <div
       class="story-chart grid-item"
       style="--column-span: 4; --wide-column-start: 5; --wide-column-span: 8"
       bind:clientHeight={chartHeight}
       style:--chart-height={`${chartHeight}px`}
     >
-      <TrajectoryChart rows={trajectories} {language} {revealYear} />
+      <TrajectoryChart
+        rows={trajectories}
+        {language}
+        {orientation}
+        {revealYear}
+        {activeMilestones}
+        smoothReveal={storyEnabled && activeStep?.kind === "advance"}
+      />
     </div>
 
     <div
@@ -114,17 +127,31 @@
       style="--column-span: 4; --wide-column-start: 1; --wide-column-span: 4"
       bind:this={stepContainer}
     >
-      {#each previewSteps as step, index (index)}
-        <div class="story-step" data-story-step>
-          {#if step.kind === "pause" && (step.year === 2012 || step.year === 2014)}
+      {#each trajectoryStorySteps as step, index (index)}
+        <div
+          class="story-step"
+          class:pause={step.kind === "pause"}
+          data-story-step
+          style:--mobile-step-height={`${mobileStepHeights[index]}px`}
+        >
+          {#if step.kind === "pause" && step.cartelaId}
             <p class="story-note" class:active={index === activeIndex}>
-              {pauseCopy[language][step.year]}
+              {trajectoryCartelaCopy[language][step.cartelaId]}
             </p>
           {/if}
         </div>
       {/each}
     </div>
   </div>
+
+  {#if activeCartelaId}
+    <p
+      class="story-note travelling-note"
+      style:--cartela-offset={cartelaOffset}
+    >
+      {trajectoryCartelaCopy[language][activeCartelaId]}
+    </p>
+  {/if}
 </section>
 
 <style>
@@ -133,15 +160,23 @@
     margin: 0;
   }
 
+  .story-steps {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .story-step:empty {
+    display: none;
+  }
+
   .story-note {
+    min-inline-size: 0;
     padding-block: var(--space-2);
     border-block-start: 1px solid var(--color-border);
-    min-inline-size: 0;
-    white-space: normal;
     overflow-wrap: anywhere;
   }
 
-  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) {
     .story-chart,
     .story-steps {
       --row-start: 1;
@@ -156,10 +191,60 @@
       align-self: start;
     }
 
-    .story-step {
+    .story-steps {
+      gap: 0;
+    }
+  }
+
+  @media (width < 64rem) and (prefers-reduced-motion: no-preference) {
+    .trajectories {
+      padding-block-end: 50svh;
+    }
+
+    .story-steps {
+      padding-block-start: 52svh;
+      pointer-events: none;
+    }
+
+    .story-chart,
+    .story-steps {
+      --column-start: 1;
+    }
+
+    .story-step,
+    .story-step:empty {
+      display: block;
+      min-block-size: var(--mobile-step-height);
+    }
+
+    .story-steps .story-note {
+      display: none;
+    }
+
+    .travelling-note {
+      position: fixed;
+      z-index: 5;
+      inset-block-start: 0;
+      inset-inline: var(--page-gutter);
+      max-inline-size: 32rem;
+      margin-inline: auto;
+      padding: var(--space-2);
+      background: var(--color-background);
+      transform: translateY(var(--cartela-offset));
+      pointer-events: none;
+    }
+  }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .story-step,
+    .story-step:empty {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       align-items: center;
+      min-block-size: 24svh;
+    }
+
+    .story-step.pause {
       min-block-size: 48svh;
     }
 

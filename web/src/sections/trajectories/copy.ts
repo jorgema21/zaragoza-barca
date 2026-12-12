@@ -38,13 +38,44 @@ export const trajectoryCopy = {
   },
 };
 
-export const trajectoryAnnotationCopy = {
+export const trajectoryCartelaCopy = {
   es: {
-    zgz_descenso_2013: "El Zaragoza desciende a Segunda.",
-    zgz_descenso_2026: "El Zaragoza desciende a Primera Federación.",
+    zgz_descenso_2013:
+      "Aquella temporada, el Barça ganó la Liga y el Real Zaragoza descendió. Desde entonces, no ha vuelto a Primera.",
+    zgz_descenso_2026:
+      "Trece temporadas después de bajar de Primera, el Zaragoza descendió a Primera Federación.",
   },
   "en-GB": {
-    zgz_descenso_2013: "Real Zaragoza are relegated to the second tier.",
-    zgz_descenso_2026: "Real Zaragoza are relegated to the third tier.",
+    zgz_descenso_2013:
+      "Barcelona won La Liga that season, while Real Zaragoza were relegated. Zaragoza have yet to return to the top flight.",
+    zgz_descenso_2026:
+      "Thirteen seasons after dropping out of La Liga, Zaragoza were relegated to the third tier.",
   },
 } satisfies Record<Language, Record<AnnotationId, string>>;
+
+export const leagueChampionLabel = {
+  es: "Campeón de Liga",
+  "en-GB": "La Liga champions",
+} satisfies Record<Language, string>;
+
+export const trajectoryMilestoneCopy: Record<
+  Language,
+  Readonly<Record<string, string | undefined>>
+> = {
+  es: {
+    zgz_descenso_2013: "Descenso a Segunda",
+    zgz_promocion_2015: "Sin ascenso en la final",
+    zgz_promocion_2018: "Eliminado en semifinales",
+    zgz_promocion_2020: "Sin ascenso en el playoff",
+    bar_tercero_2021: "Tercero en Liga",
+    zgz_descenso_2026: "Descenso a Primera Federación",
+  },
+  "en-GB": {
+    zgz_descenso_2013: "Relegated to the second tier",
+    zgz_promocion_2015: "Beaten in the play-off final",
+    zgz_promocion_2018: "Beaten in the play-off semi-finals",
+    zgz_promocion_2020: "Missed out in the play-offs",
+    bar_tercero_2021: "Third in La Liga",
+    zgz_descenso_2026: "Relegated to the third tier",
+  },
+};
