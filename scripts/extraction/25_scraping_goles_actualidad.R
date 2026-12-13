@@ -212,12 +212,6 @@ write_csv(
 )
 
 if (!all(registro$correcto)) {
-  print(
-    registro |> filter(!correcto),
-    n = Inf,
-    width = Inf
-  )
-  
   stop("Hay fichas con errores. Revisa el registro.")
 }
 
@@ -272,12 +266,6 @@ write_csv(
 )
 
 if (!all(control$coincide)) {
-  print(
-    control |> filter(!coincide),
-    n = Inf,
-    width = Inf
-  )
-  
   stop("Hay marcadores que no coinciden con los goles extraídos.")
 }
 

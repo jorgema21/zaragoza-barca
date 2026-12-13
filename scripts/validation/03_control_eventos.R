@@ -72,7 +72,6 @@ discrepancias <- control_goles |>
   )
 
 if (nrow(discrepancias) > 0L) {
-  print(discrepancias, n = Inf)
   stop("Los goles extraídos no coinciden con los marcadores.")
 }
 

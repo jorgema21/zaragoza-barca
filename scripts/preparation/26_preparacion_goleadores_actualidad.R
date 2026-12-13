@@ -156,12 +156,6 @@ control_clubes <- actualidad |>
   )
 
 if (!all(control_clubes$coincide)) {
-  print(
-    control_clubes |> filter(!coincide),
-    n = Inf,
-    width = Inf
-  )
-  
   stop("Faltan goles o hay duplicados en algún partido.")
 }
 
