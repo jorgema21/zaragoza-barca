@@ -51,3 +51,10 @@ Thumbs.db
 /data/raw/clasificaciones_actuales.csv
 /data/raw/registro_jugadores.csv
 /data/raw/trayectorias_jugadores.csv
+
+# Copias de seguridad locales
+backups/
+PF01-backups/
+*.bak
+*.backup
+*~
