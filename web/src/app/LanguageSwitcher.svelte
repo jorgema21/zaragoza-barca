@@ -54,10 +54,10 @@
   nav {
     position: fixed;
     z-index: 10;
-    inset-block-start: max(var(--space-1), env(safe-area-inset-top, 0px));
+    inset-block-start: max(var(--space-2), env(safe-area-inset-top, 0px));
     inset-inline-end: max(var(--page-gutter), env(safe-area-inset-right, 0px));
     display: flex;
-    gap: var(--space-2);
+    gap: var(--space-4);
     font-size: 0.8125rem;
   }
 

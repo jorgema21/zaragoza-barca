@@ -313,8 +313,8 @@
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
-    margin: var(--space-1) 0 var(--space-2);
+    gap: var(--space-2) var(--space-6);
+    margin: var(--space-2) 0 var(--space-4);
     padding: 0;
     list-style: none;
     font-size: 0.875rem;
@@ -323,7 +323,7 @@
   .legend li::before {
     display: inline-block;
     inline-size: 1.25rem;
-    margin-inline-end: var(--space-1);
+    margin-inline-end: var(--space-2);
     border-block-start: 2px solid currentColor;
     vertical-align: middle;
     content: "";

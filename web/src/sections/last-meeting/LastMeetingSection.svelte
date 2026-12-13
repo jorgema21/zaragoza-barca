@@ -52,7 +52,7 @@
     align-items: center;
     align-content: center;
     min-block-size: 100svh;
-    padding-block: var(--space-3);
+    padding-block: var(--space-6);
   }
 
   .meeting-text {
@@ -87,7 +87,7 @@
   @keyframes meeting-reveal {
     from {
       opacity: 0;
-      transform: translateY(var(--space-3));
+      transform: translateY(var(--space-6));
     }
 
     to {

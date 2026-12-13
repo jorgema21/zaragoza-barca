@@ -158,7 +158,7 @@
 
   .story-steps {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-4);
   }
 
   .story-step:empty {
@@ -167,7 +167,7 @@
 
   .story-note {
     min-inline-size: 0;
-    padding-block: var(--space-2);
+    padding-block: var(--space-4);
     border-block-start: 1px solid var(--color-border);
     overflow-wrap: anywhere;
   }
@@ -181,7 +181,7 @@
     .story-chart {
       position: sticky;
       inset-block-start: max(
-        var(--space-3),
+        var(--space-6),
         calc((100svh - var(--chart-height)) / 2)
       );
       align-self: start;
@@ -224,7 +224,7 @@
       inset-inline: var(--page-gutter);
       max-inline-size: 32rem;
       margin-inline: auto;
-      padding: var(--space-2);
+      padding: var(--space-4);
       background: var(--color-background);
       transform: translateY(var(--note-offset));
       pointer-events: none;

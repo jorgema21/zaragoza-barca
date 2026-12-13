@@ -109,8 +109,8 @@
     align-items: center;
     min-block-size: 100svh;
     padding-inline: var(--page-gutter);
-    padding-block-start: var(--space-3);
-    padding-block-end: max(var(--space-3), env(safe-area-inset-bottom, 0px));
+    padding-block-start: var(--space-6);
+    padding-block-end: max(var(--space-6), env(safe-area-inset-bottom, 0px));
     text-align: center;
   }
 
@@ -165,7 +165,7 @@
   .crests {
     --crest-height: clamp(5rem, 18vmin, 12rem);
     --zaragoza-height: calc(var(--crest-height) * 1.18);
-    --crest-gap: clamp(var(--space-3), 5vw, 4rem);
+    --crest-gap: clamp(var(--space-6), 5vw, 4rem);
     --crest-clearance: clamp(3.5rem, 9vmin, 6rem);
     --crest-rule-offset: 50px;
 
@@ -302,7 +302,7 @@
     .intro {
       grid-template-rows: repeat(4, auto);
       align-content: center;
-      row-gap: var(--space-2);
+      row-gap: var(--space-4);
     }
 
     .elapsed,

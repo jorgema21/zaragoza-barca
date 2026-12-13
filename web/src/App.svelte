@@ -73,6 +73,6 @@
   .report-content {
     max-inline-size: var(--content-max-width);
     margin-inline: auto;
-    padding: var(--space-3) var(--page-gutter);
+    padding: var(--space-6) var(--page-gutter);
   }
 </style>
