@@ -49,6 +49,8 @@
 
 <style>
   .last-meeting {
+    --meeting-reveal-distance: 1.5rem;
+
     align-items: center;
     align-content: center;
     min-block-size: 100svh;
@@ -56,17 +58,19 @@
   }
 
   .meeting-text {
-    margin: 0;
-    max-inline-size: 38ch;
+    max-inline-size: var(--reading-max-width);
+    margin-inline: auto;
+    text-wrap: pretty;
   }
 
   .score {
     color: var(--color-heading);
     font-family: var(--font-display);
-    font-size: clamp(5rem, 14vw, 12rem);
-    font-weight: 700;
-    line-height: 1;
+    font-size: var(--font-size-score);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-score);
     text-align: center;
+    white-space: nowrap;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -87,7 +91,7 @@
   @keyframes meeting-reveal {
     from {
       opacity: 0;
-      transform: translateY(var(--space-6));
+      transform: translateY(var(--meeting-reveal-distance));
     }
 
     to {

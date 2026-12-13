@@ -301,32 +301,42 @@
 <style>
   .trajectory-chart {
     min-inline-size: 0;
-    margin: 0;
+    line-height: var(--line-height-compact);
   }
 
-  figcaption,
-  .note-slot,
-  .milestone text {
-    font-weight: 600;
+  figcaption {
+    color: var(--color-heading);
+    font-size: var(--font-size-chart-title);
+    font-weight: var(--font-weight-bold);
+    text-wrap: balance;
   }
 
   .legend {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-6);
-    margin: var(--space-2) 0 var(--space-4);
+    margin-block: var(--space-2) var(--space-4);
     padding: 0;
     list-style: none;
-    font-size: 0.875rem;
+    font-size: var(--font-size-legend);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .legend li::before {
-    display: inline-block;
-    inline-size: 1.25rem;
-    margin-inline-end: var(--space-2);
-    border-block-start: 2px solid currentColor;
-    vertical-align: middle;
     content: "";
+    flex: none;
+    inline-size: var(--space-5);
+    border-block-start: 2px solid currentColor;
+  }
+
+  .legend .provisional {
+    color: var(--color-text-secondary);
   }
 
   .legend .provisional::before {
@@ -335,22 +345,24 @@
 
   .milestone-notes {
     align-items: start;
-    font-size: 0.875rem;
+  }
+
+  .note-slot,
+  .milestone text {
+    font-size: var(--font-size-annotation);
+    font-weight: var(--font-weight-bold);
   }
 
   .note-slot {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     overflow-wrap: anywhere;
+    text-wrap: pretty;
   }
 
   .note-size,
   .note-content {
     grid-area: 1 / 1;
-  }
-
-  .note-slot p {
-    margin: 0;
   }
 
   .note-size {
@@ -363,18 +375,22 @@
   }
 
   text {
-    fill: var(--color-text);
-    font-size: 0.75rem;
+    fill: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-regular);
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   .division-band {
     fill: none;
-    stroke: var(--color-border);
+    stroke: var(--color-border-informative);
+    stroke-width: 1;
   }
 
   .reference {
-    stroke: var(--color-text);
-    stroke-opacity: 0.55;
+    stroke: var(--color-text-secondary);
+    stroke-width: 1;
   }
 
   .zaragoza {
@@ -399,5 +415,11 @@
   .club-point,
   .milestone text {
     fill: currentColor;
+  }
+
+  @media (min-width: 64rem) {
+    .legend {
+      margin-block-end: var(--space-6);
+    }
   }
 </style>

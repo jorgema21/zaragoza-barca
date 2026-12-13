@@ -101,8 +101,6 @@
 
 <style>
   .intro {
-    --intro-title-size: clamp(2rem, 10vw, 7rem);
-
     position: relative;
     grid-template-rows: minmax(0, 1fr);
     row-gap: 0;
@@ -121,14 +119,10 @@
     --row-start: 1;
   }
 
-  .elapsed,
-  h1,
-  .intro-byline {
-    margin: 0;
-  }
-
   .elapsed {
-    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-size: var(--font-size-lead);
+    line-height: var(--line-height-lead);
+    text-wrap: balance;
     animation: fade-in 1100ms ease-out both;
     transition: transform 1000ms ease;
   }
@@ -141,8 +135,9 @@
     display: inline-grid;
     color: var(--color-editorial-accent);
     font-family: var(--font-display);
-    font-size: 1.3em;
-    font-weight: 700;
+    font-size: var(--font-size-counter);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-section);
     white-space: nowrap;
   }
 
@@ -152,25 +147,18 @@
   }
 
   h1 {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-size: var(--intro-title-size);
-    font-weight: 700;
-    line-height: 0.95;
     text-transform: uppercase;
-    text-wrap: balance;
     transition: opacity 1400ms ease-out;
   }
 
   .crests {
     --crest-height: clamp(5rem, 18vmin, 12rem);
     --zaragoza-height: calc(var(--crest-height) * 1.18);
-    --crest-gap: clamp(var(--space-6), 5vw, 4rem);
-    --crest-clearance: clamp(3.5rem, 9vmin, 6rem);
-    --crest-rule-offset: 50px;
+    --crest-gap: clamp(var(--space-6), 5vw, var(--space-16));
+    --crest-clearance: clamp(3.5rem, 9vmin, var(--space-24));
+    --crest-rule-offset: var(--space-12);
 
     position: relative;
-    isolation: isolate;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -185,40 +173,22 @@
     display: block;
     inline-size: auto;
     block-size: var(--crest-height);
-    filter: drop-shadow(0 2px 2px rgb(29 25 23 / 14%))
-      drop-shadow(0 12px 10px rgb(29 25 23 / 12%)) saturate(0.8);
   }
 
   .crests .crest-zaragoza {
     block-size: var(--zaragoza-height);
   }
 
-  .crests::before,
   .crests::after {
     content: "";
     position: absolute;
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-
-  .crests::before {
-    z-index: -1;
-    inset-block-start: -20%;
-    inline-size: min(80vw, 34rem);
-    block-size: 125%;
-    background: radial-gradient(
-      ellipse at 50% 35%,
-      rgb(255 255 255 / 65%),
-      transparent 72%
-    );
-  }
-
-  .crests::after {
     inset-block-start: calc(100% + var(--crest-rule-offset));
+    inset-inline-start: 50%;
     inline-size: 80vw;
     block-size: 1px;
     background: var(--color-border);
+    transform: translateX(-50%);
+    pointer-events: none;
   }
 
   .elapsed-value span,
@@ -234,7 +204,7 @@
   }
 
   .intro-footer {
-    --scroll-cue-size: 3rem;
+    --scroll-cue-size: var(--space-12);
 
     align-self: end;
     display: grid;
@@ -244,8 +214,9 @@
 
   .intro-byline {
     grid-row: 1;
-    color: var(--color-text);
-    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-byline);
+    line-height: var(--line-height-compact);
     animation: fade-in 600ms ease-out both;
   }
 
@@ -260,8 +231,8 @@
 
   .scroll-cue::before {
     content: "";
-    inline-size: 0.85rem;
-    block-size: 0.85rem;
+    inline-size: var(--space-3);
+    block-size: var(--space-3);
     border-inline-end: 2px solid currentColor;
     border-block-end: 2px solid currentColor;
     transform: rotate(45deg);
@@ -281,6 +252,7 @@
     from {
       opacity: 0;
     }
+
     to {
       opacity: 1;
     }

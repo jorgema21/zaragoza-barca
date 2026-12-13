@@ -2,7 +2,10 @@
   color: var(--color-text);
   background: var(--color-background);
   font-family: var(--font-body);
-  line-height: 1.5;
+  font-size: 100%;
+  font-weight: var(--font-weight-regular);
+  font-variant-numeric: lining-nums;
+  line-height: var(--line-height-body);
 }
 
 *,
@@ -13,6 +16,58 @@
 
 body {
   margin: 0;
+  font-size: var(--font-size-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+}
+
+h2 {
+  font-size: var(--font-size-section);
+  line-height: var(--line-height-section);
+}
+
+h3 {
+  font-size: var(--font-size-subheading);
+  line-height: var(--line-height-subheading);
+}
+
+strong,
+b {
+  font-weight: var(--font-weight-bold);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 a {
@@ -20,6 +75,6 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-link);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }

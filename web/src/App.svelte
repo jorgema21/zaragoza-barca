@@ -62,7 +62,7 @@
   />
 
   {#if contentReady}
-    <div class="report-content">
+    <div class="report-content editorial-container">
       <LastMeetingSection {language} />
       <TrajectoriesSection {language} />
     </div>
@@ -71,8 +71,6 @@
 
 <style>
   .report-content {
-    max-inline-size: var(--content-max-width);
-    margin-inline: auto;
-    padding: var(--space-6) var(--page-gutter);
+    padding-block: var(--space-6);
   }
 </style>

@@ -58,21 +58,31 @@
     inset-inline-end: max(var(--page-gutter), env(safe-area-inset-right, 0px));
     display: flex;
     gap: var(--space-4);
-    font-size: 0.8125rem;
+    font-size: var(--font-size-interface);
+    line-height: var(--line-height-compact);
   }
 
   a {
     display: grid;
     align-items: center;
     min-block-size: 2.75rem;
-    color: var(--color-text);
-    font-weight: 400;
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-regular);
     text-decoration: none;
   }
 
   a[aria-current="page"] {
+    color: var(--color-heading);
+    font-weight: var(--font-weight-bold);
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-editorial-accent);
+    text-decoration-thickness: 2px;
     text-underline-offset: 0.3em;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-editorial-accent);
+    }
   }
 </style>

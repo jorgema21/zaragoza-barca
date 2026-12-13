@@ -19,4 +19,15 @@
 
   --page-gutter: clamp(var(--space-4), 4vw, var(--space-12));
   --content-max-width: 72rem;
+  --reading-max-width: 65ch;
+
+  --grid-column-gap: var(--space-4);
+  --grid-row-gap: var(--space-4);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --grid-column-gap: var(--space-6);
+    --grid-row-gap: var(--space-6);
+  }
 }

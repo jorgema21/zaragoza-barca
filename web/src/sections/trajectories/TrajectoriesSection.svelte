@@ -100,7 +100,11 @@
   class="trajectories editorial-grid"
   aria-labelledby="trajectories-title"
 >
-  <h2 class="grid-item grid-full" id="trajectories-title">
+  <h2
+    class="grid-item"
+    id="trajectories-title"
+    style="--column-span: 4; --wide-column-start: 2; --wide-column-span: 10"
+  >
     {trajectoryCopy[language].title}
   </h2>
 
@@ -151,9 +155,16 @@
 </section>
 
 <style>
-  h2,
-  .story-note {
-    margin: 0;
+  .trajectories {
+    --grid-row-gap: clamp(var(--space-8), 4vw, var(--space-12));
+  }
+
+  h2 {
+    text-align: center;
+  }
+
+  .story-stage {
+    --grid-row-gap: var(--space-4);
   }
 
   .story-steps {
@@ -169,6 +180,9 @@
     min-inline-size: 0;
     padding-block: var(--space-4);
     border-block-start: 1px solid var(--color-border);
+    font-size: var(--font-size-note);
+    line-height: var(--line-height-note);
+    text-wrap: pretty;
     overflow-wrap: anywhere;
   }
 
@@ -245,6 +259,7 @@
     }
 
     .story-note {
+      padding-block: var(--space-6);
       opacity: 0;
       transition: opacity 250ms ease-out;
     }
