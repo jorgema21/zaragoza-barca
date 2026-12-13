@@ -5,6 +5,7 @@
   import IntroSection from "@sections/intro/IntroSection.svelte";
   import LastMeetingSection from "@sections/last-meeting/LastMeetingSection.svelte";
   import TrajectoriesSection from "@sections/trajectories/TrajectoriesSection.svelte";
+  import CalendarSection from "@sections/calendar/CalendarSection.svelte";
 
   let { language: initialLanguage }: { language: Language } = $props();
 
@@ -14,6 +15,12 @@
   const entryTarget = ["last-meeting", "trajectories-title"].includes(fragment)
     ? fragment
     : undefined;
+
+  const descriptions = {
+    es: "El Real Zaragoza y el FC Barcelona vuelven a enfrentarse tras trece años. Un reportaje interactivo sobre sus trayectorias y sus duelos históricos.",
+    "en-GB":
+      "Real Zaragoza and FC Barcelona meet again after 13 years. An interactive look at their paths since 2013 and their head-to-head history.",
+  };
 
   let language = $derived(initialLanguage);
   let contentReady = $state(entryTarget !== undefined);
@@ -32,6 +39,13 @@
 
     language = path === english ? "en-GB" : "es";
     document.documentElement.lang = language;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", descriptions[language]);
+    document.title =
+      language === "es"
+        ? "El reencuentro | Real Zaragoza y FC Barcelona"
+        : "The Reunion | Real Zaragoza and FC Barcelona";
   }
 
   function changeLanguage(nextLanguage: Language) {
@@ -65,11 +79,18 @@
     <div class="report-content editorial-container">
       <LastMeetingSection {language} />
       <TrajectoriesSection {language} />
+      <CalendarSection {language} />
     </div>
   {/if}
 </main>
 
 <style>
+  main {
+    --switcher-space: calc(
+      max(var(--space-2), env(safe-area-inset-top, 0px)) + 3.5rem
+    );
+  }
+
   .report-content {
     padding-block: var(--space-6);
   }
