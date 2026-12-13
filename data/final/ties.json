@@ -1,0 +1,156 @@
+[
+  {
+    "id": "1944-45__Copa del Rey__Ronda Previa",
+    "season": "1944-45",
+    "competition": "Copa del Rey",
+    "stage": "Ronda Previa",
+    "winnerClubId": "1",
+    "zaragozaGoals": 1,
+    "barcelonaGoals": 10,
+    "matchCount": 2,
+    "matchIds": ["512367", "512380"]
+  },
+  {
+    "id": "1957-58__Copa del Rey__Octavos de final",
+    "season": "1957-58",
+    "competition": "Copa del Rey",
+    "stage": "Octavos de final",
+    "winnerClubId": "1",
+    "zaragozaGoals": 3,
+    "barcelonaGoals": 12,
+    "matchCount": 2,
+    "matchIds": ["503020", "503028"]
+  },
+  {
+    "id": "1962-63__Copa del Rey__Final",
+    "season": "1962-63",
+    "competition": "Copa del Rey",
+    "stage": "Final",
+    "winnerClubId": "1",
+    "zaragozaGoals": 1,
+    "barcelonaGoals": 3,
+    "matchCount": 1,
+    "matchIds": ["503560"]
+  },
+  {
+    "id": "1963-64__Copa del Rey__Semifinal",
+    "season": "1963-64",
+    "competition": "Copa del Rey",
+    "stage": "Semifinal",
+    "winnerClubId": "39",
+    "zaragozaGoals": 4,
+    "barcelonaGoals": 3,
+    "matchCount": 2,
+    "matchIds": ["503655", "503657"]
+  },
+  {
+    "id": "1964-65__Copa del Rey__Cuartos de final",
+    "season": "1964-65",
+    "competition": "Copa del Rey",
+    "stage": "Cuartos de final",
+    "winnerClubId": "39",
+    "zaragozaGoals": 7,
+    "barcelonaGoals": 4,
+    "matchCount": 2,
+    "matchIds": ["503750", "503752"]
+  },
+  {
+    "id": "1965-66__Copa del Rey__Semifinal",
+    "season": "1965-66",
+    "competition": "Copa del Rey",
+    "stage": "Semifinal",
+    "winnerClubId": "39",
+    "zaragozaGoals": 3,
+    "barcelonaGoals": 2,
+    "matchCount": 2,
+    "matchIds": ["503856", "503858"]
+  },
+  {
+    "id": "1965-66__Copa de Ferias__Final",
+    "season": "1965-66",
+    "competition": "Copa de Ferias",
+    "stage": "Final",
+    "winnerClubId": "1",
+    "zaragozaGoals": 3,
+    "barcelonaGoals": 4,
+    "matchCount": 2,
+    "matchIds": ["470135", "470136"]
+  },
+  {
+    "id": "1974-75__Copa del Rey__Cuartos de final",
+    "season": "1974-75",
+    "competition": "Copa del Rey",
+    "stage": "Cuartos de final",
+    "winnerClubId": "39",
+    "zaragozaGoals": 1,
+    "barcelonaGoals": 0,
+    "matchCount": 2,
+    "matchIds": ["512014", "512017"]
+  },
+  {
+    "id": "1985-86__Copa del Rey__Final",
+    "season": "1985-86",
+    "competition": "Copa del Rey",
+    "stage": "Final",
+    "winnerClubId": "39",
+    "zaragozaGoals": 1,
+    "barcelonaGoals": 0,
+    "matchCount": 1,
+    "matchIds": ["515760"]
+  },
+  {
+    "id": "1994-95__Supercopa__Final",
+    "season": "1994-95",
+    "competition": "Supercopa",
+    "stage": "Final",
+    "winnerClubId": "1",
+    "zaragozaGoals": 5,
+    "barcelonaGoals": 6,
+    "matchCount": 2,
+    "matchIds": ["490080", "490081"]
+  },
+  {
+    "id": "1997-98__Copa del Rey__Semifinal",
+    "season": "1997-98",
+    "competition": "Copa del Rey",
+    "stage": "Semifinal",
+    "winnerClubId": "1",
+    "zaragozaGoals": 2,
+    "barcelonaGoals": 5,
+    "matchCount": 2,
+    "matchIds": ["502156", "502159"]
+  },
+  {
+    "id": "2003-04__Copa del Rey__Cuartos de final",
+    "season": "2003-04",
+    "competition": "Copa del Rey",
+    "stage": "Cuartos de final",
+    "winnerClubId": "39",
+    "zaragozaGoals": 2,
+    "barcelonaGoals": 1,
+    "matchCount": 2,
+    "matchIds": ["501312", "501317"]
+  },
+  {
+    "id": "2005-06__Copa del Rey__Cuartos de final",
+    "season": "2005-06",
+    "competition": "Copa del Rey",
+    "stage": "Cuartos de final",
+    "winnerClubId": "39",
+    "zaragozaGoals": 5,
+    "barcelonaGoals": 4,
+    "matchCount": 2,
+    "matchIds": ["500971", "500974"]
+  },
+  {
+    "id": "2006-07__Copa del Rey__Cuartos de final",
+    "season": "2006-07",
+    "competition": "Copa del Rey",
+    "stage": "Cuartos de final",
+    "winnerClubId": "1",
+    "zaragozaGoals": 2,
+    "barcelonaGoals": 2,
+    "matchCount": 2,
+    "matchIds": ["500851", "500855"]
+  }
+]
