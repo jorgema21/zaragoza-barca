@@ -16,6 +16,7 @@
   let storyEnabled = $state(false);
   let activeIndex = $state(-1);
   let progress = $state(0);
+  let reservedHeight = $state(0);
   let chartHeight = $state(0);
 
   const orientation = $derived(desktopLayout ? "horizontal" : "vertical");
@@ -115,7 +116,13 @@
       bind:clientHeight={chartHeight}
       style:--chart-height={`${chartHeight}px`}
     >
+      <div
+        class="switcher-clearance"
+        aria-hidden="true"
+        bind:clientHeight={reservedHeight}
+      ></div>
       <TrajectoryChart
+        {reservedHeight}
         rows={trajectories}
         {language}
         {orientation}
@@ -159,7 +166,15 @@
     --grid-row-gap: clamp(var(--space-8), 4vw, var(--space-12));
   }
 
+  .switcher-clearance {
+    position: absolute;
+    inline-size: 0;
+    block-size: calc(var(--switcher-space) + var(--space-6));
+    pointer-events: none;
+  }
+
   h2 {
+    scroll-margin-block-start: var(--switcher-space);
     text-align: center;
   }
 
@@ -195,7 +210,7 @@
     .story-chart {
       position: sticky;
       inset-block-start: max(
-        var(--space-6),
+        var(--switcher-space),
         calc((100svh - var(--chart-height)) / 2)
       );
       align-self: start;
@@ -203,14 +218,11 @@
 
     .story-steps {
       gap: 0;
+      padding-block-end: 50dvh;
     }
   }
 
   @media (width < 64rem) and (prefers-reduced-motion: no-preference) {
-    .trajectories {
-      padding-block-end: 50svh;
-    }
-
     .story-steps {
       padding-block-start: 52svh;
       pointer-events: none;

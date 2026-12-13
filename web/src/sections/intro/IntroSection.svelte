@@ -78,7 +78,7 @@
     {copy.elapsedSuffix}
   </p>
 
-  <h1 class="grid-item grid-full" id="intro-title" lang="es">
+  <h1 class="grid-item grid-full" id="intro-title">
     {copy.title}
   </h1>
 

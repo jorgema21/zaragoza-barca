@@ -19,9 +19,9 @@
   ] as const;
 
   const CHART_FRAME = {
-    horizontal: { left: 152, right: 12, top: 12, bottom: 32, height: 330 },
+    horizontal: { left: 152, right: 28, top: 12, bottom: 32, height: 330 },
     vertical: {
-      left: 56,
+      left: 66,
       right: 12,
       top: 34,
       bottom: 12,
@@ -32,17 +32,11 @@
   } as const;
 
   const MARKER_RADIUS = 6;
-  const LABEL_GAP = 4;
   const CLIP_PADDING = 8;
-
-  const shortDivisionNames: Readonly<Record<string, string | undefined>> = {
-    "Primera División": "1ª",
-    "Segunda División": "2ª",
-    "Primera Federación": "1ª RFEF",
-  };
 
   let {
     rows,
+    reservedHeight,
     language,
     orientation,
     revealYear,
@@ -54,6 +48,7 @@
     orientation: Orientation;
     revealYear?: number;
     activeMilestones?: readonly Milestone[];
+    reservedHeight: number;
     smoothReveal?: boolean;
   } = $props();
 
@@ -61,6 +56,7 @@
   const revealId = `${componentId}-trajectory-reveal`;
 
   let width = $state(0);
+  let headingHeight = $state(0);
   let viewportHeight = $state(0);
 
   const copy = $derived(trajectoryCopy[language]);
@@ -69,7 +65,7 @@
   const plotWidth = $derived(Math.max(1, width - frame.left - frame.right));
   const verticalFrame = CHART_FRAME.vertical;
 
-  const plotHeight = $derived(
+  const preferredHeight = $derived(
     horizontal
       ? CHART_FRAME.horizontal.height
       : Math.min(
@@ -79,6 +75,20 @@
             viewportHeight * verticalFrame.viewportShare,
           ),
         ),
+  );
+
+  const plotHeight = $derived(
+    Math.min(
+      preferredHeight,
+      Math.max(
+        verticalFrame.minHeight,
+        viewportHeight -
+          reservedHeight -
+          headingHeight -
+          frame.top -
+          frame.bottom,
+      ),
+    ),
   );
 
   const layout = $derived(
@@ -120,7 +130,7 @@
     }),
   );
 
-  const mobileNotes = $derived(
+  const milestoneNotes = $derived(
     CLUBS.map((club) => ({
       ...club,
       labels: [
@@ -136,10 +146,9 @@
   );
 
   function divisionLabel(division: string) {
-    if (!horizontal) return shortDivisionNames[division] ?? division;
-
-    const names: Readonly<Record<string, string | undefined>> =
-      copy.divisionNames;
+    const names: Readonly<Record<string, string | undefined>> = horizontal
+      ? copy.divisionNames
+      : copy.shortDivisionNames;
     return names[division] ?? division;
   }
 
@@ -155,18 +164,18 @@
 <svelte:window bind:innerHeight={viewportHeight} />
 
 <figure class="trajectory-chart" bind:clientWidth={width}>
-  <figcaption>{copy.caption}</figcaption>
+  <figcaption bind:clientHeight={headingHeight}>
+    <span class="chart-caption">{copy.caption}</span>
 
-  <ul class="legend">
-    {#each CLUBS as club (club.id)}
-      <li class={club.className}>{club.name}</li>
-    {/each}
-    <li class="provisional">{copy.inProgress}</li>
-  </ul>
+    <ul class="legend">
+      {#each CLUBS as club (club.id)}
+        <li class={club.className}>{club.name}</li>
+      {/each}
+      <li class="provisional">{copy.inProgress}</li>
+    </ul>
 
-  {#if !horizontal}
     <div class="milestone-notes editorial-grid">
-      {#each mobileNotes as club (club.id)}
+      {#each milestoneNotes as club (club.id)}
         <div
           class={`note-slot grid-item ${club.className}`}
           style:--column-start={club.id === "1" ? 1 : 3}
@@ -184,7 +193,7 @@
         </div>
       {/each}
     </div>
-  {/if}
+  </figcaption>
 
   {#if width > frame.left + frame.right}
     <svg
@@ -262,27 +271,14 @@
 
         {#each activeAnnotations as annotation (annotation.id)}
           {@const { point } = annotation}
-          {@const placeLeft = point.x > plotWidth / 2}
-          {@const labelOffset = MARKER_RADIUS + LABEL_GAP}
-
           <g class={`milestone ${clubClass(annotation.clubId) ?? ""}`}>
             <circle cx={point.x} cy={point.y} r={MARKER_RADIUS} />
-
-            {#if horizontal}
-              <text
-                x={point.x + (placeLeft ? -labelOffset : labelOffset)}
-                y={point.y}
-                text-anchor={placeLeft ? "end" : "start"}
-                dominant-baseline="middle"
-              >
-                {annotation.label}
-              </text>
-            {/if}
+            <circle class="club-point" cx={point.x} cy={point.y} r="3" />
           </g>
         {/each}
 
         {#each layout.seasons as season, index (season.year)}
-          {#if !horizontal || index % 3 === 0 || index === layout.seasons.length - 1}
+          {#if index % (horizontal ? 3 : 2) === 0 || index === layout.seasons.length - 1}
             <text
               x={horizontal ? season.coordinate : -CLIP_PADDING}
               y={horizontal ? plotHeight + frame.bottom / 2 : season.coordinate}
@@ -304,7 +300,8 @@
     line-height: var(--line-height-compact);
   }
 
-  figcaption {
+  .chart-caption {
+    display: block;
     color: var(--color-heading);
     font-size: var(--font-size-chart-title);
     font-weight: var(--font-weight-bold);
@@ -344,16 +341,13 @@
   }
 
   .milestone-notes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: start;
   }
 
-  .note-slot,
-  .milestone text {
+  .note-slot {
     font-size: var(--font-size-annotation);
     font-weight: var(--font-weight-bold);
-  }
-
-  .note-slot {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     overflow-wrap: anywhere;
@@ -412,14 +406,53 @@
     stroke-dasharray: 5 4;
   }
 
+  .milestone circle:first-child {
+    fill: var(--color-background);
+  }
+
   .club-point,
-  .milestone text {
+  .milestone .club-point {
+    stroke: none;
     fill: currentColor;
   }
 
   @media (min-width: 64rem) {
     .legend {
       margin-block-end: var(--space-6);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    figcaption {
+      display: grid;
+      grid-template-columns: max-content minmax(0, max-content) auto;
+      column-gap: var(--space-6);
+      align-items: start;
+    }
+
+    .chart-caption {
+      grid-column: 1 / -1;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      margin-block: var(--space-2);
+    }
+
+    .milestone-notes {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      margin-block-end: var(--space-2);
+    }
+
+    .milestone-notes .note-slot:first-child {
+      grid-column: 1;
+    }
+
+    .milestone-notes .note-slot:last-child {
+      grid-column: 2;
     }
   }
 </style>

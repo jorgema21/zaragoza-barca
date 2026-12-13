@@ -5,6 +5,11 @@ export const trajectoryCopy = {
   es: {
     title: "¿Cómo han evolucionado ambos desde entonces?",
     caption: "Puestos en liga desde 2012/13",
+    shortDivisionNames: {
+      "Primera División": "1ª",
+      "Segunda División": "2ª",
+      "Primera Federación": "1ª RFEF",
+    },
     clubAndSeason: "Club y temporada",
     division: "Categoría",
     position: "Puesto",
@@ -22,6 +27,11 @@ export const trajectoryCopy = {
   "en-GB": {
     title: "How have the two clubs fared since then?",
     caption: "League positions since 2012/13",
+    shortDivisionNames: {
+      "Primera División": "Tier 1",
+      "Segunda División": "Tier 2",
+      "Primera Federación": "Tier 3",
+    },
     clubAndSeason: "Club and season",
     division: "Division",
     position: "Position",

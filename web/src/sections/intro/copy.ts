@@ -17,7 +17,7 @@ export const introCopy = {
     byline: "Un proyecto de Nombre Apellido",
   },
   "en-GB": {
-    title: "El reencuentro",
+    title: "The Reunion",
     elapsedPrefix: "It’s been",
     elapsedValues: [
       `${daysEn} days`,
