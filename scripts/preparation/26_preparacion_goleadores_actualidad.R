@@ -2,14 +2,33 @@ library(readr)
 library(dplyr)
 library(tibble)
 
+source("scripts/config/report.R")
+
 actualidad <- read_csv(
   "data/clean/actualidad.csv",
   col_types = cols(
     .default = col_character(),
     fecha = col_date(),
     fecha_corte = col_date(),
-    goles_favor = col_integer()
+    goles_favor = col_integer(),
+    goles_local = col_integer(),
+    goles_visitante = col_integer()
   )
+)
+
+actualidad <- actualidad |>
+  mutate(
+    url_partido = na_if(trimws(url_partido), ""),
+    url_partido = if_else(
+      grepl("/NA$", url_partido),
+      NA_character_,
+      url_partido
+    )
+  )
+
+stopifnot(
+  all(actualidad$fecha_corte == report_config$cutoff_date),
+  all(actualidad$temporada == report_config$season)
 )
 
 goles_bdfutbol <- read_csv(
@@ -29,64 +48,96 @@ control_fichas <- read_csv(
     .default = col_character(),
     fecha = col_date(),
     fecha_corte = col_date(),
-    coincide = col_logical()
+    coincide = col_logical(),
+    goles_local = col_integer(),
+    goles_visitante = col_integer()
   )
 )
 
-complemento <- tribble(
-  ~fecha, ~local, ~visitante, ~equipo_autor,
-  ~id_jugador, ~jugador_original, ~minuto_original,
-  "2026-12-08", "Barcelona", "Manchester City",
-  "Barcelona", "110654", "Fermín", "34",
-  "2026-12-08", "Barcelona", "Manchester City",
-  "Barcelona", "70294", "Raphinha", "78"
-) |>
-  mutate(
-    fecha = as.Date(fecha),
-    es_penalti = FALSE,
-    es_propia_puerta = FALSE,
-    equipo_beneficiado = equipo_autor,
-    origen_gol = "Complemento",
-    url_fuente_gol = paste0(
-      "https://www.mancity.com/matchday/fixtures/",
-      "mens/2026/champions-league/",
-      "barcelona-v-man-city-8-dec-2026"
-    ),
-    fecha_revision_fuente = as.Date("2026-12-11")
+complemento <- read_csv(
+  "data/manual/goles_actualidad_complementarios.csv",
+  col_types = cols(
+    .default = col_character(),
+    fecha = col_date(),
+    fecha_revision_fuente = col_date(),
+    es_penalti = col_logical(),
+    es_propia_puerta = col_logical()
   )
+)
 
 stopifnot(
   n_distinct(actualidad$fecha_corte) == 1L,
   !anyNA(actualidad$fecha_corte),
+  !anyNA(control_fichas$fecha_corte),
+  !anyNA(goles_bdfutbol$fecha_corte),
+  n_distinct(control_fichas$fecha_corte) == 1L,
   all(control_fichas$coincide),
   all(
-    control_fichas$fecha_corte ==
-      first(actualidad$fecha_corte)
+    goles_bdfutbol$fecha_corte ==
+      first(control_fichas$fecha_corte)
   ),
   all(
-    goles_bdfutbol$fecha_corte ==
-      first(actualidad$fecha_corte)
-  )
+    control_fichas$fecha_corte <=
+      report_config$cutoff_date
+  ),
+  !anyNA(complemento$id_jugador),
+  !anyNA(complemento$es_penalti),
+  !anyNA(complemento$es_propia_puerta),
+  anyDuplicated(control_fichas$url_partido) == 0L
 )
 
 partidos_con_ficha <- actualidad |>
-  filter(
-    !is.na(url_partido),
-    nzchar(trimws(url_partido))
-  )
+  filter(!is.na(url_partido))
+
+claves_fichas <- c(
+  "url_partido",
+  "fecha",
+  "local",
+  "visitante",
+  "goles_local",
+  "goles_visitante"
+)
+
+fichas_necesarias <- partidos_con_ficha |>
+  select(all_of(claves_fichas)) |>
+  distinct()
 
 stopifnot(
-  all(
-    partidos_con_ficha$url_partido %in%
-      control_fichas$url_partido
-  )
+  nrow(
+    anti_join(
+      fichas_necesarias,
+      control_fichas,
+      by = claves_fichas
+    )
+  ) == 0L,
+  nrow(
+    anti_join(
+      control_fichas,
+      fichas_necesarias,
+      by = claves_fichas
+    )
+  ) == 0L,
+  nrow(
+    anti_join(
+      goles_bdfutbol,
+      control_fichas,
+      by = c(
+        "url_partido",
+        "id_partido",
+        "fecha",
+        "local",
+        "visitante"
+      )
+    )
+  ) == 0L
 )
 
 goles_fichas <- goles_bdfutbol |>
+  rename(fecha_corte_fuente = fecha_corte) |>
   inner_join(
     partidos_con_ficha |>
       select(
-        url_partido, equipo,
+        url_partido, equipo, fecha_corte,
         competicion_normalizada
       ),
     by = "url_partido",
@@ -203,20 +254,9 @@ desglose <- goles_jugadores |>
   )
 
 dir.create(
-  "data/manual",
-  recursive = TRUE,
-  showWarnings = FALSE
-)
-
-dir.create(
   "data/analysis",
   recursive = TRUE,
   showWarnings = FALSE
-)
-
-write_csv(
-  complemento,
-  "data/manual/goles_actualidad_complementarios.csv"
 )
 
 write_csv(

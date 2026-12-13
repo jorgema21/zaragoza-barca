@@ -5,6 +5,8 @@ library(purrr)
 library(stringr)
 library(tibble)
 
+source("scripts/config/report.R")
+
 actualidad <- read_csv(
   "data/clean/actualidad.csv",
   col_types = cols(
@@ -20,6 +22,21 @@ stopifnot(
   n_distinct(actualidad$fecha_corte) == 1L,
   !anyNA(actualidad$fecha_corte),
   all(actualidad$fecha <= actualidad$fecha_corte)
+)
+
+actualidad <- actualidad |>
+  mutate(
+    url_partido = na_if(trimws(url_partido), ""),
+    url_partido = if_else(
+      grepl("/NA$", url_partido),
+      NA_character_,
+      url_partido
+    )
+  )
+
+stopifnot(
+  all(actualidad$fecha_corte == report_config$cutoff_date),
+  all(actualidad$temporada == report_config$season)
 )
 
 pendientes <- actualidad |>
@@ -61,10 +78,10 @@ plantilla_goles <- tibble(
 
 extraer_goles <- function(url, local, visitante) {
   Sys.sleep(2)
-  
+
   tablas <- read_html(url) |>
     html_elements("table.taula_estil")
-  
+
   tablas <- tablas[
     !map_lgl(
       tablas,
@@ -73,16 +90,16 @@ extraer_goles <- function(url, local, visitante) {
       }
     )
   ]
-  
+
   if (!length(tablas) %in% c(2L, 4L)) {
     stop("Número inesperado de tablas de jugadores.")
   }
-  
+
   goles <- map(
     seq_along(tablas),
     function(i) {
       equipo <- if (i %% 2L == 1L) local else visitante
-      
+
       filas <- tablas[[i]] |>
         html_elements("tr") |>
         keep(
@@ -92,28 +109,28 @@ extraer_goles <- function(url, local, visitante) {
             ) > 0L
           }
         )
-      
+
       map(
         filas,
         function(fila) {
           enlace <- fila |>
             html_element("td:nth-child(4) a")
-          
+
           eventos <- fila |>
             html_elements("div.cosa")
-          
+
           codigos <- eventos |>
             html_element("div") |>
             html_attr("class")
-          
+
           seleccion <- which(
             codigos %in% c("G", "GP", "GPP")
           )
-          
+
           if (length(seleccion) == 0L) {
             return(plantilla_goles)
           }
-          
+
           tibble(
             id_jugador = rep(
               str_extract(
@@ -150,7 +167,7 @@ extraer_goles <- function(url, local, visitante) {
         equipo_autor == visitante ~ local
       )
     )
-  
+
   stopifnot(
     !anyNA(goles$id_jugador),
     !anyNA(goles$equipo_beneficiado),
@@ -163,7 +180,7 @@ extraer_goles <- function(url, local, visitante) {
       )
     )
   )
-  
+
   goles
 }
 
