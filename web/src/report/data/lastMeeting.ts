@@ -1,25 +1,43 @@
-import { csvParse } from "d3";
-import historicalMatchesCsv from "../../../../data/analysis/historico_partidos.csv?raw";
+import report from "@data/report.json";
 
-const LAST_MEETING_ID = "27328";
+export const { lastMeeting, nextMeeting, elapsed, clubs } = report;
 
-const match = csvParse(historicalMatchesCsv).find(
-  (row) => row.id_partido === LAST_MEETING_ID,
-);
-
-if (!match) {
-  throw new Error(`Missing historical match: ${LAST_MEETING_ID}`);
+export function clubName(id: string) {
+  const name = clubs.find((club) => club.id === id)?.name;
+  if (!name?.trim()) throw new Error(`Unknown club: ${id}`);
+  return name;
 }
 
-const { fecha, goles_local, goles_visitante } = match;
-
-if (!fecha || !/^\d+$/.test(goles_local) || !/^\d+$/.test(goles_visitante)) {
-  throw new Error(`Incomplete date or score for match: ${LAST_MEETING_ID}`);
+export function validDate(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value))
+    return false;
+  const time = Date.parse(value);
+  return (
+    Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value
+  );
 }
 
-export const lastMeeting = {
-  id: LAST_MEETING_ID,
-  date: fecha,
-  homeGoals: Number(goles_local),
-  awayGoals: Number(goles_visitante),
-} as const;
+if (
+  clubs.length !== 2 ||
+  !clubs.every(({ id }) => typeof id === "string" && id.length > 0) ||
+  lastMeeting.homeClubId === lastMeeting.awayClubId ||
+  typeof lastMeeting.id !== "string" ||
+  !lastMeeting.id ||
+  !validDate(lastMeeting.date) ||
+  !validDate(nextMeeting.date) ||
+  nextMeeting.date <= lastMeeting.date ||
+  ![
+    lastMeeting.homeGoals,
+    lastMeeting.awayGoals,
+    elapsed.days,
+    elapsed.months,
+    elapsed.years,
+  ].every((n) => Number.isSafeInteger(n) && n >= 0) ||
+  Date.parse(nextMeeting.date) - Date.parse(lastMeeting.date) !==
+    elapsed.days * 86400000
+) {
+  throw new Error("Invalid meeting or elapsed time in report.json");
+}
+
+export const homeName = clubName(lastMeeting.homeClubId);
+export const awayName = clubName(lastMeeting.awayClubId);
