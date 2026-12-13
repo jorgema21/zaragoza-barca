@@ -1,6 +1,10 @@
 import { mount } from "svelte";
 import App from "./App.svelte";
 
+import "@fontsource/cormorant-garamond/latin-700.css";
+import "@fontsource/lato/latin-400.css";
+import "@fontsource/lato/latin-700.css";
+
 import "@core/styles/tokens.css";
 import "@report/styles/theme.css";
 import "@core/styles/base.css";

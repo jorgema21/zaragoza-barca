@@ -29,6 +29,8 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/lato": "^5.3.1",
     "d3": "^7.9.2",
     "scrollama": "^3.2.0"
   }
