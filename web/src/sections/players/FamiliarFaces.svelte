@@ -9,6 +9,25 @@
       timeZone: "UTC",
     }).format(new Date(report.nextMeeting.date)),
   );
+  function openStory(event: MouseEvent) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const link = event.currentTarget as HTMLAnchorElement;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    if (location.hash !== link.hash)
+      history.pushState(history.state, "", link.hash);
+    target.scrollIntoView({ behavior: "instant", block: "start" });
+    target.focus({ preventScroll: true });
+  }
 </script>
 
 <section aria-labelledby="faces-title">
@@ -21,7 +40,9 @@
           ? "La noche en que Messi marcó tres goles en La Romareda, Ander Herrera salió de inicio con el Zaragoza. Fue titular en los cuatro partidos que disputó contra el Barça con la camiseta blanquilla entre 2009 y 2011. Este verano volvió al club donde se formó."
           : "Ander Herrera started for Zaragoza the night Messi scored a hat-trick at La Romareda. He started all four games he played against Barça for Zaragoza between 2009 and 2011. This summer he returned to his boyhood club."}
       </p>
-      <a href="#liga_2010">{es ? "La noche de Messi" : "Messi’s night"} ↑</a>
+      <a onclick={openStory} href="#liga_2010">
+        {es ? "La noche de Messi" : "Messi’s night"} ↑
+      </a>
     </article>
     <article>
       <h3>Deco</h3>
@@ -30,7 +51,7 @@
           ? "En 2006, Deco fue titular en el Camp Nou cuando el Barça intentó remontar el 4–2 de La Romareda. Ganó 2–1, pero el Zaragoza pasó a semifinales de Copa. Hoy, Deco dirige el área de fútbol del Barcelona."
           : "In 2006, Deco started at Camp Nou as Barça tried to overturn a 4–2 defeat at La Romareda. They won 2–1, but Zaragoza went through to the Copa del Rey semi-finals. Deco is now Barcelona’s director of football."}
       </p>
-      <a href="#copa_2006">
+      <a onclick={openStory} href="#copa_2006">
         {es ? "Tres goles en cinco minutos" : "Three goals in five minutes"} ↑
       </a>
     </article>
@@ -112,6 +133,48 @@
     .pair {
       grid-template-columns: 1fr 1fr;
       gap: 4rem;
+    }
+  }
+
+  @keyframes trace {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 0.45rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and
+      (animation-range: cover 0% cover 10%) {
+      .bridge {
+        view-timeline-name: --meeting;
+      }
+      .bridge::before {
+        transform-origin: top;
+        animation: trace 1s ease-in-out both;
+        animation-timeline: --meeting;
+        animation-range: cover 1% cover 15%;
+      }
+      .bridge::after,
+      time {
+        animation: arrive 1s ease-out both;
+        animation-timeline: --meeting;
+        animation-range: cover 13% cover 20%;
+      }
+      time {
+        animation-range: cover 17% cover 28%;
+      }
     }
   }
 </style>

@@ -25,6 +25,8 @@
       const visibleTravel = height - box.top;
       const available = Math.max(1, visibleTravel + remaining);
       const progress = visibleTravel / Math.min(travel, available / 0.53);
+      const entrance = Math.min(1, Math.max(0, progress / 0.29));
+      grid.style.setProperty("--entrance", String(entrance));
       stage = progress >= 0.46 ? 2 : progress >= 0.31 ? 1 : 0;
     }
     update();
@@ -75,6 +77,7 @@
           type="button"
           class:chosen={selected === player.id}
           aria-label={player.name}
+          style:--row={Math.floor(i / 5)}
           style:--shirt-share={player.zMatches === player.bMatches
             ? "0.5"
             : player.zMatches > player.bMatches
@@ -366,6 +369,13 @@
     }
     .shirts svg:not(.both) {
       opacity: 0.32;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shirts button:not(:focus-visible) {
+      --appear: clamp(0, calc(var(--entrance, 1) * 2 - var(--row) * 0.25), 1);
+      opacity: var(--appear);
+      translate: 0 calc((1 - var(--appear)) * 0.85rem);
     }
   }
 </style>

@@ -321,4 +321,37 @@
       min-height: 2.5rem;
     }
   }
+
+  @keyframes reveal-left {
+    from {
+      clip-path: inset(-3rem 0 -3rem 100%);
+    }
+    to {
+      clip-path: inset(-3rem 0 -3rem 0);
+    }
+  }
+  @keyframes reveal-right {
+    from {
+      clip-path: inset(-3rem 100% -3rem 0);
+    }
+    to {
+      clip-path: inset(-3rem 0 -3rem 0);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and
+      (animation-range: cover 0% cover 10%) {
+      .metric {
+        view-timeline-name: --balance;
+      }
+      .lane {
+        animation: reveal-right 1s ease-in-out both;
+        animation-timeline: --balance;
+        animation-range: cover 0% cover 21%;
+      }
+      .lane.blue {
+        animation-name: reveal-left;
+      }
+    }
+  }
 </style>

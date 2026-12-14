@@ -16,10 +16,6 @@
   const cutoff = scorers[0].cutoffDate;
   let mistTitle = $state<HTMLHeadingElement>();
   let revealed = $state(false);
-  const testing =
-    import.meta.env.DEV &&
-    new URLSearchParams(window.location.search).has("pruebaCierre");
-  let restart = $state(0);
 
   onMount(() => {
     const title = mistTitle;
@@ -61,40 +57,27 @@
       </time> · Copa del Rey
     </p>
     <h2 id="reunion-title" bind:this={mistTitle}>
-      {#key restart}<span>{copy.title}</span><i class="mist" aria-hidden="true"
-        ></i>{/key}
+      <span>{copy.title}</span><i class="mist" aria-hidden="true"></i>
     </h2>
-    {#key restart}
-      <div class="board">
-        <div class="club">
-          <img src={zaragozaCrest} alt="" width="140" height="140" />
-          <span>{clubName("39")}</span>
-        </div>
-        <div class="score" aria-hidden="true">
-          <span>—</span><i>·</i><span>—</span>
-        </div>
-        <div class="club">
-          <img src={barcelonaCrest} alt="" width="140" height="140" />
-          <span>{clubName("1")}</span>
-        </div>
+
+    <div class="board">
+      <div class="club">
+        <img src={zaragozaCrest} alt="" width="140" height="140" />
+        <span>{clubName("39")}</span>
       </div>
-      <p class="last">
-        {copy.elapsedValues[0]}{es
-          ? " después, otra vez frente a frente."
-          : " later, they meet again."}
-      </p>
-    {/key}
-    {#if testing}
-      <button
-        type="button"
-        onclick={() => {
-          revealed = true;
-          restart += 1;
-        }}
-      >
-        Repetir animación
-      </button>
-    {/if}
+      <div class="score" aria-hidden="true">
+        <span>—</span><i>·</i><span>—</span>
+      </div>
+      <div class="club">
+        <img src={barcelonaCrest} alt="" width="140" height="140" />
+        <span>{clubName("1")}</span>
+      </div>
+    </div>
+    <p class="last">
+      {copy.elapsedValues[0]}{es
+        ? " después, otra vez frente a frente."
+        : " later, they meet again."}
+    </p>
   </div>
   <p class="cutoff">
     {es ? "Resultados hasta el" : "Results through"}
@@ -179,15 +162,6 @@
     padding-block-end: 2rem;
   }
 
-  button {
-    margin-top: 1rem;
-    font: inherit;
-    color: var(--color-editorial-accent);
-    background: transparent;
-    border: 1px solid currentColor;
-    padding: 0.45rem;
-    cursor: pointer;
-  }
   h2 {
     position: relative;
     isolation: isolate;

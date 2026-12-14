@@ -40,7 +40,12 @@
               <div class="marks" aria-hidden="true" style:--count={maximum}>
                 {#each tournaments as key (key)}
                   {#each Array.from({ length: player[key] }, (_, index) => index) as i (i)}
-                    <i class={key}></i>
+                    {@const order =
+                      i +
+                      (key === "league" ? 0 : player.league) +
+                      (key === "europe" ? player.cup : 0)}
+                    <i class={key} style:--start={(12 * order) / maximum + "%"}
+                    ></i>
                   {/each}
                 {/each}
               </div>
@@ -158,6 +163,30 @@
   @media (min-width: 48rem) {
     .clubs {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @keyframes show-goal {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and
+      (animation-range: cover 0% cover 10%) {
+      .marks {
+        view-timeline-name: --goals;
+      }
+      .marks i {
+        animation: show-goal 1s ease-out both;
+        animation-timeline: --goals;
+        animation-range: cover var(--start) cover calc(var(--start) + 10%);
+      }
     }
   }
 </style>
