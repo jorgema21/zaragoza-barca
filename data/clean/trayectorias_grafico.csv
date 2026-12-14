@@ -13,7 +13,7 @@ id_equipo,equipo,temporada,anio_inicio,categoria_original,posicion_original,url_
 1,Barcelona,2023-24,2023,1ª,2,https://www.bdfutbol.com/es/e/e1.html,Primera División,2,20,38,https://www.bdfutbol.com/es/t/t2023-24.html,2026-12-11,final,NA,NA
 1,Barcelona,2024-25,2024,1ª,1,https://www.bdfutbol.com/es/e/e1.html,Primera División,1,20,38,https://www.bdfutbol.com/es/t/t2024-25.html,2026-12-11,final,NA,NA
 1,Barcelona,2025-26,2025,1ª,1,https://www.bdfutbol.com/es/e/e1.html,Primera División,1,20,38,https://www.bdfutbol.com/es/t/t2025-26.html,2026-12-11,final,NA,NA
-1,Barcelona,2026-27,2026,NA,NA,NA,Primera División,1,20,16,https://www.bdfutbol.com/es/t/t2026-27.html,2026-12-10,provisional,NA,2026-12-10
+1,Barcelona,2026-27,2026,NA,NA,NA,Primera División,1,20,17,https://www.bdfutbol.com/es/t/t2026-27.html,2026-12-14,provisional,NA,2026-12-14
 39,Zaragoza,2012-13,2012,1ª,20,https://www.bdfutbol.com/es/e/e39.html,Primera División,20,20,38,https://www.bdfutbol.com/es/t/t2012-13.html,2026-12-11,final,NA,NA
 39,Zaragoza,2013-14,2013,2ª,14,https://www.bdfutbol.com/es/e/e39.html,Segunda División,14,22,42,https://www.bdfutbol.com/es/t/t2013-142a.html,2026-12-11,final,NA,NA
 39,Zaragoza,2014-15,2014,2ª,6,https://www.bdfutbol.com/es/e/e39.html,Segunda División,6,22,42,https://www.bdfutbol.com/es/t/t2014-152a.html,2026-12-11,final,NA,NA
@@ -28,4 +28,4 @@ id_equipo,equipo,temporada,anio_inicio,categoria_original,posicion_original,url_
 39,Zaragoza,2023-24,2023,2ª,15,https://www.bdfutbol.com/es/e/e39.html,Segunda División,15,22,42,https://www.bdfutbol.com/es/t/t2023-242a.html,2026-12-11,final,NA,NA
 39,Zaragoza,2024-25,2024,2ª,18,https://www.bdfutbol.com/es/e/e39.html,Segunda División,18,22,42,https://www.bdfutbol.com/es/t/t2024-252a.html,2026-12-11,final,NA,NA
 39,Zaragoza,2025-26,2025,2ª,22,https://www.bdfutbol.com/es/e/e39.html,Segunda División,22,22,42,https://www.bdfutbol.com/es/t/t2025-262a.html,2026-12-11,final,NA,NA
-39,Zaragoza,2026-27,2026,NA,NA,NA,Primera Federación,1,20,15,https://www.bdfutbol.com/es/t/t2026-271rf2.html,2026-12-10,provisional,2,2026-12-10
+39,Zaragoza,2026-27,2026,NA,NA,NA,Primera Federación,1,20,16,https://www.bdfutbol.com/es/t/t2026-271rf2.html,2026-12-14,provisional,2,2026-12-14

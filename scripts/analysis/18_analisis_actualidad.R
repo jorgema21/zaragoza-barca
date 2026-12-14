@@ -1,6 +1,8 @@
 library(readr)
 library(dplyr)
 
+source("scripts/config/report.R")
+
 actualidad <- read_csv(
   "data/clean/actualidad.csv",
   col_types = cols(
@@ -14,10 +16,17 @@ actualidad <- read_csv(
 )
 
 stopifnot(
+  nrow(actualidad) > 0L,
   !anyNA(actualidad$fecha),
   !anyNA(actualidad$fecha_corte),
-  n_distinct(actualidad$fecha_corte) == 1L,
-  all(actualidad$fecha <= actualidad$fecha_corte)
+  !anyNA(actualidad$goles_favor),
+  !anyNA(actualidad$goles_contra),
+  all(actualidad$temporada == report_config$season),
+  all(actualidad$fecha_corte == report_config$cutoff_date),
+  all(actualidad$fecha <= actualidad$fecha_corte),
+  all(actualidad$resultado %in% c(
+    "Victoria", "Empate", "Derrota"
+  ))
 )
 
 resumen_actualidad <- actualidad |>
@@ -38,6 +47,34 @@ resumen_actualidad <- actualidad |>
   ) |>
   arrange(equipo, competicion_normalizada)
 
+resumen_global_actualidad <- resumen_actualidad |>
+  group_by(equipo) |>
+  summarise(
+    fecha_corte = first(fecha_corte),
+    partidos = sum(partidos),
+    victorias = sum(victorias),
+    empates = sum(empates),
+    derrotas = sum(derrotas),
+    goles_favor = sum(goles_favor),
+    goles_contra = sum(goles_contra),
+    .groups = "drop"
+  ) |>
+  mutate(
+    diferencia_goles = goles_favor - goles_contra,
+    porcentaje_victorias = 100 * victorias / partidos,
+    goles_favor_por_partido = goles_favor / partidos,
+    goles_contra_por_partido = goles_contra / partidos
+  )
+
+stopifnot(
+  nrow(resumen_global_actualidad) == 2L,
+  all(
+    resumen_global_actualidad$partidos ==
+      resumen_global_actualidad$victorias +
+      resumen_global_actualidad$empates +
+      resumen_global_actualidad$derrotas
+  )
+)
 
 ultimos_cinco <- actualidad |>
   group_by(equipo) |>
@@ -48,7 +85,6 @@ ultimos_cinco <- actualidad |>
   ) |>
   ungroup() |>
   arrange(equipo, fecha)
-
 
 resumen_ultimos_cinco <- ultimos_cinco |>
   group_by(equipo) |>
@@ -63,6 +99,11 @@ resumen_ultimos_cinco <- ultimos_cinco |>
     .groups = "drop"
   )
 
+stopifnot(
+  nrow(ultimos_cinco) == 10L,
+  all(resumen_ultimos_cinco$partidos == 5L)
+)
+
 clasificaciones <- read_csv(
   "data/raw/clasificaciones_actuales.csv",
   col_types = cols(
@@ -75,75 +116,126 @@ clasificaciones <- read_csv(
     derrotas = col_integer(),
     goles_favor = col_integer(),
     goles_contra = col_integer(),
-    fecha_corte = col_date(),
     fecha_consulta = col_date()
   )
 )
 
 stopifnot(
-  !anyNA(clasificaciones$fecha_corte),
-  n_distinct(clasificaciones$fecha_corte) == 1L,
-  all(
-    clasificaciones$fecha_corte ==
-      first(actualidad$fecha_corte)
-  )
+  nrow(clasificaciones) == 82L,
+  n_distinct(clasificaciones$id_equipo) == 82L,
+  !anyNA(clasificaciones$id_equipo),
+  !anyNA(clasificaciones$fecha_consulta),
+  n_distinct(clasificaciones$fecha_consulta) == 1L,
+  all(clasificaciones$temporada == report_config$season),
+  all(clasificaciones$partidos_jugados > 0L),
+  all(clasificaciones$goles_favor >= 0L),
+  all(clasificaciones$goles_contra >= 0L),
+  !anyNA(clasificaciones$puntos),
+  !anyNA(clasificaciones$victorias),
+  !anyNA(clasificaciones$empates),
+  !anyNA(clasificaciones$derrotas)
 )
 
 control_ligas <- clasificaciones |>
-  filter(equipo == club_referencia) |>
+  filter(id_equipo %in% unname(report_config$clubs)) |>
   left_join(
     resumen_actualidad |>
-      rename(competicion = competicion_normalizada),
-    by = c("equipo", "competicion", "fecha_corte"),
+      rename(competicion = competicion_normalizada) |>
+      mutate(
+        puntos_calculados = victorias * 3L + empates
+      ),
+    by = c("equipo", "competicion"),
     suffix = c("_tabla", "_resultados"),
     relationship = "one-to-one"
   )
 
 stopifnot(
-  nrow(control_ligas) == 2L,
-  !anyNA(control_ligas$partidos),
-  all(control_ligas$partidos_jugados == control_ligas$partidos),
+  nrow(control_ligas) == length(report_config$clubs),
+  !anyNA(control_ligas$partidos)
+)
+
+discrepancias_ligas <- control_ligas |>
+  filter(
+    partidos_jugados != partidos |
+      puntos != puntos_calculados |
+      victorias_tabla != victorias_resultados |
+      empates_tabla != empates_resultados |
+      derrotas_tabla != derrotas_resultados |
+      goles_favor_tabla != goles_favor_resultados |
+      goles_contra_tabla != goles_contra_resultados
+  ) |>
+  select(
+    equipo,
+    partidos_jugados,
+    partidos,
+    puntos,
+    puntos_calculados,
+    goles_favor_tabla,
+    goles_favor_resultados,
+    goles_contra_tabla,
+    goles_contra_resultados
+  )
+
+rendimiento_equipos <- clasificaciones |>
+  transmute(
+    id_equipo,
+    equipo,
+    temporada,
+    competicion,
+    grupo,
+    puesto,
+    partidos_jugados,
+    puntos,
+    goles_favor,
+    goles_contra,
+    ppp = puntos / partidos_jugados,
+    gfp = goles_favor / partidos_jugados,
+    gcp = goles_contra / partidos_jugados,
+    dgp = (goles_favor - goles_contra) / partidos_jugados
+  ) |>
+  mutate(
+    rank_ppp = min_rank(desc(ppp)),
+    rank_gfp = min_rank(desc(gfp)),
+    rank_gcp = min_rank(gcp),
+    rank_dgp = min_rank(desc(dgp))
+  ) |>
+  arrange(rank_ppp, equipo)
+
+stopifnot(
+  nrow(rendimiento_equipos) == 82L,
+  n_distinct(rendimiento_equipos$id_equipo) == 82L,
+  all(is.finite(rendimiento_equipos$ppp)),
+  all(is.finite(rendimiento_equipos$gfp)),
+  all(is.finite(rendimiento_equipos$gcp)),
+  all(is.finite(rendimiento_equipos$dgp)),
+  all(rendimiento_equipos$ppp <= 3),
+  all(rendimiento_equipos$gfp >= 0),
+  all(rendimiento_equipos$gcp >= 0),
   all(
-    control_ligas$victorias_tabla ==
-      control_ligas$victorias_resultados
-  ),
-  all(
-    control_ligas$empates_tabla ==
-      control_ligas$empates_resultados
-  ),
-  all(
-    control_ligas$derrotas_tabla ==
-      control_ligas$derrotas_resultados
-  ),
-  all(
-    control_ligas$goles_favor_tabla ==
-      control_ligas$goles_favor_resultados
-  ),
-  all(
-    control_ligas$goles_contra_tabla ==
-      control_ligas$goles_contra_resultados
+    abs(
+      rendimiento_equipos$dgp -
+        (rendimiento_equipos$gfp - rendimiento_equipos$gcp)
+    ) < 1e-10
   )
 )
 
-comparacion_goleadora <- clasificaciones |>
-  group_by(competicion, grupo, fecha_corte, club_referencia) |>
+if (nrow(discrepancias_ligas) > 0L) {
+  stop(
+    "Standings and match results are not synchronized."
+  )
+}
+
+if (any(
+  clasificaciones$fecha_consulta < report_config$cutoff_date
+)) {
+  stop(
+    "Standings were downloaded before the reporting cutoff."
+  )
+}
+
+rendimiento_equipos <- rendimiento_equipos |>
   mutate(
-    media_competicion = sum(goles_favor) / sum(partidos_jugados)
-  ) |>
-  filter(equipo == club_referencia) |>
-  ungroup() |>
-  transmute(
-    equipo,
-    competicion,
-    grupo,
-    fecha_corte,
-    partidos_jugados,
-    goles_favor,
-    media_club = goles_favor / partidos_jugados,
-    media_competicion,
-    diferencia_porcentual = 100 * (
-      media_club / media_competicion - 1
-    )
+    fecha_corte = report_config$cutoff_date
   )
 
 dir.create(
@@ -154,9 +246,10 @@ dir.create(
 
 tablas_exportar <- list(
   resumen_actualidad = resumen_actualidad,
+  resumen_global_actualidad = resumen_global_actualidad,
   ultimos_cinco = ultimos_cinco,
   resumen_ultimos_cinco = resumen_ultimos_cinco,
-  comparacion_goleadora = comparacion_goleadora
+  rendimiento_equipos = rendimiento_equipos
 )
 
 for (nombre in names(tablas_exportar)) {

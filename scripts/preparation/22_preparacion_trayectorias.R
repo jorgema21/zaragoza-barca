@@ -1,6 +1,8 @@
 library(readr)
 library(dplyr)
 
+source("scripts/config/report.R")
+
 trayectorias <- read_csv(
   "data/clean/trayectorias.csv",
   col_types = cols(
@@ -68,49 +70,49 @@ clasificaciones_actuales <- read_csv(
     .default = col_character(),
     puesto = col_integer(),
     partidos_jugados = col_integer(),
-    fecha_corte = col_date(),
     fecha_consulta = col_date()
   )
 )
 
 stopifnot(
-  !anyNA(clasificaciones_actuales$fecha_corte),
-  n_distinct(clasificaciones_actuales$fecha_corte) == 1L,
-  all(clasificaciones_actuales$temporada == "2026-27")
+  nrow(clasificaciones_actuales) == 82L,
+  !anyNA(clasificaciones_actuales$id_equipo),
+  !anyNA(clasificaciones_actuales$fecha_consulta),
+  n_distinct(clasificaciones_actuales$id_equipo) == 82L,
+  n_distinct(clasificaciones_actuales$fecha_consulta) == 1L,
+  all(clasificaciones_actuales$temporada == report_config$season)
 )
 
 control_grupos <- clasificaciones_actuales |>
-  group_by(temporada, competicion, grupo, club_referencia) |>
+  group_by(temporada, competicion, grupo) |>
   summarise(
     participantes = n(),
-    equipos_unicos = n_distinct(equipo),
+    equipos_unicos = n_distinct(id_equipo),
     puestos_validos = !anyNA(puesto) &&
       setequal(puesto, seq_len(n())),
-    referencias = sum(equipo == club_referencia),
     .groups = "drop"
   )
 
 stopifnot(
-  nrow(control_grupos) == 2L,
+  nrow(control_grupos) == 4L,
   all(control_grupos$participantes == control_grupos$equipos_unicos),
   all(control_grupos$puestos_validos),
-  all(control_grupos$referencias == 1L)
+  identical(
+    sort(control_grupos$participantes),
+    c(20L, 20L, 20L, 22L)
+  )
 )
 
 trayectorias_actuales <- clasificaciones_actuales |>
-  group_by(temporada, competicion, grupo, club_referencia) |>
+  group_by(temporada, competicion, grupo) |>
   mutate(participantes = n()) |>
   ungroup() |>
-  filter(equipo == club_referencia) |>
+  filter(id_equipo %in% unname(report_config$clubs)) |>
   transmute(
-    id_equipo = case_when(
-      equipo == "Barcelona" ~ "1",
-      equipo == "Zaragoza" ~ "39",
-      .default = NA_character_
-    ),
+    id_equipo,
     equipo,
     temporada,
-    anio_inicio = 2026L,
+    anio_inicio = as.integer(substr(temporada, 1, 4)),
     categoria = competicion,
     grupo,
     posicion = puesto,
@@ -118,22 +120,96 @@ trayectorias_actuales <- clasificaciones_actuales |>
     partidos_jugados,
     url_clasificacion = url_fuente,
     fecha_consulta,
-    fecha_corte,
+    fecha_corte = report_config$cutoff_date,
     estado = "provisional"
   )
 
 stopifnot(
   nrow(trayectorias_actuales) == 2L,
-  setequal(trayectorias_actuales$id_equipo, c("1", "39")),
+  setequal(
+    trayectorias_actuales$id_equipo,
+    unname(report_config$clubs)
+  ),
   !anyNA(trayectorias_actuales$posicion),
   !anyNA(trayectorias_actuales$partidos_jugados),
+  all(trayectorias_actuales$partidos_jugados > 0L),
   all(trayectorias_actuales$posicion >= 1L),
   all(
     trayectorias_actuales$posicion <=
       trayectorias_actuales$participantes
+  ),
+  all(trayectorias_actuales$participantes == 20L)
+)
+
+control_barcelona <- trayectorias_actuales |>
+  filter(id_equipo == report_config$clubs[["barcelona"]])
+
+control_zaragoza <- trayectorias_actuales |>
+  filter(id_equipo == report_config$clubs[["zaragoza"]])
+
+stopifnot(
+  nrow(control_barcelona) == 1L,
+  control_barcelona$categoria == "Primera División",
+  is.na(control_barcelona$grupo),
+  nrow(control_zaragoza) == 1L,
+  control_zaragoza$categoria == "Primera Federación",
+  control_zaragoza$grupo == "2"
+)
+actualidad <- read_csv(
+  "data/clean/actualidad.csv",
+  col_types = cols(
+    .default = col_character(),
+    fecha = col_date(),
+    fecha_corte = col_date(),
+    goles_favor = col_integer(),
+    goles_contra = col_integer()
   )
 )
 
+stopifnot(
+  !anyNA(actualidad$fecha_corte),
+  all(actualidad$fecha_corte == report_config$cutoff_date),
+  all(actualidad$temporada == report_config$season)
+)
+
+control_partidos <- actualidad |>
+  filter(competicion == "Liga") |>
+  group_by(equipo) |>
+  summarise(
+    partidos_calculados = n(),
+    .groups = "drop"
+  ) |>
+  inner_join(
+    trayectorias_actuales |>
+      select(
+        equipo,
+        partidos_clasificacion = partidos_jugados
+      ),
+    by = "equipo",
+    relationship = "one-to-one"
+  )
+
+stopifnot(
+  nrow(control_partidos) == length(report_config$clubs)
+)
+
+if (any(
+  control_partidos$partidos_calculados !=
+  control_partidos$partidos_clasificacion
+)) {
+  stop(
+    "Standings and match results are not synchronized."
+  )
+}
+
+if (any(
+  trayectorias_actuales$fecha_consulta <
+  report_config$cutoff_date
+)) {
+  stop(
+    "Standings were downloaded before the reporting cutoff."
+  )
+}
 trayectorias_grafico <- bind_rows(
   trayectorias_grafico,
   trayectorias_actuales

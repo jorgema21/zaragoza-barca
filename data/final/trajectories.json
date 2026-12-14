@@ -162,7 +162,7 @@
     "teamCount": 20,
     "group": null,
     "status": "provisional",
-    "cutoffDate": "2026-12-10"
+    "cutoffDate": "2026-12-14"
   },
   {
     "clubId": "39",
@@ -327,6 +327,6 @@
     "teamCount": 20,
     "group": "2",
     "status": "provisional",
-    "cutoffDate": "2026-12-10"
+    "cutoffDate": "2026-12-14"
   }
 ]

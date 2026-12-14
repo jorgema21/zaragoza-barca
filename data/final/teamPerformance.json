@@ -1,0 +1,822 @@
+[
+  {
+    "id": "332",
+    "name": "AD Ceuta FC",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 7,
+    "scored": 16,
+    "conceded": 41,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "3",
+    "name": "Alavés",
+    "league": "Primera División",
+    "played": 16,
+    "points": 21,
+    "scored": 25,
+    "conceded": 24,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "4",
+    "name": "Albacete",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 18,
+    "scored": 21,
+    "conceded": 28,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "107",
+    "name": "Alcorcón",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 29,
+    "scored": 32,
+    "conceded": 15,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "55",
+    "name": "Algeciras",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 18,
+    "scored": 21,
+    "conceded": 27,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "43",
+    "name": "Almería",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 39,
+    "scored": 33,
+    "conceded": 18,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "297",
+    "name": "Andorra",
+    "league": "Segunda División",
+    "played": 17,
+    "points": 17,
+    "scored": 22,
+    "conceded": 31,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "140",
+    "name": "Antequera",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 23,
+    "scored": 24,
+    "conceded": 20,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "87",
+    "name": "Arenas de Getxo",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 14,
+    "scored": 15,
+    "conceded": 32,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "6",
+    "name": "Athletic Club",
+    "league": "Primera División",
+    "played": 16,
+    "points": 24,
+    "scored": 26,
+    "conceded": 17,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "67",
+    "name": "Atlético Madrileño",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 20,
+    "scored": 25,
+    "conceded": 25,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "7",
+    "name": "Atlético de Madrid",
+    "league": "Primera División",
+    "played": 17,
+    "points": 35,
+    "scored": 37,
+    "conceded": 22,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "81",
+    "name": "Avilés Industrial",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 24,
+    "scored": 29,
+    "conceded": 23,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "99",
+    "name": "Barakaldo",
+    "league": "Primera Federación 1",
+    "played": 15,
+    "points": 21,
+    "scored": 15,
+    "conceded": 15,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "1",
+    "name": "Barcelona",
+    "league": "Primera División",
+    "played": 17,
+    "points": 48,
+    "scored": 68,
+    "conceded": 18,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "8",
+    "name": "Betis",
+    "league": "Primera División",
+    "played": 16,
+    "points": 31,
+    "scored": 28,
+    "conceded": 23,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "72",
+    "name": "Bilbao Athletic",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 28,
+    "scored": 24,
+    "conceded": 16,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "380",
+    "name": "Burgos CF",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 30,
+    "scored": 25,
+    "conceded": 24,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "473",
+    "name": "CD Coria",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 18,
+    "scored": 24,
+    "conceded": 26,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "515",
+    "name": "CD Extremadura",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 23,
+    "scored": 31,
+    "conceded": 22,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "149",
+    "name": "Cacereño",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 19,
+    "scored": 13,
+    "conceded": 18,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "41",
+    "name": "Castellón",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 43,
+    "scored": 34,
+    "conceded": 6,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "96",
+    "name": "Celta Fortuna",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 16,
+    "scored": 23,
+    "conceded": 31,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "11",
+    "name": "Celta de Vigo",
+    "league": "Primera División",
+    "played": 15,
+    "points": 13,
+    "scored": 13,
+    "conceded": 18,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "84",
+    "name": "Cultural Leonesa",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 20,
+    "scored": 17,
+    "conceded": 14,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "10",
+    "name": "Cádiz",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 15,
+    "scored": 26,
+    "conceded": 28,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "46",
+    "name": "Córdoba",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 29,
+    "scored": 36,
+    "conceded": 31,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "104",
+    "name": "Deportivo Fabril",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 16,
+    "scored": 20,
+    "conceded": 28,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "13",
+    "name": "Deportivo de A Coruña",
+    "league": "Primera División",
+    "played": 16,
+    "points": 19,
+    "scored": 20,
+    "conceded": 24,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "47",
+    "name": "Eibar",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 29,
+    "scored": 26,
+    "conceded": 19,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "42",
+    "name": "Elche",
+    "league": "Primera División",
+    "played": 16,
+    "points": 12,
+    "scored": 17,
+    "conceded": 26,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "187",
+    "name": "Eldense",
+    "league": "Segunda División",
+    "played": 17,
+    "points": 21,
+    "scored": 19,
+    "conceded": 24,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "14",
+    "name": "Espanyol",
+    "league": "Primera División",
+    "played": 15,
+    "points": 17,
+    "scored": 16,
+    "conceded": 16,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "89",
+    "name": "Europa",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 19,
+    "scored": 15,
+    "conceded": 27,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "176",
+    "name": "FC Cartagena",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 31,
+    "scored": 28,
+    "conceded": 16,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "16",
+    "name": "Getafe",
+    "league": "Primera División",
+    "played": 16,
+    "points": 13,
+    "scored": 8,
+    "conceded": 26,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "17",
+    "name": "Gimnàstic de Tarragona",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 17,
+    "scored": 18,
+    "conceded": 24,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "78",
+    "name": "Girona",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 31,
+    "scored": 30,
+    "conceded": 17,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "59",
+    "name": "Granada",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 32,
+    "scored": 25,
+    "conceded": 18,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "79",
+    "name": "Huesca",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 21,
+    "scored": 18,
+    "conceded": 21,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "18",
+    "name": "Hércules",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 24,
+    "scored": 17,
+    "conceded": 19,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "49",
+    "name": "Jaén",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 23,
+    "scored": 26,
+    "conceded": 28,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "488",
+    "name": "Juventud de Torremolinos",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 11,
+    "scored": 15,
+    "conceded": 28,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "19",
+    "name": "Las Palmas",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 27,
+    "scored": 27,
+    "conceded": 28,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "50",
+    "name": "Leganés",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 20,
+    "scored": 20,
+    "conceded": 30,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "20",
+    "name": "Levante",
+    "league": "Primera División",
+    "played": 16,
+    "points": 13,
+    "scored": 22,
+    "conceded": 30,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "76",
+    "name": "Lugo",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 36,
+    "scored": 26,
+    "conceded": 14,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "24",
+    "name": "Mallorca",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 31,
+    "scored": 20,
+    "conceded": 11,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "145",
+    "name": "Mirandés",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 24,
+    "scored": 20,
+    "conceded": 16,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "40",
+    "name": "Murcia",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 26,
+    "scored": 20,
+    "conceded": 17,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "23",
+    "name": "Málaga",
+    "league": "Primera División",
+    "played": 16,
+    "points": 5,
+    "scored": 13,
+    "conceded": 40,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "359",
+    "name": "Mérida AD",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 24,
+    "scored": 24,
+    "conceded": 18,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "27",
+    "name": "Osasuna",
+    "league": "Primera División",
+    "played": 16,
+    "points": 19,
+    "scored": 16,
+    "conceded": 29,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "28",
+    "name": "Oviedo",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 25,
+    "scored": 24,
+    "conceded": 25,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "62",
+    "name": "Ponferradina",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 23,
+    "scored": 13,
+    "conceded": 12,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "58",
+    "name": "Pontevedra",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 24,
+    "scored": 17,
+    "conceded": 19,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "48",
+    "name": "Racing de Ferrol",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 23,
+    "scored": 15,
+    "conceded": 16,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "29",
+    "name": "Racing de Santander",
+    "league": "Primera División",
+    "played": 16,
+    "points": 21,
+    "scored": 25,
+    "conceded": 36,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "227",
+    "name": "Rayo Majadahonda",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 11,
+    "scored": 11,
+    "conceded": 20,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "5",
+    "name": "Rayo Vallecano",
+    "league": "Primera División",
+    "played": 16,
+    "points": 18,
+    "scored": 18,
+    "conceded": 30,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "2",
+    "name": "Real Madrid",
+    "league": "Primera División",
+    "played": 17,
+    "points": 40,
+    "scored": 44,
+    "conceded": 14,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "61",
+    "name": "Real Madrid Castilla",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 21,
+    "scored": 16,
+    "conceded": 17,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "30",
+    "name": "Real Sociedad",
+    "league": "Primera División",
+    "played": 17,
+    "points": 25,
+    "scored": 28,
+    "conceded": 34,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "103",
+    "name": "Real Sociedad B",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 16,
+    "scored": 21,
+    "conceded": 32,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "88",
+    "name": "Real Unión",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 24,
+    "scored": 26,
+    "conceded": 21,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "44",
+    "name": "Sabadell",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 22,
+    "scored": 15,
+    "conceded": 16,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "119",
+    "name": "Sant Andreu",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 22,
+    "scored": 23,
+    "conceded": 23,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "33",
+    "name": "Sevilla",
+    "league": "Primera División",
+    "played": 16,
+    "points": 26,
+    "scored": 28,
+    "conceded": 23,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "34",
+    "name": "Sporting de Gijón",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 25,
+    "scored": 16,
+    "conceded": 20,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "35",
+    "name": "Tenerife",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 23,
+    "scored": 21,
+    "conceded": 24,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "204",
+    "name": "Teruel",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 12,
+    "scored": 8,
+    "conceded": 22,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "414",
+    "name": "UD Ibiza",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 27,
+    "scored": 27,
+    "conceded": 17,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "178",
+    "name": "UD Logroñés",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 29,
+    "scored": 28,
+    "conceded": 19,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "510",
+    "name": "UD Ourense",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 9,
+    "scored": 8,
+    "conceded": 27,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "411",
+    "name": "Unionistas de Salamanca",
+    "league": "Primera Federación 1",
+    "played": 16,
+    "points": 17,
+    "scored": 17,
+    "conceded": 25,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "36",
+    "name": "Valencia",
+    "league": "Primera División",
+    "played": 16,
+    "points": 17,
+    "scored": 15,
+    "conceded": 23,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "37",
+    "name": "Valladolid",
+    "league": "Segunda División",
+    "played": 18,
+    "points": 25,
+    "scored": 28,
+    "conceded": 26,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "38",
+    "name": "Villarreal",
+    "league": "Primera División",
+    "played": 16,
+    "points": 24,
+    "scored": 26,
+    "conceded": 20,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "94",
+    "name": "Villarreal B",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 28,
+    "scored": 33,
+    "conceded": 21,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "95",
+    "name": "Zamora",
+    "league": "Primera Federación 1",
+    "played": 15,
+    "points": 19,
+    "scored": 16,
+    "conceded": 17,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "39",
+    "name": "Zaragoza",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 37,
+    "scored": 31,
+    "conceded": 13,
+    "asOf": "2026-12-14"
+  },
+  {
+    "id": "482",
+    "name": "Águilas FC",
+    "league": "Primera Federación 2",
+    "played": 16,
+    "points": 15,
+    "scored": 16,
+    "conceded": 24,
+    "asOf": "2026-12-14"
+  }
+]
