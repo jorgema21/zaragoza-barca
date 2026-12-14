@@ -11,6 +11,25 @@
   } from "./explorer";
 
   let { language }: { language: Language } = $props();
+  function openStory(event: MouseEvent) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const link = event.currentTarget as HTMLAnchorElement;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    if (location.hash !== link.hash)
+      history.pushState(history.state, "", link.hash);
+    target.scrollIntoView({ behavior: "instant", block: "start" });
+    target.focus({ preventScroll: true });
+  }
   let competition = $state(-1);
   let result = $state(-1);
   let selected = $state("27328");
@@ -220,7 +239,7 @@
             awayName={clubName(current.awayClubId)}
           />
           {#if current.episode}
-            <a href={"#" + current.episode.id}>
+            <a href={"#" + current.episode.id} onclick={openStory}>
               {stories[language][current.episode.id][0]} ↑
             </a>
           {:else if current.id === "1034"}

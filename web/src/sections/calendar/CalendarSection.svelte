@@ -1,4 +1,5 @@
 <script lang="ts">
+  import episodes from "@data/episodes.json";
   import streaks from "@data/streaks.json";
   import Cup from "./Cup.svelte";
   import { range, scaleLinear } from "d3";
@@ -11,6 +12,8 @@
 
   let { language }: { language: Language } = $props();
   let width = $state(0);
+  import { lastMeeting } from "@report/data/lastMeeting";
+  let homeDot: HTMLElement, awayDot: HTMLElement;
   let section: HTMLElement;
   let stage: HTMLDivElement;
   let progress = $state(0);
@@ -18,6 +21,119 @@
   let reduced = $state(false);
   const scene = $derived(Math.min(4, Math.max(0, Math.floor(progress) - 1)));
 
+  onMount(() => {
+    const chart = document.querySelector<HTMLElement>(
+      ".trajectories .story-chart",
+    );
+    if (!chart) return;
+    const enabled = matchMedia(
+      "(min-height:36.01rem) and (prefers-reduced-motion:no-preference)",
+    );
+    let frame = 0;
+    const ease = (v: number) => {
+      const t = Math.min(1, Math.max(0, v));
+      return t * t * (3 - 2 * t);
+    };
+    const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+    let active = false;
+    function clear() {
+      if (!active) return;
+      active = false;
+      chart!.style.removeProperty("opacity");
+      section.classList.remove("returning", "pinned");
+      stage.style.removeProperty("opacity");
+      section.style.removeProperty("--stage-height");
+      section.style.removeProperty("--stage-left");
+      section.style.removeProperty("--stage-width");
+      stage.style.removeProperty("pointer-events");
+      homeDot.hidden = awayDot.hidden = true;
+    }
+    function draw() {
+      frame = 0;
+      const {
+        top,
+        left,
+        width: sectionWidth,
+      } = section.getBoundingClientRect();
+      const h = innerHeight;
+      const t = 1 - top / (1.68 * h);
+      if (!enabled.matches || t <= 0 || t >= 1.32) {
+        clear();
+        return;
+      }
+      const home = chart!.querySelector('[data-origin="39"]');
+      const away = chart!.querySelector('[data-origin="1"]');
+      const goal = section.querySelector("[data-meeting]");
+      if (!home || !away || !goal) {
+        clear();
+        return;
+      }
+      section.style.setProperty("--stage-left", left + "px");
+      section.style.setProperty("--stage-width", sectionWidth + "px");
+      section.style.setProperty(
+        "--stage-height",
+        stage.getBoundingClientRect().height + "px",
+      );
+      const dest = goal.getBoundingClientRect();
+      if (!dest.width) {
+        clear();
+        return;
+      }
+      active = true;
+      section.classList.add("pinned");
+      section.classList.toggle("returning", t < 1);
+      if (t >= 1) {
+        chart!.style.opacity = "0";
+        stage.style.opacity = "1";
+        stage.style.removeProperty("pointer-events");
+        homeDot.hidden = awayDot.hidden = true;
+        return;
+      }
+      const fade = ease(t / 0.21);
+      chart!.style.opacity = String(1 - fade);
+      stage.style.opacity = String(ease((t - 0.65) / 0.34));
+      const merge = ease((t - 0.19) / 0.29);
+      const travel = ease((t - 0.54) / 0.46);
+      const finishX = dest.left + dest.width / 2;
+      const finishY =
+        dest.top + dest.height / 2 - stage.getBoundingClientRect().top;
+
+      stage.style.pointerEvents = "none";
+      function place(el: HTMLElement, origin: Element, club: string) {
+        const r = origin.getBoundingClientRect();
+        const cx = mix(r.left + r.width / 2, innerWidth / 2, merge);
+        const cy = mix(r.top + r.height / 2, h * 0.5, merge);
+        const x = mix(cx, finishX, travel);
+        const y = mix(cy, finishY, travel);
+        const size = mix(mix(r.width, 14, merge), dest.width, travel);
+        el.hidden = false;
+        el.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${size / 10})`;
+        el.style.opacity = String(fade);
+        el.style.backgroundColor = `color-mix(in srgb,var(--color-club-${club}),var(--color-heading) ${merge * 100}%)`;
+      }
+      place(homeDot, home, "zaragoza");
+      place(awayDot, away, "barcelona");
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(draw);
+    }
+    const ro = new ResizeObserver(schedule);
+    ro.observe(document.body);
+    ro.observe(chart);
+    ro.observe(stage);
+    enabled.addEventListener("change", schedule);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(frame);
+      clear();
+      enabled.removeEventListener("change", schedule);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  });
   onMount(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -30,7 +146,7 @@
       progress =
         distance <= 1
           ? 6
-          : Math.max(0, Math.min(21, (-rect.top / distance) * 21));
+          : Math.max(0, Math.min(23, (-rect.top / distance) * 23));
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -310,6 +426,8 @@
           ],
         ],
   );
+  const restore = $derived(ramp((progress - 21) / 0.65, reduced));
+  const spotlight = $derived(ramp((progress - 21.85) / 0.7, reduced));
   const streakMarks = $derived(
     points.map((point, i) => {
       const a = winningRuns.get(point.id);
@@ -330,25 +448,35 @@
         shape,
         color,
         owner,
-        ring: focus * amount,
-        alpha: 1 - 0.85 * focus * (1 - amount),
+        ring: focus * amount * (1 - restore),
+        alpha:
+          (1 - 0.85 * focus * (1 - amount) * (1 - restore)) *
+          (episodes.some((e) => e.mainMatchId === point.id)
+            ? 1
+            : 1 - 0.92 * spotlight),
       };
     }),
   );
 </script>
 
+<span class="return-dot" hidden aria-hidden="true" bind:this={homeDot}></span>
+<span class="return-dot" hidden aria-hidden="true" bind:this={awayDot}></span>
 <section class="calendar" aria-labelledby="calendar-title" bind:this={section}>
   <div class="editorial-grid stage" bind:this={stage}>
     <div class="grid-item narrative" style="--column-span: 4">
       {#each steps[language] as text, index (text)}
         <p class:active={scene === index}>
-          {index === 4 && streakScene >= 0
-            ? streakCopy[streakScene][1]
-            : index === 4 && cupStage >= 0
-              ? cupCopy[cupStage][1]
-              : index === 4 && split >= 0.5
-                ? breakdownText
-                : text}
+          {progress > 21.5 && index === 4
+            ? language === "es"
+              ? "De los 144 partidos, elegimos ocho para contar esta historia."
+              : "We picked eight of the 144 matches to tell this story."
+            : index === 4 && streakScene >= 0
+              ? streakCopy[streakScene][1]
+              : index === 4 && cupStage >= 0
+                ? cupCopy[cupStage][1]
+                : index === 4 && split >= 0.5
+                  ? breakdownText
+                  : text}
         </p>
       {/each}
     </div>
@@ -366,15 +494,19 @@
               : copy.title}
         </h2>
         <p>
-          {streakScene >= 0
-            ? streakCopy[streakScene][0]
-            : cupStage >= 0
-              ? cupCopy[cupStage][0]
-              : split >= 0.5
-                ? breakdownTitle
-                : blend < 0.5
-                  ? copy.axis
-                  : balanceTitle}
+          {progress > 21.5
+            ? language === "es"
+              ? "Ocho partidos destacados"
+              : "Eight selected matches"
+            : streakScene >= 0
+              ? streakCopy[streakScene][0]
+              : cupStage >= 0
+                ? cupCopy[cupStage][0]
+                : split >= 0.5
+                  ? breakdownTitle
+                  : blend < 0.5
+                    ? copy.axis
+                    : balanceTitle}
         </p>
       </figcaption>
       {#if width > 0}
@@ -382,15 +514,19 @@
           {width}
           {height}
           role="img"
-          aria-label={streakScene >= 0
-            ? streakCopy[streakScene][0] + ". " + streakCopy[streakScene][1]
-            : cupStage >= 0
-              ? cupCopy[cupStage][1]
-              : split >= 0.5
-                ? resultDescription
-                : blend < 0.5
-                  ? copy.description
-                  : steps[language][4]}
+          aria-label={progress > 21.5
+            ? language === "es"
+              ? "Ocho partidos destacados"
+              : "Eight selected matches"
+            : streakScene >= 0
+              ? streakCopy[streakScene][0] + ". " + streakCopy[streakScene][1]
+              : cupStage >= 0
+                ? cupCopy[cupStage][1]
+                : split >= 0.5
+                  ? resultDescription
+                  : blend < 0.5
+                    ? copy.description
+                    : steps[language][4]}
         >
           <g opacity={fade}>
             <g opacity={Math.max(0, 1 - blend * 3)}>
@@ -482,6 +618,9 @@
               {/if}
               <g opacity={dest.row === 0 ? 1 : 1 - split}>
                 <circle
+                  data-meeting={point.id === lastMeeting.id
+                    ? "last"
+                    : undefined}
                   cx={px}
                   cy={py}
                   r={radius}
@@ -524,6 +663,7 @@
               {#each streakMarks as mark (mark.id)}
                 <g
                   transform={`translate(${mark.cx} ${mark.cy})`}
+                  data-story-match={mark.id}
                   opacity={mark.alpha}
                 >
                   <g
@@ -571,7 +711,7 @@
   .calendar::after {
     content: "";
     display: block;
-    block-size: 1470svh;
+    block-size: 1610svh;
   }
 
   .stage {
@@ -697,5 +837,29 @@
   }
   .count {
     font-weight: var(--font-weight-bold);
+  }
+  .return-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .calendar:global(.pinned)::before {
+    content: "";
+    display: block;
+    block-size: var(--stage-height);
+  }
+  .calendar:global(.pinned) .stage {
+    position: fixed;
+    top: 0;
+    left: var(--stage-left);
+    width: var(--stage-width);
+  }
+  :global(.calendar.returning) [data-meeting] {
+    visibility: hidden;
   }
 </style>

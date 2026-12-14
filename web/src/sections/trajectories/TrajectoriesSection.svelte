@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Language } from "@app/language";
-  import { observeSteps } from "@core/scrollytelling/observeSteps";
+
   import { trajectoryNoteCopy, trajectoryCopy } from "./copy";
   import { trajectories } from "./data";
   import TrajectoryChart from "./components/TrajectoryChart.svelte";
@@ -65,24 +65,62 @@
 
       if (reducedMotion.matches || steps.length === 0) return;
 
-      stopObserving = observeSteps(steps, {
-        onEnter: ({ index, direction }) => {
-          activeIndex = index;
-          progress = direction === "up" ? 1 : 0;
-        },
-        onProgress: ({ index, progress: value }) => {
-          if (index === activeIndex) progress = value;
-        },
-        onExit: ({ index, direction }) => {
-          if (index !== activeIndex) return;
-
-          if (direction === "up" && index === 0) {
-            activeIndex = -1;
-          } else {
-            progress = direction === "down" ? 1 : 0;
+      let frame = 0;
+      let current: number | undefined;
+      let last = 0;
+      function draw(now: number) {
+        frame = 0;
+        const center = window.innerHeight / 2;
+        const first = steps[0].getBoundingClientRect().top;
+        const end = steps[steps.length - 1].getBoundingClientRect().bottom;
+        const goal = center - first;
+        if (
+          current === undefined ||
+          Math.abs(goal - current) > window.innerHeight * 0.8 ||
+          first > center + 100 ||
+          end < center - 100
+        )
+          current = goal;
+        const dt = last ? Math.min(40, now - last) : 16;
+        last = now;
+        current += (goal - current) * (1 - Math.exp(-dt / 65));
+        if (Math.abs(goal - current) < 0.25) current = goal;
+        else schedule();
+        const y = first + current;
+        if (y < first) {
+          activeIndex = -1;
+          progress = 0;
+          return;
+        }
+        if (y >= end) {
+          activeIndex = steps.length - 1;
+          progress = 1;
+          return;
+        }
+        for (let i = 0; i < steps.length; i++) {
+          const box = steps[i].getBoundingClientRect();
+          if (y < box.bottom) {
+            activeIndex = i;
+            progress = Math.max(0, (y - box.top) / Math.max(1, box.height));
+            break;
           }
-        },
-      });
+        }
+      }
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(draw);
+      }
+      const observer = new ResizeObserver(schedule);
+      observer.observe(document.body);
+      observer.observe(steps[0].parentElement!);
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      schedule();
+      stopObserving = () => {
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("resize", schedule);
+      };
     }
 
     configure();
@@ -128,7 +166,6 @@
         {orientation}
         {revealYear}
         {activeMilestones}
-        smoothReveal={storyEnabled && activeStep?.kind === "advance"}
       />
     </div>
 
@@ -278,6 +315,11 @@
 
     .story-note.active {
       opacity: 1;
+    }
+  }
+  @media (min-height: 36.01rem) and (prefers-reduced-motion: no-preference) {
+    .story-steps {
+      padding-block-end: calc(50dvh + 95svh);
     }
   }
 </style>

@@ -125,7 +125,7 @@
       const stage = calendar?.querySelector<HTMLElement>(".stage");
       if (calendar && stage) {
         const rect = calendar.getBoundingClientRect();
-        const unit = Math.max(0, rect.height - stage.offsetHeight) / 21;
+        const unit = Math.max(0, rect.height - stage.offsetHeight) / 23;
         return (
           window.scrollY +
           rect.top +
@@ -134,6 +134,10 @@
         );
       }
     }
+    if (ch.id === "episodes-title" && element.closest(".pinned"))
+      return (
+        window.scrollY + element.closest(".reel")!.getBoundingClientRect().top
+      );
     const offset = (rail?.offsetHeight ?? 56) + 16;
     return Math.max(
       0,

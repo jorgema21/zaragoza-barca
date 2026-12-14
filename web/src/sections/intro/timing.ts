@@ -1,8 +1,7 @@
-const ROTATION_INTERVAL_MS = 3500;
-const TITLE_DELAY_MS = 5000;
-const CRESTS_DELAY_MS = 6000;
-const BYLINE_DELAY_MS = 7000;
-const CONTENT_DELAY_MS = 8000;
+const ROTATION_INTERVAL_MS = 4100;
+const TITLE_DELAY_MS = 5850;
+const CRESTS_DELAY_MS = 6550;
+const BYLINE_DELAY_MS = 7250;
 
 type IntroTimingOptions = {
   skipAnimation: boolean;
@@ -28,9 +27,9 @@ export function startIntroTiming({
     onTitleReady();
     onCrestsReady();
     onBylineReady();
-    onContentReady();
   }
 
+  onContentReady();
   if (skipAnimation) {
     showCompleteIntro();
     return;
@@ -38,13 +37,13 @@ export function startIntroTiming({
 
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let elapsedIndex = 0;
+  let firstRotation: number | undefined;
   let rotationTimer: number | undefined;
 
   const stageTimers = [
     window.setTimeout(onTitleReady, TITLE_DELAY_MS),
     window.setTimeout(onCrestsReady, CRESTS_DELAY_MS),
     window.setTimeout(onBylineReady, BYLINE_DELAY_MS),
-    window.setTimeout(onContentReady, CONTENT_DELAY_MS),
   ];
 
   function stopStageTimers() {
@@ -54,6 +53,7 @@ export function startIntroTiming({
   }
 
   function updateMotion() {
+    window.clearTimeout(firstRotation);
     window.clearInterval(rotationTimer);
 
     if (motion.matches) {
@@ -63,16 +63,22 @@ export function startIntroTiming({
       return;
     }
 
-    rotationTimer = window.setInterval(() => {
+    function rotate() {
       elapsedIndex = (elapsedIndex + 1) % valueCount;
       onValueChange(elapsedIndex);
-    }, ROTATION_INTERVAL_MS);
+    }
+
+    firstRotation = window.setTimeout(() => {
+      rotate();
+      rotationTimer = window.setInterval(rotate, ROTATION_INTERVAL_MS);
+    }, 5100);
   }
 
   updateMotion();
   motion.addEventListener("change", updateMotion);
 
   return () => {
+    window.clearTimeout(firstRotation);
     window.clearInterval(rotationTimer);
     stopStageTimers();
     motion.removeEventListener("change", updateMotion);

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { Tween } from "svelte/motion";
   import type { Language } from "@app/language";
   import { sportsMilestones } from "../annotations";
   import {
@@ -41,7 +40,6 @@
     orientation,
     revealYear,
     activeMilestones = [],
-    smoothReveal = false,
   }: {
     rows: readonly Trajectory[];
     language: Language;
@@ -49,7 +47,6 @@
     revealYear?: number;
     activeMilestones?: readonly Milestone[];
     reservedHeight: number;
-    smoothReveal?: boolean;
   } = $props();
 
   const componentId = $props.id();
@@ -100,15 +97,6 @@
   );
 
   const revealCoordinate = $derived(layout.getRevealCoordinate(revealYear));
-
-  const REVEAL_SMOOTHING_MS = 100;
-  const animatedReveal = new Tween(0);
-
-  $effect(() => {
-    void animatedReveal.set(revealCoordinate, {
-      duration: smoothReveal ? REVEAL_SMOOTHING_MS : 0,
-    });
-  });
 
   function milestoneLabel(milestone: Milestone) {
     return milestone.kind === "titulo_liga"
@@ -165,7 +153,14 @@
 
 <figure class="trajectory-chart" bind:clientWidth={width}>
   <figcaption bind:clientHeight={headingHeight}>
-    <span class="chart-caption">{copy.caption}</span>
+    <span class="chart-caption">
+      {#if revealYear !== undefined}{language === "es"
+          ? "Puestos en liga"
+          : "League positions"}
+        <span class="year">
+          {seasonLabel(Math.max(rows[0].startYear, Math.floor(revealYear)))}
+        </span>{:else}{copy.caption}{/if}
+    </span>
 
     <ul class="legend">
       {#each CLUBS as club (club.id)}
@@ -187,7 +182,9 @@
 
           <div class="note-content">
             {#each club.active as annotation (annotation.id)}
-              <p>{annotation.label}</p>
+              <p>
+                {annotation.label}
+              </p>
             {/each}
           </div>
         </div>
@@ -207,24 +204,26 @@
             x={-CLIP_PADDING}
             y={-CLIP_PADDING}
             width={horizontal
-              ? animatedReveal.current + CLIP_PADDING
+              ? revealCoordinate + CLIP_PADDING
               : plotWidth + 2 * CLIP_PADDING}
             height={horizontal
               ? plotHeight + 2 * CLIP_PADDING
-              : animatedReveal.current + CLIP_PADDING}
+              : revealCoordinate + CLIP_PADDING}
           />
         </clipPath>
       </defs>
 
       <g transform={`translate(${frame.left}, ${frame.top})`}>
         {#each layout.bands as band (band.division)}
-          <rect
-            class="division-band"
-            x={horizontal ? 0 : band.start}
-            y={horizontal ? band.start : 0}
-            width={horizontal ? plotWidth : band.size}
-            height={horizontal ? band.size : plotHeight}
-          />
+          {#if band.start > 0}
+            <line
+              class="division-band"
+              x1={horizontal ? 0 : band.start}
+              x2={horizontal ? plotWidth : band.start}
+              y1={horizontal ? band.start : 0}
+              y2={horizontal ? band.start : plotHeight}
+            />
+          {/if}
           <text
             x={horizontal ? -CLIP_PADDING : band.start + band.size / 2}
             y={horizontal ? band.start + band.size / 2 : -frame.bottom}
@@ -235,18 +234,14 @@
           </text>
         {/each}
 
-        {#if layout.referenceCoordinate !== undefined}
-          {@const coordinate = layout.referenceCoordinate}
-          <line
-            class="reference"
-            x1={horizontal ? coordinate : 0}
-            x2={horizontal ? coordinate : plotWidth}
-            y1={horizontal ? 0 : coordinate}
-            y2={horizontal ? plotHeight : coordinate}
-          />
-        {/if}
-
         {#each layout.clubs as club (club.clubId)}
+          {@const visiblePoints = club.points.filter(
+            (point, index) =>
+              index === 0 ||
+              revealYear === undefined ||
+              (point.startYear <= revealYear &&
+                (horizontal ? point.x : point.y) <= revealCoordinate + 0.01),
+          )}
           <g class={clubClass(club.clubId)}>
             <g clip-path={`url(#${revealId})`}>
               {#if club.finalPath}
@@ -261,9 +256,31 @@
               {/if}
             </g>
 
-            {#each club.points as point (point.season)}
-              {#if revealYear === undefined || (point.startYear <= revealYear && (horizontal ? point.x : point.y) <= animatedReveal.current)}
-                <circle class="club-point" cx={point.x} cy={point.y} r="3" />
+            {#each visiblePoints as point (point.season)}
+              <circle
+                data-origin={point === club.points[0] ? club.clubId : undefined}
+                class="club-point"
+                class:provisional={point.status === "provisional"}
+                cx={point.x}
+                cy={point.y}
+                r={point.status === "provisional" ? 4.4 : 3.5}
+              />
+              {#if point === visiblePoints[visiblePoints.length - 1]}
+                {@const left = point.position > point.teamCount / 2}
+                <text
+                  class="rank"
+                  x={point.x + (horizontal ? 0 : left ? -12 : 12)}
+                  y={point.y +
+                    (horizontal
+                      ? point.position > point.teamCount / 2
+                        ? -17
+                        : 17
+                      : 0)}
+                  text-anchor={horizontal ? "middle" : left ? "end" : "start"}
+                  dominant-baseline="central"
+                >
+                  {point.position}
+                </text>
               {/if}
             {/each}
           </g>
@@ -273,7 +290,7 @@
           {@const { point } = annotation}
           <g class={`milestone ${clubClass(annotation.clubId) ?? ""}`}>
             <circle cx={point.x} cy={point.y} r={MARKER_RADIUS} />
-            <circle class="club-point" cx={point.x} cy={point.y} r="3" />
+            <circle class="club-point" cx={point.x} cy={point.y} r="3.5" />
           </g>
         {/each}
 
@@ -359,6 +376,27 @@
     grid-area: 1 / 1;
   }
 
+  .year {
+    display: block;
+    margin-top: 0.2rem;
+    line-height: 1.2;
+    color: var(--color-editorial-accent);
+    font-size: 0.88em;
+    white-space: nowrap;
+    font-weight: 400;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .note-content p,
+    .milestone,
+    .rank {
+      animation: note-in 0.28s ease-out;
+    }
+    @keyframes note-in {
+      from {
+        opacity: 0;
+      }
+    }
+  }
   .note-size {
     visibility: hidden;
   }
@@ -377,16 +415,26 @@
   }
 
   .division-band {
-    fill: none;
-    stroke: var(--color-border-informative);
+    stroke: var(--color-border);
     stroke-width: 1;
   }
-
-  .reference {
-    stroke: var(--color-text-secondary);
-    stroke-width: 1;
+  .rank {
+    fill: currentColor;
+    font-weight: 700;
+    font-size: 13px;
+    paint-order: stroke;
+    stroke: var(--color-background);
+    stroke-width: 3px;
+    stroke-linejoin: round;
   }
-
+  :global(body.meeting-motion.meeting-flight) .rank {
+    opacity: 0;
+  }
+  .club-point.provisional {
+    fill: var(--color-background);
+    stroke: currentColor;
+    stroke-width: 2;
+  }
   .zaragoza {
     color: var(--color-club-zaragoza);
   }
