@@ -1,3 +1,4 @@
+import { author } from "@app/credits";
 import { elapsed } from "@report/data/lastMeeting";
 
 const daysEs = String(elapsed.days).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -14,7 +15,7 @@ export const introCopy = {
     ],
     elapsedSuffix: "desde la última vez.",
     continueLabel: "Ir al último encuentro",
-    byline: "Un proyecto de Nombre Apellido",
+    byline: `Un proyecto de ${author}`,
   },
   "en-GB": {
     title: "The Reunion",
@@ -26,6 +27,6 @@ export const introCopy = {
     ],
     elapsedSuffix: "since they last met.",
     continueLabel: "Go to the last meeting",
-    byline: "A project by Nombre Apellido",
+    byline: `A project by ${author}`,
   },
 };

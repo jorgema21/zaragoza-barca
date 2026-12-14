@@ -1,18 +1,33 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import LanguageSwitcher from "@app/LanguageSwitcher.svelte";
+  import ChapterNav from "@app/ChapterNav.svelte";
   import type { Language } from "@app/language";
   import IntroSection from "@sections/intro/IntroSection.svelte";
   import LastMeetingSection from "@sections/last-meeting/LastMeetingSection.svelte";
   import TrajectoriesSection from "@sections/trajectories/TrajectoriesSection.svelte";
   import CalendarSection from "@sections/calendar/CalendarSection.svelte";
+  import EpisodesSection from "@sections/episodes/EpisodesSection.svelte";
+  import ExplorerSection from "@sections/explorer/ExplorerSection.svelte";
+  import ScorersSection from "@sections/players/ScorersSection.svelte";
+  import SharedPlayers from "@sections/players/SharedPlayers.svelte";
+  import FamiliarFaces from "@sections/players/FamiliarFaces.svelte";
+  import CurrentForm from "@sections/current/CurrentForm.svelte";
+  import TeamPerformance from "@sections/current/TeamPerformance.svelte";
+  import CurrentScorers from "@sections/current/CurrentScorers.svelte";
+  import ReunionSection from "@sections/reunion/ReunionSection.svelte";
+  import EditorialFooter from "@app/EditorialFooter.svelte";
 
   let { language: initialLanguage }: { language: Language } = $props();
 
   const base = import.meta.env.BASE_URL;
   const englishPath = `${base}en/`;
   const fragment = window.location.hash.slice(1);
-  const entryTarget = ["last-meeting", "trajectories-title"].includes(fragment)
+  const entryTarget = [
+    "last-meeting",
+    "trajectories-title",
+    "explorer",
+  ].includes(fragment)
     ? fragment
     : undefined;
 
@@ -76,10 +91,21 @@
   />
 
   {#if contentReady}
+    <ChapterNav {language} />
     <div class="report-content editorial-container">
       <LastMeetingSection {language} />
       <TrajectoriesSection {language} />
       <CalendarSection {language} />
+      <EpisodesSection {language} />
+      <ExplorerSection {language} />
+      <ScorersSection {language} />
+      <SharedPlayers {language} />
+      <FamiliarFaces {language} />
+      <CurrentForm {language} />
+      <TeamPerformance {language} />
+      <CurrentScorers {language} />
+      <ReunionSection {language} />
+      <EditorialFooter {language} />
     </div>
   {/if}
 </main>
