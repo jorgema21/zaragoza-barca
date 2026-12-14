@@ -1,32 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import type { Language } from "@app/language";
-  type Team = {
-    id: string;
-    name: string;
-    league: string;
-    played: number;
-    points: number;
-    scored: number;
-    conceded: number;
-    asOf: string;
-  };
+  import teams from "@data/teamPerformance.json";
   let { language }: { language: Language } = $props();
-  const published = import.meta.glob<Team[]>(
-    "../../../../data/final/teamPerformance*.json",
-    { eager: true, import: "default" },
-  )["../../../../data/final/teamPerformance.json"];
-  const draft = import.meta.env.DEV
-    ? Object.values(
-        import.meta.glob<string>("../../../teamPerformance*.local", {
-          query: "?raw",
-          import: "default",
-          eager: true,
-        }),
-      )[0]
-    : undefined;
-  const teams: Team[] =
-    published ?? (draft ? (JSON.parse(draft) as Team[]) : []);
   const leagues = [
     "Primera División",
     "Segunda División",
@@ -144,14 +120,6 @@
         ? "Cada equipo aparece dos veces, una por los goles que marca y otra por los que recibe. Las medias corresponden a ligas de distinto nivel."
         : "Each team appears twice, once for goals scored and once for goals conceded. These averages come from different tiers of Spanish football."}
     </p>
-    {#if !published}
-      <p class="draft">
-        {es
-          ? "Vista previa · Clasificaciones sin sincronizar · Consulta"
-          : "Preview · Standings out of sync · Retrieved"}
-        {teams[0].asOf}
-      </p>
-    {/if}
     <div class="filters">
       {#each leagues as league, i (league)}
         <label>
@@ -296,10 +264,6 @@
     margin: 1.4rem auto;
     text-wrap: balance;
     font-size: 1.12rem;
-  }
-  .draft {
-    color: var(--color-editorial-accent);
-    font-size: 0.92rem;
   }
   .filters,
   label {
