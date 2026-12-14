@@ -1,0 +1,62 @@
+[
+  {
+    "clubId": "1",
+    "playerId": "70294",
+    "name": "Raphinha",
+    "goals": 27,
+    "league": 22,
+    "cup": 0,
+    "europe": 5,
+    "cutoffDate": "2026-12-14"
+  },
+  {
+    "clubId": "1",
+    "playerId": "304240",
+    "name": "Lamine Yamal",
+    "goals": 15,
+    "league": 12,
+    "cup": 0,
+    "europe": 3,
+    "cutoffDate": "2026-12-14"
+  },
+  {
+    "clubId": "1",
+    "playerId": "110654",
+    "name": "Fermín",
+    "goals": 12,
+    "league": 10,
+    "cup": 0,
+    "europe": 2,
+    "cutoffDate": "2026-12-14"
+  },
+  {
+    "clubId": "39",
+    "playerId": "404871",
+    "name": "Sans",
+    "goals": 8,
+    "league": 4,
+    "cup": 4,
+    "europe": 0,
+    "cutoffDate": "2026-12-14"
+  },
+  {
+    "clubId": "39",
+    "playerId": "108229",
+    "name": "Jardí",
+    "goals": 6,
+    "league": 6,
+    "cup": 0,
+    "europe": 0,
+    "cutoffDate": "2026-12-14"
+  },
+  {
+    "clubId": "39",
+    "playerId": "24832",
+    "name": "Espiau",
+    "goals": 5,
+    "league": 4,
+    "cup": 1,
+    "europe": 0,
+    "cutoffDate": "2026-12-14"
+  }
+]

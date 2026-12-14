@@ -1,0 +1,218 @@
+[
+  {
+    "clubId": "1",
+    "playerId": "1753",
+    "name": "Messi",
+    "goals": 14,
+    "scoringMatches": 8,
+    "firstYear": 2006,
+    "lastYear": 2012
+  },
+  {
+    "clubId": "1",
+    "playerId": "8390",
+    "name": "César",
+    "goals": 10,
+    "scoringMatches": 5,
+    "firstYear": 1944,
+    "lastYear": 1953
+  },
+  {
+    "clubId": "1",
+    "playerId": "34",
+    "name": "Begiristain",
+    "goals": 9,
+    "scoringMatches": 5,
+    "firstYear": 1991,
+    "lastYear": 1995
+  },
+  {
+    "clubId": "1",
+    "playerId": "3936",
+    "name": "Rexach",
+    "goals": 9,
+    "scoringMatches": 8,
+    "firstYear": 1967,
+    "lastYear": 1979
+  },
+  {
+    "clubId": "1",
+    "playerId": "2398",
+    "name": "Koeman",
+    "goals": 8,
+    "scoringMatches": 6,
+    "firstYear": 1990,
+    "lastYear": 1995
+  },
+  {
+    "clubId": "1",
+    "playerId": "9633",
+    "name": "Basora",
+    "goals": 7,
+    "scoringMatches": 4,
+    "firstYear": 1952,
+    "lastYear": 1957
+  },
+  {
+    "clubId": "1",
+    "playerId": "8231",
+    "name": "Luis Suárez",
+    "goals": 7,
+    "scoringMatches": 4,
+    "firstYear": 1958,
+    "lastYear": 1960
+  },
+  {
+    "clubId": "1",
+    "playerId": "2614",
+    "name": "Rivaldo",
+    "goals": 7,
+    "scoringMatches": 4,
+    "firstYear": 1997,
+    "lastYear": 2001
+  },
+  {
+    "clubId": "1",
+    "playerId": "2399",
+    "name": "Ronaldinho",
+    "goals": 7,
+    "scoringMatches": 6,
+    "firstYear": 2004,
+    "lastYear": 2008
+  },
+  {
+    "clubId": "1",
+    "playerId": "3934",
+    "name": "Asensi",
+    "goals": 6,
+    "scoringMatches": 4,
+    "firstYear": 1974,
+    "lastYear": 1978
+  },
+  {
+    "clubId": "1",
+    "playerId": "5961",
+    "name": "Fusté",
+    "goals": 6,
+    "scoringMatches": 5,
+    "firstYear": 1964,
+    "lastYear": 1967
+  },
+  {
+    "clubId": "1",
+    "playerId": "7444",
+    "name": "Kubala",
+    "goals": 6,
+    "scoringMatches": 4,
+    "firstYear": 1951,
+    "lastYear": 1958
+  },
+  {
+    "clubId": "39",
+    "playerId": "7999",
+    "name": "Murillo",
+    "goals": 9,
+    "scoringMatches": 8,
+    "firstYear": 1958,
+    "lastYear": 1963
+  },
+  {
+    "clubId": "39",
+    "playerId": "8322",
+    "name": "Marcelino",
+    "goals": 8,
+    "scoringMatches": 7,
+    "firstYear": 1961,
+    "lastYear": 1966
+  },
+  {
+    "clubId": "39",
+    "playerId": "815",
+    "name": "Higuera",
+    "goals": 7,
+    "scoringMatches": 5,
+    "firstYear": 1991,
+    "lastYear": 1996
+  },
+  {
+    "clubId": "39",
+    "playerId": "7662",
+    "name": "Canario",
+    "goals": 6,
+    "scoringMatches": 5,
+    "firstYear": 1964,
+    "lastYear": 1967
+  },
+  {
+    "clubId": "39",
+    "playerId": "1634",
+    "name": "Esnáider",
+    "goals": 6,
+    "scoringMatches": 4,
+    "firstYear": 1994,
+    "lastYear": 2001
+  },
+  {
+    "clubId": "39",
+    "playerId": "5856",
+    "name": "Juan Manuel Villa",
+    "goals": 6,
+    "scoringMatches": 6,
+    "firstYear": 1962,
+    "lastYear": 1970
+  },
+  {
+    "clubId": "39",
+    "playerId": "3736",
+    "name": "Diarte",
+    "goals": 5,
+    "scoringMatches": 3,
+    "firstYear": 1975,
+    "lastYear": 1976
+  },
+  {
+    "clubId": "39",
+    "playerId": "589",
+    "name": "Diego Milito",
+    "goals": 4,
+    "scoringMatches": 3,
+    "firstYear": 2005,
+    "lastYear": 2007
+  },
+  {
+    "clubId": "39",
+    "playerId": "7737",
+    "name": "Isasi",
+    "goals": 4,
+    "scoringMatches": 3,
+    "firstYear": 1964,
+    "lastYear": 1965
+  },
+  {
+    "clubId": "39",
+    "playerId": "1985",
+    "name": "Pardeza",
+    "goals": 4,
+    "scoringMatches": 4,
+    "firstYear": 1988,
+    "lastYear": 1992
+  },
+  {
+    "clubId": "39",
+    "playerId": "2737",
+    "name": "Señor",
+    "goals": 4,
+    "scoringMatches": 4,
+    "firstYear": 1986,
+    "lastYear": 1987
+  },
+  {
+    "clubId": "39",
+    "playerId": "8202",
+    "name": "Wilson",
+    "goals": 4,
+    "scoringMatches": 3,
+    "firstYear": 1956,
+    "lastYear": 1959
+  }
+]

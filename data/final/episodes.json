@@ -1,0 +1,50 @@
+[
+  {
+    "id": "copa_1965",
+    "mainMatchId": "503750",
+    "neutralVenue": false,
+    "matchIds": ["503750", "503752"]
+  },
+  {
+    "id": "ferias_1966",
+    "mainMatchId": "470136",
+    "neutralVenue": false,
+    "matchIds": ["470135", "470136"]
+  },
+  {
+    "id": "copa_1986",
+    "mainMatchId": "515760",
+    "neutralVenue": true,
+    "matchIds": ["515760"]
+  },
+  {
+    "id": "liga_1994",
+    "mainMatchId": "19229",
+    "neutralVenue": false,
+    "matchIds": ["19229"]
+  },
+  {
+    "id": "supercopa_1994",
+    "mainMatchId": "490081",
+    "neutralVenue": false,
+    "matchIds": ["490080", "490081"]
+  },
+  {
+    "id": "liga_1996",
+    "mainMatchId": "20353",
+    "neutralVenue": false,
+    "matchIds": ["20353"]
+  },
+  {
+    "id": "copa_2006",
+    "mainMatchId": "500971",
+    "neutralVenue": false,
+    "matchIds": ["500971", "500974"]
+  },
+  {
+    "id": "liga_2010",
+    "mainMatchId": "25866",
+    "neutralVenue": false,
+    "matchIds": ["25866"]
+  }
+]
