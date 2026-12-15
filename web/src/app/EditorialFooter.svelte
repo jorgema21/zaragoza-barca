@@ -1,61 +1,12 @@
 <script lang="ts">
   import type { Language } from "@app/language";
-  import { stories } from "@sections/episodes/copy";
+
   import { author, portfolioUrl } from "./credits";
-  import scorers from "@data/currentScorers.json";
+
   import matches from "@data/matches.json";
 
   let { language }: { language: Language } = $props();
   const es = $derived(language === "es");
-  const cutoff = scorers[0].cutoffDate;
-  const formatted = $derived(
-    new Intl.DateTimeFormat(language, {
-      dateStyle: "long",
-      timeZone: "UTC",
-    }).format(new Date(cutoff)),
-  );
-  const references = [
-    {
-      id: "copa_1965",
-      source: "ADN Zaragocista",
-      url: "https://adnzaragocista.com/partidos-historicos/",
-    },
-    {
-      id: "ferias_1966",
-      source: "FC Barcelona",
-      url: "https://www.fcbarcelona.es/es/club/noticias/4579316/60-anos-de-la-conquista-de-la-copa-de-ferias-de-1966",
-    },
-    {
-      id: "copa_1986",
-      source: "Real Zaragoza",
-      url: "https://www.realzaragoza.com/campeones-copa-1986",
-    },
-    {
-      id: "liga_1994",
-      source: "FC Barcelona Players",
-      url: "https://players.fcbarcelona.com/en/match/19229-zaragoza-barcelona",
-    },
-    {
-      id: "supercopa_1994",
-      source: "RFEF",
-      url: "https://rfef.es/sites/default/files/pdf/revista/revista_rfef_203_agosto_2016.pdf",
-    },
-    {
-      id: "liga_1996",
-      source: "RTVE",
-      url: "https://www.rtve.es/play/audios/joyas-del-archivo-sonoro/rafa-guerrero-jodas-mejuto-gonzalez-futbol-fc-barcelona-zaragoza-1996/17238383/",
-    },
-    {
-      id: "copa_2006",
-      source: "UEFA",
-      url: "https://www.uefa.com/news-media/news/01b1-0e6d5d6d91f2-7a3dd8e4ba33-1000--barca-run-ended-in-copa-del-rey-coup/",
-    },
-    {
-      id: "liga_2010",
-      source: "RTVE",
-      url: "https://www.rtve.es/deportes/20100321/pulga-se-hace-gigante-romareda/324582.shtml",
-    },
-  ];
   const portfolio = /^https?:\/\//i.test(portfolioUrl) ? portfolioUrl : "";
   function returnHome() {
     const heading = document.querySelector("h1");
@@ -79,73 +30,8 @@
     <div>
       <p>
         <a href="https://www.bdfutbol.com/">BDFutbol</a>
-        {es
-          ? "es la fuente principal de los resultados, las clasificaciones, las alineaciones y los goles."
-          : "is the main source for results, league tables, line-ups and goals."}
+        {es ? "y elaboración propia." : "and our own analysis."}
       </p>
-
-      <p>
-        <a href="https://www.laliga.com/">LaLiga</a>
-        {es
-          ? "se utilizó para contrastar los resultados y las clasificaciones de Primera y Segunda División al cierre del reportaje."
-          : "was used to cross-check results and standings in Spain’s top two divisions at the reporting cutoff."}
-      </p>
-      <h3>{es ? "Resultados de diciembre" : "December results"}</h3>
-      <ul>
-        <li>
-          <a
-            href="https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/barcelona-v-man-city-8-dec-2026"
-          >
-            Barcelona – Manchester City
-          </a> · Manchester City
-        </li>
-        <li>
-          <a
-            href="https://www.realzaragoza.com/videos/resumen-real-madrid-castilla-0-2-real-zaragoza-primera-federacion-iwnnmfc2kee"
-          >
-            Real Madrid Castilla – Zaragoza
-          </a> · Real Zaragoza
-        </li>
-        <li>
-          <a
-            href="https://www.malagacf.com/noticias/el-lider-se-impone-en-la-rosaleda-0-6"
-          >
-            Málaga – Barcelona
-          </a> · Málaga CF
-        </li>
-        <li>
-          <a href="https://www.fcbarcelona.es/es/football/first-team/results">
-            {es ? "Resultados del Barcelona" : "Barcelona results"}
-          </a> · FC Barcelona
-        </li>
-      </ul>
-      <h3>{es ? "Las ocho historias" : "The eight stories"}</h3>
-      <ul>
-        {#each references as ref (ref.id)}
-          <li>
-            <a href={ref.url}>{stories[language][ref.id][0]}</a> · {ref.source}{ref.url.endsWith(
-              ".pdf",
-            )
-              ? " (PDF)"
-              : ""}
-          </li>
-        {/each}
-      </ul>
-      <h3>{es ? "Viejos conocidos" : "Familiar faces"}</h3>
-      <ul>
-        <li>
-          <a
-            href="https://www.realzaragoza.com/noticias/ander-herrera-regresa-al-real-zaragoza"
-          >
-            {es ? "El regreso de Ander Herrera" : "Ander Herrera’s return"}
-          </a> · Real Zaragoza
-        </li>
-        <li>
-          <a href="https://www.fcbarcelona.es/es/club/organigramas/futbol">
-            {es ? "Área de fútbol" : "Football department"}
-          </a> · FC Barcelona
-        </li>
-      </ul>
     </div>
   </details>
   <details>
@@ -172,23 +58,6 @@
           de los rankings individuales. Los rankings incluyen los empates en el
           último puesto mostrado.
         </p>
-        <p>
-          Los últimos cinco partidos y los goleadores de esta temporada incluyen
-          todas las competiciones oficiales. Resultados hasta el <time
-            datetime={cutoff}
-          >
-            {formatted}
-          </time>. En las barras, la trama representa los goles de penalti y
-          forma parte del total.
-        </p>
-        <p>
-          El análisis de «Ataque y defensa» incluye a los 82 equipos de Primera
-          División, Segunda División y los dos grupos de Primera Federación. Se
-          dividen los puntos y los goles marcados y encajados por los partidos
-          de liga disputados por cada equipo. Las medias permiten comparar
-          ritmos de anotación, aunque los rivales y el nivel de las categorías
-          difieren.
-        </p>
       {:else}
         <p>
           The archive covers {matches.length} competitive matches between the men’s
@@ -208,18 +77,6 @@
           scoring tables. Rankings include all players tied for the last place
           shown.
         </p>
-        <p>
-          Recent form and this season’s scoring records cover all competitive
-          matches through <time datetime={cutoff}>{formatted}</time>. Hatched
-          areas show goals scored from penalties, included in the totals.
-        </p>
-        <p>
-          “Attack and defence” covers all 82 clubs in La Liga, the second
-          division and both groups of Primera Federación. Points and goals
-          scored and conceded are divided by each team’s league games played.
-          The averages show scoring rates across divisions with different
-          opponents and standards of play.
-        </p>
       {/if}
     </div>
   </details>
@@ -233,7 +90,7 @@
           : "Reporting, writing, data analysis, design, illustration and web development."}
       </p>
       {#if portfolio}<a href={portfolio}>
-          {es ? "Porfolio" : "Portfolio"} ↗
+          {es ? "Porfolio" : "Portfolio"}
         </a>{/if}
       <p>
         {es
@@ -306,14 +163,7 @@
   a + p {
     margin-top: 1rem;
   }
-  ul {
-    padding: 0;
-    list-style: none;
-    margin: 0 0 1rem;
-  }
-  li {
-    padding: 0.25rem 0;
-  }
+
   a,
   button {
     color: var(--color-link);

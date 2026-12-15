@@ -274,6 +274,8 @@
     opacity: 1;
   }
   h1 {
+    visibility: hidden;
+    opacity: 0;
     font-size: clamp(1.5rem, min(9.4vw, 12svh), 6.75rem);
     text-transform: uppercase;
     line-height: 1.04;
@@ -379,15 +381,22 @@
     strong span {
       transition: opacity 0.8s;
     }
-    section:not(.skipped) h1 {
-      transition:
-        opacity 1.22s,
-        filter 1.33s,
-        transform 1.33s;
+
+    section.titleVisible:not(.skipped) h1 {
+      animation: revealIntroTitle 1.33s ease-out both;
     }
-    section:not(.titleVisible) h1 {
-      filter: blur(14px);
-      transform: translateY(0.12em);
+
+    @keyframes revealIntroTitle {
+      from {
+        opacity: 0;
+        filter: blur(14px);
+        transform: translateY(0.12em);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
     }
     section:not(.skipped) .clubs {
       transition:
@@ -550,5 +559,10 @@
     40% {
       opacity: 0.8;
     }
+  }
+
+  section.titleVisible h1 {
+    visibility: visible;
+    opacity: 1;
   }
 </style>
