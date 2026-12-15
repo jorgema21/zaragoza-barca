@@ -83,6 +83,13 @@
           ? "es la fuente principal de los resultados, las clasificaciones, las alineaciones y los goles."
           : "is the main source for results, league tables, line-ups and goals."}
       </p>
+
+      <p>
+        <a href="https://www.laliga.com/">LaLiga</a>
+        {es
+          ? "se utilizó para contrastar los resultados y las clasificaciones de Primera y Segunda División al cierre del reportaje."
+          : "was used to cross-check results and standings in Spain’s top two divisions at the reporting cutoff."}
+      </p>
       <h3>{es ? "Resultados de diciembre" : "December results"}</h3>
       <ul>
         <li>
@@ -175,10 +182,12 @@
           forma parte del total.
         </p>
         <p>
-          En «Ataque y defensa» se dividen los puntos y los goles marcados y
-          encajados por los partidos de liga disputados por cada equipo. Las
-          medias permiten comparar ritmos de anotación, aunque los rivales y el
-          nivel de las categorías difieren.
+          El análisis de «Ataque y defensa» incluye a los 82 equipos de Primera
+          División, Segunda División y los dos grupos de Primera Federación. Se
+          dividen los puntos y los goles marcados y encajados por los partidos
+          de liga disputados por cada equipo. Las medias permiten comparar
+          ritmos de anotación, aunque los rivales y el nivel de las categorías
+          difieren.
         </p>
       {:else}
         <p>
@@ -205,9 +214,11 @@
           areas show goals scored from penalties, included in the totals.
         </p>
         <p>
-          In “Attack and defence”, points and goals scored and conceded are
-          divided by each team’s league games played. The averages show scoring
-          rates across divisions with different opponents and standards of play.
+          “Attack and defence” covers all 82 clubs in La Liga, the second
+          division and both groups of Primera Federación. Points and goals
+          scored and conceded are divided by each team’s league games played.
+          The averages show scoring rates across divisions with different
+          opponents and standards of play.
         </p>
       {/if}
     </div>
@@ -222,19 +233,13 @@
           : "Reporting, writing, data analysis, design, illustration and web development."}
       </p>
       {#if portfolio}<a href={portfolio}>
-          {es ? "Ver porfolio" : "View portfolio"} ↗
+          {es ? "Porfolio" : "Portfolio"} ↗
         </a>{/if}
       <p>
         {es
-          ? "Los datos se procesaron con R. La web y los gráficos interactivos se desarrollaron con Svelte y D3. Para las ilustraciones se utilizó Photoshop."
-          : "The data was processed in R. The website and interactive graphics were built with Svelte and D3. The illustrations were created in Photoshop."}
+          ? "Los datos se procesaron con R. La web y los gráficos interactivos se desarrollaron con Svelte y D3. Para las ilustraciones se utilizó Photoshop. La IA apoyó la investigación, la programación, la revisión de textos y la traducción al inglés."
+          : "The data was processed in R. The website and interactive graphics were developed with Svelte and D3. The illustrations were created in Photoshop. AI assisted with research, coding, editing and translation into English."}
       </p>
-      <p>
-        {es
-          ? "Se utilizó ChatGPT como apoyo en la investigación, la programación, la revisión de textos y la traducción al inglés."
-          : "ChatGPT assisted with research, coding, editing and translation into English."}
-      </p>
-      <p>{es ? "Tipografías" : "Typefaces"} · Cormorant Garamond / Lato</p>
       {#if import.meta.env.DEV}
         <p class="review">
           Antes de publicar · Revisar firma, porfolio, ilustraciones y

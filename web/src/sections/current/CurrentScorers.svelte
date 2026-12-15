@@ -20,12 +20,12 @@
 
 <section aria-labelledby="current-scorers-title">
   <h2 id="current-scorers-title">
-    {es ? "Los goleadores de esta temporada" : "Top scorers this season"}
+    {es ? "Los artilleros" : "The sharpshooters"}
   </h2>
   <p>
     {es
-      ? "Cada símbolo representa un gol en competición oficial."
-      : "Each symbol represents one goal in a competitive match."}
+      ? "Raphinha lleva más goles esta temporada que los tres máximos goleadores del Zaragoza juntos. El brasileño suma 27, ocho más que Sans, Jardí y Espiau entre los tres."
+      : "Raphinha has scored more goals this season than Zaragoza’s three leading scorers combined. The Brazilian has 27, eight more than Sans, Jardí and Espiau between them."}
   </p>
   <div class="clubs">
     {#each teams as team (team.id)}
@@ -65,6 +65,12 @@
       </article>
     {/each}
   </div>
+
+  <p class="goals-note">
+    {es
+      ? "Cada símbolo representa un gol en competición oficial."
+      : "Each symbol represents one goal in a competitive match."}
+  </p>
 </section>
 
 <style>
@@ -187,6 +193,29 @@
         animation-timeline: --goals;
         animation-range: cover var(--start) cover calc(var(--start) + 10%);
       }
+    }
+  }
+
+  section > p:not(.goals-note) {
+    max-width: 54ch;
+    margin: 1.4rem auto 2rem;
+    color: var(--color-heading);
+    font-size: var(--font-size-note);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .goals-note {
+    margin: 1.25rem auto 0;
+    font-size: var(--font-size-label);
+    color: var(--color-text-secondary);
+    text-wrap: balance;
+  }
+
+  @media (width < 48rem) {
+    section > p:not(.goals-note) {
+      font-size: 0.9375rem;
+      line-height: 1.4;
     }
   }
 </style>

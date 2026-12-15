@@ -152,8 +152,8 @@
     </div>
     <p class="story">
       {es
-        ? "Fue el último enfrentamiento entre ambos.\nAquella temporada, el Barça ganó la\u00A0Liga\ny el Zaragoza descendió a Segunda."
-        : "It was the last time the two sides met. By the end of the season, Barça had won La Liga and Zaragoza had been relegated to the second tier."}
+        ? "Thiago abrió el marcador y Tello lo cerró con un doblete. Aquella temporada terminó con el Barça campeón de Liga y el Zaragoza en Segunda. Era el comienzo de una larga separación."
+        : "Thiago opened the scoring and Tello added two more. By the end of the season, Barça were league champions and Zaragoza had been relegated to the second tier. It was the beginning of a long separation."}
     </p>
   </div>
   <span bind:this={blue} aria-hidden="true"></span><span

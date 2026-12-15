@@ -222,9 +222,7 @@
 <section bind:this={block} aria-labelledby="scorers-title">
   <h2 id="scorers-title">{es ? "Los máximos goleadores" : "Top scorers"}</h2>
   <p class="scorers-subtitle">
-    {es
-      ? "Marcaron en 8 partidos cada uno"
-      : "They each scored in 8 matches"}
+    {es ? "Marcaron en 8 partidos cada uno" : "They each scored in 8 matches"}
   </p>
   <div class="duo">
     {#each teams as team (team.id)}
@@ -272,6 +270,12 @@
       </div>
     {/each}
   </div>
+
+  <p class="scorers-note">
+    {es
+      ? "Los años indican cuándo marcó cada jugador su primer y último gol en estos enfrentamientos."
+      : "The years indicate when each player scored their first and last goals in these meetings."}
+  </p>
 </section>
 
 <style>
@@ -565,5 +569,15 @@
     .duo.ranks {
       margin-top: 1.25rem;
     }
+  }
+
+  .scorers-note {
+    max-width: 62ch;
+    margin: 1.5rem auto 0;
+    font-size: var(--font-size-label);
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--color-text-secondary);
   }
 </style>

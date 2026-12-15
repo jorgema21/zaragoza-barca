@@ -75,8 +75,8 @@
     </div>
     <p class="last">
       {copy.elapsedValues[0]}{es
-        ? " después, otra vez frente a frente."
-        : " later, they meet again."}
+        ? " después, la historia continúa."
+        : " later, the story continues."}
     </p>
   </div>
   <p class="cutoff">

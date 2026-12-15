@@ -48,8 +48,8 @@
       <h3>Deco</h3>
       <p>
         {es
-          ? "En 2006, Deco fue titular en el Camp Nou cuando el Barça intentó remontar el 4–2 de La Romareda. Ganó 2–1, pero el Zaragoza pasó a semifinales de Copa. Hoy, Deco dirige el área de fútbol del Barcelona."
-          : "In 2006, Deco started at Camp Nou as Barça tried to overturn a 4–2 defeat at La Romareda. They won 2–1, but Zaragoza went through to the Copa del Rey semi-finals. Deco is now Barcelona’s director of football."}
+          ? "Hace veinte años, Deco intentaba remontar sobre el césped del Camp Nou los cuatro goles que el Zaragoza había marcado en La Romareda. Aquella noche se quedó a las puertas de las semifinales de Copa. Hoy dirige el área de fútbol del Barça."
+          : "Twenty years ago, Deco was on the pitch at Camp Nou trying to overturn a 4–2 defeat at La Romareda. That night, he fell just short of the Copa del Rey semi-finals. Today, he is Barça’s director of football."}
       </p>
       <a onclick={openStory} href="#copa_2006">
         {es ? "Tres goles en cinco minutos" : "Three goals in five minutes"} ↑

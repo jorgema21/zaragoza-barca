@@ -64,20 +64,17 @@
     <div class="copy">
       <p>
         {es
-          ? "En estos duelos, 25 futbolistas jugaron tanto con el Zaragoza como con el Barça."
-          : "In this fixture, 25 players have appeared for both Zaragoza and Barcelona."}
+          ? "A lo largo de la historia, 25 futbolistas han defendido ambos escudos en estos enfrentamientos."
+          : "Over the years, 25 players have represented both clubs in these encounters."}
       </p>
       <p>
-        <span class:initial-highlight={initialHighlight}>
-          {first.name}
-        </span>
         {es
-          ? "es quien más veces lo hizo. Jugó"
-          : "made the most appearances, playing"}
-        {first.zMatches}
-        {es ? "partidos con el Zaragoza y" : "games for Zaragoza and"}
-        {first.bMatches}
-        {es ? "con el Barça." : "for Barcelona."}
+          ? "Ninguno lo hizo tantas veces como"
+          : "None did so more often than"}
+        <span class:initial-highlight={initialHighlight}>{first.name}</span>.
+        {es
+          ? "Disputó siete partidos como zaragocista y quince como azulgrana."
+          : "He played seven matches for Zaragoza and fifteen for Barcelona."}
       </p>
       <p>
         <strong>
@@ -97,7 +94,8 @@
         <button
           type="button"
           class:chosen={activeShirt === player.id}
-          class:shirtSelected={pinnedShirt === player.id && activeShirt === player.id}
+          class:shirtSelected={pinnedShirt === player.id &&
+            activeShirt === player.id}
           aria-label={player.name}
           style:--row={Math.floor(i / 5)}
           style:--shirt-share={player.zMatches === player.bMatches
@@ -188,7 +186,8 @@
       aria-label={es
         ? "Elegir entre los 25 jugadores"
         : "Choose from all 25 players"}
-      value={selected} onchange={(event) => chooseShirt(event.currentTarget.value)}
+      value={selected}
+      onchange={(event) => chooseShirt(event.currentTarget.value)}
     >
       {#each players as p (p.id)}<option value={p.id}>{p.name}</option>{/each}
     </select>

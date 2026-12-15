@@ -117,8 +117,8 @@
     </h2>
     <p>
       {es
-        ? "Cada equipo aparece dos veces, una por los goles que marca y otra por los que recibe. Las medias corresponden a ligas de distinto nivel."
-        : "Each team appears twice, once for goals scored and once for goals conceded. These averages come from different tiers of Spanish football."}
+        ? "El Barça es el equipo más goleador de las tres primeras categorías del fútbol español. El Zaragoza, el cuarto que menos goles encaja. Ambos lideran sus respectivas clasificaciones."
+        : "Barça have the highest scoring rate across the top three tiers of Spanish football. Zaragoza have the fourth-lowest rate of goals conceded. Both lead their respective league tables."}
     </p>
     <div class="filters">
       {#each leagues as league, i (league)}
@@ -166,7 +166,7 @@
         {/if}
         <g class="headings">
           <text class="unit" x={mobile ? (left + right) / 2 : x(0)} y={15}>
-            {es ? "Por partido" : "Per game"}
+            {es ? "Promedios por partido de Liga" : "Averages per league game"}
           </text>
           <text x={mobile ? (left + right) / 2 : x(0)} y={36}>
             {es ? "Puntos" : "Points"}

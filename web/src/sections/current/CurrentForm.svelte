@@ -57,8 +57,8 @@
   <h2 id="form-title">{es ? "¿Cómo llegan?" : "Recent form"}</h2>
   <p>
     {es
-      ? "En sus últimos cinco partidos oficiales, el Zaragoza solo ha encajado un gol. El Barça ha marcado 19 y ha ganado los cinco."
-      : "Zaragoza have conceded just once in their last five competitive matches. Barça have scored 19 and won all five."}
+      ? "El Zaragoza llega al reencuentro con un solo gol encajado en sus últimos cinco partidos oficiales. El Barça, con cinco victorias consecutivas y 19 goles a favor."
+      : "Zaragoza head into the reunion having conceded just one goal in their last five competitive matches. Barça arrive with five consecutive wins and 19 goals scored."}
   </p>
   <div class="pyramid">
     {#each ["for", "against"] as key, index (key)}

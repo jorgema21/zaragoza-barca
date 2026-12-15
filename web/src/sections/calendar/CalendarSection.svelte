@@ -326,8 +326,8 @@
   );
   const breakdownText = $derived(
     language === "es"
-      ? "En Liga, los culés casi triplican las victorias de los maños. En las copas, en cambio, están empatados."
-      : "Barça have won nearly three times as many league games as Zaragoza. In cup competitions, the two sides are level.",
+      ? "El dominio azulgrana en Liga se diluye en las competiciones del KO. En ellas, Zaragoza y Barça han ganado exactamente el mismo número de partidos."
+      : "Barça’s league dominance fades in knockout competitions, where Zaragoza and Barça have won exactly the same number of matches.",
   );
 
   const cupStage = $derived(
@@ -338,26 +338,29 @@
       ? [
           [
             "22 partidos",
-            "En Copa del Rey, nueve victorias para cada equipo y cuatro empates.",
+            "La igualdad es absoluta en la Copa del Rey. Nueve victorias para cada equipo y cuatro empates.",
           ],
           [
             "12 cruces",
-            "Diez eliminatorias se jugaron a ida y vuelta. Las dos finales se decidieron a partido único.",
+            "Sus caminos se cruzaron en diez eliminatorias a doble partido y en dos finales a partido único.",
           ],
           [
             "Cruces ganados",
-            "El Zaragoza se impuso en siete de los doce cruces de Copa y el Barça en cinco.",
+            "Pero si contamos las eliminatorias y las finales ganadas, la balanza se inclina hacia el Zaragoza. Siete para los blanquillos y cinco para los azulgranas.",
           ],
         ]
       : [
-          ["22 matches", "Both clubs won nine cup matches and drew four."],
+          [
+            "22 matches",
+            "The Copa del Rey record is perfectly balanced. Nine wins apiece and four draws.",
+          ],
           [
             "12 ties",
-            "Ten ties were played over two legs. Both finals were decided in a single match.",
+            "Their paths crossed in ten two-legged ties and two single-match finals.",
           ],
           [
             "Ties won",
-            "Zaragoza won seven of the twelve cup ties and Barcelona won five.",
+            "But when it comes to ties and finals won, the balance tips in Zaragoza’s favour. Seven for Zaragoza and five for Barça.",
           ],
         ],
   );
@@ -394,14 +397,22 @@
   const change = $derived(ramp((progress - 19.25) / 0.75, reduced));
   const reunionFocus = $derived(ramp((progress - 21) / 0.7, reduced));
   const streakScene = $derived(
-    back < 0.5 ? -1 : focus < 0.5 ? 0 : change < 0.5 ? 1 : reunionFocus < 0.5 ? 2 : 3,
+    back < 0.5
+      ? -1
+      : focus < 0.5
+        ? 0
+        : change < 0.5
+          ? 1
+          : reunionFocus < 0.5
+            ? 2
+            : 3,
   );
   const streakCopy = $derived(
     language === "es"
       ? [
           [
             "Año de finalización de la temporada",
-            "Los dos equipos encadenaron sus mejores rachas de victorias con más de cuarenta años de diferencia.",
+            "Más de cuatro décadas separan las mejores rachas de victorias de ambos equipos.",
           ],
           [
             "Victorias consecutivas",
@@ -409,17 +420,17 @@
           ],
           [
             "Partidos consecutivos sin perder",
-            "Los blanquillos enlazaron ocho partidos sin perder entre 1965 y 1966. Los culés llegaron a veinte entre 1976 y 1986.",
+            "El Zaragoza permaneció invicto durante ocho encuentros entre 1965 y 1966. El Barça llegó a estar una década sin conocer la derrota ante los aragoneses. Veinte partidos entre 1976 y 1986.",
           ],
           [
             "Cuarenta años después",
-            "El Real Zaragoza puso fin a aquella racha al levantar la Copa del Rey. Cuarenta años después, esta competición vuelve a cruzar sus caminos en plena segunda peor racha de los aragoneses sin ganar al Barça.",
+            "Una falta de Rubén Sosa puso fin a aquella década de dominio azulgrana y dio al Zaragoza la Copa del Rey. Cuarenta años después, la misma competición vuelve a reunirlos. Y los blanquillos vuelven a tener una racha que romper.",
           ],
         ]
       : [
           [
             "Year the season ended",
-            "The two clubs recorded their longest winning runs more than forty years apart.",
+            "More than four decades separate the two clubs’ longest winning streaks.",
           ],
           [
             "Consecutive wins",
@@ -427,11 +438,11 @@
           ],
           [
             "Unbeaten runs",
-            "Zaragoza went eight games unbeaten between 1965 and 1966. Barça went twenty games without defeat between 1976 and 1986.",
+            "Zaragoza went eight matches unbeaten between 1965 and 1966. Barça went a whole decade without losing to the Aragonese side. Twenty matches between 1976 and 1986.",
           ],
           [
             "Forty years on",
-            "Real Zaragoza ended that run when they lifted the Copa del Rey. Forty years on, the competition brings them together again as Zaragoza equal their second-longest winless run against Barça.",
+            "A Rubén Sosa free-kick ended a decade of Barça dominance and won Zaragoza the Copa del Rey. Forty years later, the same competition brings them together again. And once again, Zaragoza have a streak to break.",
           ],
         ],
   );
@@ -444,9 +455,16 @@
       const previous =
         Number(a !== undefined) * (1 - change) +
         Number(b !== undefined) * change;
-      const featured = point.id === "515760" ? "39" : a === "1" ? "1" : undefined;
-      const amount = previous * (1 - reunionFocus) + Number(!!featured) * reunionFocus;
-      const owner = featured && reunionFocus > 0 ? featured : change < 0.5 ? (a ?? b) : (b ?? a);
+      const featured =
+        point.id === "515760" ? "39" : a === "1" ? "1" : undefined;
+      const amount =
+        previous * (1 - reunionFocus) + Number(!!featured) * reunionFocus;
+      const owner =
+        featured && reunionFocus > 0
+          ? featured
+          : change < 0.5
+            ? (a ?? b)
+            : (b ?? a);
       const shape = competitionLayout.targets[i].row;
       const color =
         point.winner === "39"
@@ -475,14 +493,19 @@
     ...cupCopy.map((item) => item[1]),
     ...streakCopy.map((item) => item[1]),
     language === "es"
-      ? "De los 144 enfrentamientos, ocho protagonizan esta historia."
-      : "Eight of the 144 meetings take centre stage in this story.",
+      ? "Entre los 144 enfrentamientos hay ocho que merecen una historia aparte."
+      : "Of their 144 meetings, eight deserve a story of their own.",
   ]);
   const captionIndex = $derived(
-    progress > 23.5 ? captions.length - 1
-      : streakScene >= 0 ? steps[language].length + 1 + cupCopy.length + streakScene
-      : cupStage >= 0 ? steps[language].length + 1 + cupStage
-      : split >= 0.5 ? steps[language].length : scene,
+    progress > 23.5
+      ? captions.length - 1
+      : streakScene >= 0
+        ? steps[language].length + 1 + cupCopy.length + streakScene
+        : cupStage >= 0
+          ? steps[language].length + 1 + cupStage
+          : split >= 0.5
+            ? steps[language].length
+            : scene,
   );
 </script>
 
@@ -492,7 +515,10 @@
   <div class="editorial-grid stage" bind:this={stage}>
     <div class="grid-item narrative" style="--column-span: 4">
       {#each captions as text, index (index)}
-        <p class:active={captionIndex === index} class:past={index < captionIndex}>
+        <p
+          class:active={captionIndex === index}
+          class:past={index < captionIndex}
+        >
           {text}
         </p>
       {/each}
@@ -656,11 +682,11 @@
               <circle class="ring" cx={point.cx} cy={point.cy} r={gap * 0.55} />
             {/if}
           {/each}
-          {#if progress > 10 && back < 1}<g
-              opacity={1}
-            >
+          {#if progress > 10 && back < 1}<g opacity={1}>
               <Cup
-                {back} calendar={points} endRadius={gap * 0.33 * 1.253}
+                {back}
+                calendar={points}
+                endRadius={gap * 0.33 * 1.253}
                 {width}
                 {height}
                 {progress}
@@ -760,24 +786,37 @@
     text-wrap: pretty;
     overflow-wrap: anywhere;
   }
-  .narrative p.active { opacity: 1; }
+  .narrative p.active {
+    opacity: 1;
+  }
   @media (min-width: 64rem) {
-    .narrative p { padding-block: var(--space-6); }
+    .narrative p {
+      padding-block: var(--space-6);
+    }
   }
   @media (min-height: 36.01rem) {
-    .narrative p:not(.active) { visibility: hidden; pointer-events: none; }
+    .narrative p:not(.active) {
+      visibility: hidden;
+      pointer-events: none;
+    }
   }
   @media (min-height: 36.01rem) and (prefers-reduced-motion: no-preference) {
     .narrative p {
       transform: translateY(9px);
-      transition: opacity 190ms ease-in, transform 230ms ease-in, visibility 0s 230ms;
+      transition:
+        opacity 190ms ease-in,
+        transform 230ms ease-in,
+        visibility 0s 230ms;
     }
     .narrative p.past {
       transform: translateY(-9px);
     }
     .narrative p.active {
       transform: translateY(0);
-      transition: opacity 290ms ease-out 150ms, transform 340ms ease-out 120ms, visibility 0s;
+      transition:
+        opacity 290ms ease-out 150ms,
+        transform 340ms ease-out 120ms,
+        visibility 0s;
     }
   }
   @media (min-width: 64rem) {
@@ -844,7 +883,6 @@
     stroke: var(--color-heading);
   }
   @media (prefers-reduced-motion: no-preference) {
-
     circle {
       transition:
         fill 600ms ease-in-out,

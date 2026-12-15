@@ -1,18 +1,18 @@
 export const steps = {
-  "es": [
+  es: [
     "Entre 1940 y 2013, el Real Zaragoza y el Barcelona se enfrentaron en 59 temporadas distintas.",
-    "El primer duelo se disputó el 7 de enero de 1940. El conjunto aragonés se impuso por 3–1.",
-    "Nunca se enfrentaron tanto como en los años sesenta, cuando disputaron 29 partidos.",
-    "Fue la década de los Magníficos. Los zaragocistas sumaron 13 victorias frente a las nueve de los culés y siete empates.",
-    "En los 144 enfrentamientos, el Barça suma 79 victorias y el Zaragoza, 34. Los 31 restantes acabaron en empate."
+    "Todo empezó un 7 de enero de 1940, con una victoria del Zaragoza por 3–1.",
+    "Los años sesenta fueron los de mayor rivalidad. Se enfrentaron hasta 29 veces.",
+    "Eran los tiempos de los Magníficos. El Zaragoza se impuso en 13 ocasiones, el Barça en nueve y los otros siete encuentros terminaron en empate.",
+    "El balance histórico favorece al Barça, con 79 victorias frente a las 34 del Zaragoza. Otros 31 partidos terminaron en empate.",
   ],
   "en-GB": [
     "Between 1940 and 2013, Real Zaragoza and Barcelona met in 59 different seasons.",
-    "The two sides first met on 7 January 1940. Zaragoza won 3–1.",
-    "They faced each other 29 times in the 1960s, more than in any other decade.",
-    "It was the decade of Los Magníficos, Zaragoza’s celebrated forward line. Zaragoza won 13 games and Barça nine. Seven ended in draws.",
-    "Of their 144 meetings, Barça have won 79 and Zaragoza 34. The other 31 ended in draws."
-  ]
+    "It all began on 7 January 1940, with a 3–1 victory for Zaragoza.",
+    "The rivalry peaked in the 1960s, when the two sides met 29 times.",
+    "This was the era of Los Magníficos, Zaragoza’s celebrated forward line. Zaragoza won 13 times, Barça nine, and the other seven matches ended in draws.",
+    "Barça lead the head-to-head record with 79 wins to Zaragoza’s 34. Another 31 matches ended in draws.",
+  ],
 };
 
 export function visibility(index: number, total: number, progress: number) {
