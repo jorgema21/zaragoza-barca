@@ -7,6 +7,7 @@
     height,
     progress,
     reduced,
+    back, calendar, endRadius,
     targets,
     radius,
     groups,
@@ -15,6 +16,9 @@
     height: number;
     progress: number;
     reduced: boolean;
+    back: number;
+    calendar: {id: string; cx: number; cy: number}[];
+    endRadius: number;
     targets: { x: number; y: number }[];
     radius: number;
     groups: { id: string | null; label: string; center: number }[];
@@ -113,7 +117,7 @@
       </g>
       {#if group.id}
         <g
-          opacity={move}
+          opacity={move * (1 - Math.min(1, back * 4))}
           transform={`translate(${width * (i === 0 ? 0.25 : 0.75)} ${height / 2 - 67})`}
         >
           <text>{group.label}</text><text class="total" y="38">{wins}</text>
@@ -146,9 +150,25 @@
       class:blue={tie.winnerClubId === "39"}
       class:red={tie.winnerClubId === "1"}
       transform={`translate(${b.cx} ${b.cy}) scale(${size * (1 + merge * 0.48)})`}
-      opacity={merge}
+      opacity={merge * (1 - Math.min(1, back * 8))}
     />
   {/each}
+  {#if back > 0}
+    {#each members as m (m.id)}
+      {@const b = data.blocks[m.i]}
+      {@const dest = calendar.find(p => p.id === m.id)}
+      {@const t = ease((back - 0.125) / 0.875, false)}
+      {@const split = ease((back - 0.12) / 0.24, false)}
+      {@const offset = (m.j - (rounds[m.i].matchIds.length - 1) / 2) * size * 2.8 * split * (1 - t)}
+      {#if dest}
+        <path d="M0 -1L1 0 0 1 -1 0Z"
+          class:blue={m.winner === "39"} class:red={m.winner === "1"} class:grey={m.winner === null}
+          opacity={Math.min(1, back * 8)}
+          transform={`translate(${b.cx + (dest.cx - b.cx) * t + offset} ${b.cy + (dest.cy - b.cy) * t}) scale(${size * 1.48 * (1 - t) + endRadius * t})`}
+        />
+      {/if}
+    {/each}
+  {/if}
 </g>
 
 <style>

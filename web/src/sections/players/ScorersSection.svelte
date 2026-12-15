@@ -102,6 +102,7 @@
       }
       const grid = matrix.getBoundingClientRect();
       const bounds = portraits.map((el) => el.getBoundingClientRect());
+      const stacked = Math.abs(bounds[0].top - bounds[1].top) > 1;
       const seen = new Set(
         Array.from(
           matrix.querySelectorAll<HTMLElement>("[data-match]"),
@@ -149,7 +150,11 @@
           );
           cy = mix(
             cy,
-            mix(h * 0.46, target.top + target.height / 2, land) +
+            mix(
+              h * 0.46 + (stacked ? (team === 0 ? 2 : -2) * step : 0),
+              target.top + target.height / 2,
+              land,
+            ) +
               (Math.floor(slot / 4) - 0.5) * step,
             travel,
           );
@@ -216,6 +221,11 @@
 </div>
 <section bind:this={block} aria-labelledby="scorers-title">
   <h2 id="scorers-title">{es ? "Los máximos goleadores" : "Top scorers"}</h2>
+  <p class="scorers-subtitle">
+    {es
+      ? "Marcaron en 8 partidos cada uno"
+      : "They each scored in 8 matches"}
+  </p>
   <div class="duo">
     {#each teams as team (team.id)}
       <div class:blue={team.id === "39"}>
@@ -236,11 +246,6 @@
       </div>
     {/each}
   </div>
-  <p class="story">
-    {es
-      ? "Murillo y Messi marcaron en ocho partidos cada uno. El argentino anotó cinco goles más que el zaragocista."
-      : "Murillo and Messi each scored in eight matches. Messi scored five more goals than Murillo."}
-  </p>
   <div class="duo ranks">
     {#each teams as team (team.id)}
       <div class:blue={team.id === "39"}>
@@ -319,14 +324,6 @@
   strong {
     font: 700 clamp(3rem, 7vw, 5.5rem)/1 var(--font-display);
     font-variant-numeric: lining-nums;
-  }
-  .story {
-    margin: 2rem auto;
-    max-width: 46ch;
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
-    line-height: 1.5;
-    text-wrap: balance;
-    color: var(--color-heading);
   }
   .ranks {
     font-size: clamp(0.8125rem, 1.5vw, 1rem);
@@ -452,9 +449,6 @@
     transform: scale(1.14);
   }
   .duo:not(.ranks),
-  .story {
-    opacity: var(--show, 1);
-  }
   .track i {
     transform-origin: left;
     transform: scaleX(var(--grow, 1));
@@ -467,5 +461,109 @@
   }
   h2 {
     opacity: var(--headline, 1);
+  }
+  @media (width < 46rem) {
+    h2 {
+      margin-bottom: 1.15rem;
+    }
+    .duo:not(.ranks) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .duo:not(.ranks) > .blue {
+      order: 1;
+    }
+    .portrait {
+      width: 100%;
+      margin-inline: auto;
+    }
+    .duo:not(.ranks) > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      column-gap: 0.75rem;
+      row-gap: 0.45rem;
+      width: 100%;
+      margin-inline: auto;
+    }
+    .duo:not(.ranks) .portrait {
+      grid-column: 1 / -1;
+      width: 100%;
+      margin: 0;
+      align-self: start;
+    }
+    .duo:not(.ranks) h3 {
+      margin: 0;
+      justify-self: start;
+      text-align: left;
+    }
+    .duo:not(.ranks) p {
+      margin: 0;
+      justify-self: end;
+      white-space: nowrap;
+    }
+    .duo:not(.ranks) strong {
+      font-size: 2.65rem;
+    }
+    .ranks h3 {
+      margin: 0;
+      padding-bottom: 0;
+    }
+    .ranks li {
+      padding-top: 0.65rem;
+    }
+    @supports (grid-template-rows: subgrid) {
+      .ranks {
+        grid-template-rows: auto repeat(12, auto);
+        row-gap: 0;
+      }
+      .ranks > div {
+        display: grid;
+        grid-row: 1 / -1;
+        grid-template-rows: subgrid;
+      }
+      .ranks ul {
+        display: grid;
+        grid-row: 2 / -1;
+        grid-template-rows: subgrid;
+      }
+      .ranks li {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .ranks .label {
+        min-height: 0;
+      }
+    }
+  }
+
+  #scorers-title {
+    margin-bottom: 0.4rem;
+  }
+
+  .scorers-subtitle {
+    margin: 0 auto 1.75rem;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-note);
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: center;
+    opacity: var(--headline, 1);
+  }
+
+  .duo.ranks {
+    margin-top: 2rem;
+  }
+
+  @media (width < 46rem) {
+    .scorers-subtitle {
+      font-size: 0.9375rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .duo.ranks {
+      margin-top: 1.25rem;
+    }
   }
 </style>

@@ -262,6 +262,7 @@
   }
   strong {
     display: grid;
+    margin-block-end: 6px;
     color: var(--color-editorial-accent);
     font: 700 clamp(2.8rem, min(6vw, 8svh), 5rem)/1.07 var(--font-display);
   }

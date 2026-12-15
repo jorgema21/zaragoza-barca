@@ -7,7 +7,26 @@
   const es = $derived(language === "es");
   const scorers = players.filter((p) => p.zGoals && p.bGoals);
   const first = players[0];
-  let selected = $state("554");
+  let selected = $state(first.id);
+  let initialHighlight = $state(true);
+  let hoveredShirt = $state<string | null>(null);
+  let pinnedShirt = $state<string | null>(null);
+
+  const activeShirt = $derived(
+    hoveredShirt ?? pinnedShirt ?? (initialHighlight ? first.id : null),
+  );
+
+  function chooseShirt(id: string) {
+    initialHighlight = false;
+    pinnedShirt = id;
+    selected = id;
+  }
+
+  $effect(() => {
+    if (selected !== first.id) {
+      initialHighlight = false;
+    }
+  });
   const current = $derived(players.find((p) => p.id === selected) ?? first);
   const max = Math.max(...players.flatMap((p) => [p.zMatches, p.bMatches]));
   let grid: HTMLDivElement;
@@ -49,7 +68,9 @@
           : "In this fixture, 25 players have appeared for both Zaragoza and Barcelona."}
       </p>
       <p>
-        {first.name}
+        <span class:initial-highlight={initialHighlight}>
+          {first.name}
+        </span>
         {es
           ? "es quien más veces lo hizo. Jugó"
           : "made the most appearances, playing"}
@@ -75,7 +96,8 @@
       {#each players as player, i (player.id)}
         <button
           type="button"
-          class:chosen={selected === player.id}
+          class:chosen={activeShirt === player.id}
+          class:shirtSelected={pinnedShirt === player.id && activeShirt === player.id}
           aria-label={player.name}
           style:--row={Math.floor(i / 5)}
           style:--shirt-share={player.zMatches === player.bMatches
@@ -84,10 +106,19 @@
               ? "1"
               : "0"}
           onpointerenter={(event) => {
-            if (event.pointerType === "mouse") selected = player.id;
+            if (event.pointerType !== "mouse") return;
+            if (player.id !== first.id) initialHighlight = false;
+            hoveredShirt = player.id;
+            selected = player.id;
           }}
-          aria-pressed={selected === player.id}
-          onclick={() => (selected = player.id)}
+          onpointerleave={(event) => {
+            if (event.pointerType !== "mouse") return;
+            initialHighlight = false;
+            hoveredShirt = null;
+            if (pinnedShirt !== null) selected = pinnedShirt;
+          }}
+          aria-pressed={activeShirt === player.id}
+          onclick={() => chooseShirt(player.id)}
         >
           <svg
             aria-hidden="true"
@@ -134,6 +165,11 @@
           </svg>
         </button>
       {/each}
+      <p class="shirts-caption">
+        {es
+          ? "De más a menos partidos, de izquierda a derecha y de arriba abajo."
+          : "Most to fewest matches, from left to right and top to bottom."}
+      </p>
     </div>
   </div>
   <div class="info">
@@ -141,8 +177,8 @@
       {#each scorers as p (p.id)}
         <button
           type="button"
-          aria-pressed={selected === p.id}
-          onclick={() => (selected = p.id)}
+          aria-pressed={activeShirt === p.id}
+          onclick={() => chooseShirt(p.id)}
         >
           {p.name}
         </button>
@@ -152,7 +188,7 @@
       aria-label={es
         ? "Elegir entre los 25 jugadores"
         : "Choose from all 25 players"}
-      bind:value={selected}
+      value={selected} onchange={(event) => chooseShirt(event.currentTarget.value)}
     >
       {#each players as p (p.id)}<option value={p.id}>{p.name}</option>{/each}
     </select>
@@ -281,10 +317,7 @@
     opacity: 1;
     transition-delay: 0s;
   }
-  .highlight .chosen svg:not(.both) {
-    opacity: 1;
-    transition-delay: 0s;
-  }
+
   .chosen {
     box-shadow: 0 2px var(--color-editorial-accent);
   }
@@ -376,6 +409,71 @@
       --appear: clamp(0, calc(var(--entrance, 1) * 2 - var(--row) * 0.25), 1);
       opacity: var(--appear);
       translate: 0 calc((1 - var(--appear)) * 0.85rem);
+    }
+  }
+
+  .copy {
+    font-size: var(--font-size-note);
+    line-height: 1.5;
+  }
+
+  .shirts-caption {
+    grid-column: 1 / -1;
+    margin: 0.4rem 0 0;
+    font-size: var(--font-size-label);
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--color-text-secondary);
+  }
+
+  @media (width < 46rem) {
+    .copy {
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
+
+    .shirts-caption {
+      font-size: 0.8125rem;
+    }
+  }
+
+  .initial-highlight {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-editorial-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    text-decoration-skip-ink: none;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .shirts button.shirtSelected .white-panel {
+      transform: scaleX(var(--shirt-share, 0.5));
+    }
+
+    .shirts button.shirtSelected svg {
+      opacity: 1;
+      transition-delay: 0s;
+    }
+  }
+
+  @media (width < 32rem) {
+    .spread {
+      margin-bottom: 1.25rem;
+    }
+
+    .names {
+      column-gap: 0.4rem;
+      row-gap: 0;
+      justify-content: center;
+    }
+
+    .names button {
+      flex-basis: 30%;
+      min-width: 0;
+      min-height: 44px;
+      padding-inline: 0;
+      line-height: 1.2;
     }
   }
 </style>

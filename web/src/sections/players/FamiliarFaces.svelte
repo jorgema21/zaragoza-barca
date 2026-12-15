@@ -94,6 +94,15 @@
   }
   p {
     margin: 0.8rem 0 1rem;
+    font-size: var(--font-size-note);
+    line-height: 1.5;
+  }
+
+  @media (width < 48rem) {
+    p {
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
   }
   a {
     margin-top: auto;

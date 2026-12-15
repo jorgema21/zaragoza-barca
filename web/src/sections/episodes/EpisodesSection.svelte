@@ -554,6 +554,24 @@
   .pinned .meta {
     line-height: 1.35;
   }
+  @media (min-width: 64rem) {
+    .pinned {
+      justify-content: safe center;
+    }
+
+    .pinned .window {
+      display: grid;
+      grid-template-columns: 100%;
+      flex: 0 1 auto;
+    }
+
+    .pinned article {
+      position: relative;
+      grid-area: 1 / 1;
+      align-self: center;
+    }
+  }
+
   @media (width < 64rem) {
     .pinned article {
       display: flex;

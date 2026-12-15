@@ -152,7 +152,7 @@
     </div>
     <p class="story">
       {es
-        ? "Fue la última vez que se enfrentaron. Al acabar aquella temporada, el Barça era campeón de Liga y el Zaragoza había descendido a Segunda."
+        ? "Fue el último enfrentamiento entre ambos.\nAquella temporada, el Barça ganó la\u00A0Liga\ny el Zaragoza descendió a Segunda."
         : "It was the last time the two sides met. By the end of the season, Barça had won La Liga and Zaragoza had been relegated to the second tier."}
     </p>
   </div>
@@ -227,8 +227,8 @@
   }
   .story {
     max-width: 39ch;
-    text-wrap: pretty;
-    font-size: var(--font-size-lead);
+    text-wrap: balance;
+    font-size: calc(var(--font-size-lead) * 0.9);
     line-height: 1.55;
   }
   span {
@@ -291,6 +291,12 @@
     .stage {
       position: static;
       min-height: 75svh;
+    }
+  }
+  @media (min-width: 64rem) {
+    .story {
+      white-space: pre-line;
+      max-width: 44ch;
     }
   }
 </style>

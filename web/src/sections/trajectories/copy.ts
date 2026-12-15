@@ -51,9 +51,9 @@ export const trajectoryCopy = {
 export const trajectoryNoteCopy = {
   es: {
     zgz_descenso_2013:
-      "Aquella temporada, el Barça ganó la Liga y el Real Zaragoza descendió. Desde entonces, no ha vuelto a Primera.",
+      "Desde entonces, el Barça ha ganado otras siete Ligas. El Zaragoza todavía no ha vuelto a Primera.",
     zgz_descenso_2026:
-      "Trece temporadas después de bajar de Primera, el Zaragoza descendió a Primera Federación.",
+      "Los blanquillos disputaron tres promociones de ascenso sin éxito. En 2026 descendieron a Primera Federación.",
   },
   "en-GB": {
     zgz_descenso_2013:

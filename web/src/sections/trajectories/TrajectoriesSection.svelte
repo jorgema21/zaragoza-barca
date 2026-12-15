@@ -19,21 +19,33 @@
   let reservedHeight = $state(0);
   let chartHeight = $state(0);
 
+  const leaders = trajectories.filter(
+    (row) => row.season === "2026-27" && row.position === 1,
+  );
+  const showClosing = leaders.length === 2;
+  const closing = $derived(
+    showClosing && activeIndex === trajectoryStorySteps.length,
+  );
+  const closingText = $derived(
+    language === "es"
+      ? "Trece años después, ambos lideran sus respectivas ligas. Los separan dos categorías."
+      : "Thirteen years later, both lead their respective leagues. Two tiers separate them.",
+  );
   const orientation = $derived(desktopLayout ? "horizontal" : "vertical");
   const activeStep = $derived(trajectoryStorySteps[activeIndex]);
   const activePause = $derived(
     storyEnabled && activeStep?.kind === "pause" ? activeStep : undefined,
   );
   const activeMilestones = $derived(activePause?.milestones ?? []);
-  const activeNoteId = $derived(
-    desktopLayout ? undefined : activePause?.noteId,
-  );
-  const noteOffset = $derived(
-    `calc(${(1 - progress) * 100}svh - ${progress * 100}%)`,
-  );
+  let noteHeight = $state(0);
+  const notes = $derived(trajectoryStorySteps.flatMap((step, index) =>
+    step.kind === "pause" && step.noteId
+      ? [{ index, text: trajectoryNoteCopy[language][step.noteId] }] : []
+  ).concat(showClosing ? [{ index: trajectoryStorySteps.length, text: closingText }] : []));
 
   const revealYear = $derived.by(() => {
     if (!storyEnabled) return undefined;
+    if (closing) return 2026;
     if (!activeStep) return trajectories[0].startYear - 1;
 
     if (activeStep.kind === "advance") {
@@ -160,7 +172,7 @@
         bind:clientHeight={reservedHeight}
       ></div>
       <TrajectoryChart
-        {reservedHeight}
+        reservedHeight={reservedHeight + (desktopLayout ? 0 : noteHeight)}
         rows={trajectories}
         {language}
         {orientation}
@@ -169,6 +181,16 @@
       />
     </div>
 
+    <div class="narrative grid-item" bind:clientHeight={noteHeight}
+      style="--column-span: 4; --wide-column-start: 1; --wide-column-span: 4"
+      style:--caption-height={`${noteHeight}px`}>
+      {#each notes as note (note.index)}
+        <p class:active={activeIndex === note.index && (!closing || progress < 0.94)}
+          class:past={activeIndex > note.index || (closing && progress >= 0.94)}>
+          {note.text}
+        </p>
+      {/each}
+    </div>
     <div
       class="story-steps grid-item"
       style="--column-span: 4; --wide-column-start: 1; --wide-column-span: 4"
@@ -188,14 +210,16 @@
           {/if}
         </div>
       {/each}
+      {#if showClosing}
+        <div class="story-step closing-step" data-story-step>
+          <p class="story-note" class:active={closing && progress < 0.94}>
+            {closingText}
+          </p>
+        </div>
+      {/if}
     </div>
   </div>
 
-  {#if activeNoteId}
-    <p class="story-note travelling-note" style:--note-offset={noteOffset}>
-      {trajectoryNoteCopy[language][activeNoteId]}
-    </p>
-  {/if}
 </section>
 
 <style>
@@ -232,7 +256,7 @@
     min-inline-size: 0;
     padding-block: var(--space-4);
     border-block-start: 1px solid var(--color-border);
-    font-size: var(--font-size-note);
+    font-size: calc(var(--font-size-note) * 0.9);
     line-height: var(--line-height-note);
     text-wrap: pretty;
     overflow-wrap: anywhere;
@@ -259,7 +283,7 @@
     }
   }
 
-  @media (width < 64rem) and (prefers-reduced-motion: no-preference) {
+  @media (width < 64rem) and (min-height: 36.01rem) and (prefers-reduced-motion: no-preference) {
     .story-steps {
       padding-block-start: 52svh;
       pointer-events: none;
@@ -276,22 +300,8 @@
       min-block-size: var(--mobile-step-height);
     }
 
-    .story-steps .story-note {
-      display: none;
-    }
 
-    .travelling-note {
-      position: fixed;
-      z-index: 5;
-      inset-block-start: 0;
-      inset-inline: var(--page-gutter);
-      max-inline-size: 32rem;
-      margin-inline: auto;
-      padding: var(--space-4);
-      background: var(--color-background);
-      transform: translateY(var(--note-offset));
-      pointer-events: none;
-    }
+
   }
 
   @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
@@ -307,19 +317,65 @@
       min-block-size: 48svh;
     }
 
-    .story-note {
-      padding-block: var(--space-6);
-      opacity: 0;
-      transition: opacity 250ms ease-out;
-    }
-
-    .story-note.active {
-      opacity: 1;
-    }
   }
   @media (min-height: 36.01rem) and (prefers-reduced-motion: no-preference) {
     .story-steps {
       padding-block-end: calc(50dvh + 95svh);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .story-steps .closing-step {
+      min-block-size: 70svh;
+    }
+  }
+  .narrative { display: none; }
+  @media (min-height: 36.01rem) and (prefers-reduced-motion: no-preference) {
+    .story-steps .story-note { display: none; }
+    .narrative {
+      display: grid;
+      --row-start: 1;
+      grid-row: 1;
+      align-self: start;
+      position: sticky;
+      top: calc(50svh - var(--caption-height) / 2);
+      pointer-events: none;
+    }
+  }
+  @media (width < 64rem) and (min-height: 36.01rem) and (prefers-reduced-motion: no-preference) {
+    .story-chart { inset-block-start: var(--switcher-space); }
+    .narrative { grid-column: 1 / -1; top: calc(100svh - var(--caption-height)); }
+    .story-steps .story-step.pause { min-block-size: min(var(--mobile-step-height), 72svh); }
+  }
+  .narrative p {
+    margin: 0;
+    grid-area: 1 / 1;
+    opacity: 0;
+    min-inline-size: 0;
+    padding-block: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+    font-size: calc(var(--font-size-note) * 0.9);
+    line-height: var(--line-height-note);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .narrative p.active { opacity: 1; }
+  @media (min-width: 64rem) {
+    .narrative p { padding-block: var(--space-6); }
+  }
+  @media (min-height: 36.01rem) {
+    .narrative p:not(.active) { visibility: hidden; pointer-events: none; }
+  }
+  @media (min-height: 36.01rem) and (prefers-reduced-motion: no-preference) {
+    .narrative p {
+      transform: translateY(9px);
+      transition: opacity 190ms ease-in, transform 230ms ease-in, visibility 0s 230ms;
+    }
+    .narrative p.past {
+      transform: translateY(-9px);
+    }
+    .narrative p.active {
+      transform: translateY(0);
+      transition: opacity 290ms ease-out 150ms, transform 340ms ease-out 120ms, visibility 0s;
     }
   }
 </style>

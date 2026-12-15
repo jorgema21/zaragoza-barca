@@ -145,7 +145,16 @@
   p {
     max-width: 48ch;
     margin: 1.5rem auto 2.5rem;
+    font-size: var(--font-size-note);
+    line-height: 1.5;
     text-wrap: balance;
+  }
+
+  @media (width < 48rem) {
+    p {
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
   }
   .pair {
     display: grid;

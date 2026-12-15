@@ -126,7 +126,23 @@
               {name}
             </option>{/each}
         </select>
-        <button onclick={reset}>{es ? "Restablecer" : "Reset"}</button>
+        <button onclick={reset} class="reset-button">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 11a9 9 0 1 1 2.8 7" />
+            <path d="M3 4v7h7" />
+          </svg>
+          {es ? "Restablecer" : "Reset"}
+        </button>
       </div>
       <p class="axis">
         {es ? "Año de finalización de la temporada" : "Year the season ended"}
@@ -181,11 +197,6 @@
       <div class="legend">
         {#each tournaments as name, i (name)}<span>
             <i class={"symbol shape" + i}></i>{name}
-          </span>{/each}
-      </div>
-      <div class="legend">
-        {#each results as name, i (name)}<span class={"result" + i}>
-            {name}
           </span>{/each}
         <span><i class="outline"></i>{es ? "Destacado" : "Highlight"}</span>
       </div>
@@ -264,6 +275,9 @@
         {/if}
       </div>
       {#if season.length > 1}
+        <p class="season-label">
+          {es ? "Partidos de esta temporada" : "Matches this season"}
+        </p>
         <div
           class="choices"
           role="group"
@@ -324,15 +338,51 @@
     height: 2.75rem;
     border-bottom: 1px solid var(--color-border-informative);
   }
-  .filters button,
   a {
     color: var(--color-link);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
-  .filters button {
+  .filters .reset-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
     min-height: 2.75rem;
+    padding: 0 0.5rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-editorial-accent);
+    font-size: 1em;
+    font-weight: 400;
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+    white-space: nowrap;
   }
+
+  .reset-button svg {
+    flex-shrink: 0;
+  }
+
+  @media (hover: hover) {
+    .filters .reset-button:hover {
+      text-decoration-line: underline;
+    }
+
+  }
+
+  @container (max-width: 32rem) {
+    .filters .reset-button {
+      padding-inline: 0.25rem;
+      gap: 0.25rem;
+    }
+
+    .reset-button svg {
+      display: none;
+    }
+  }
+
   p {
     margin: 0;
   }
@@ -472,6 +522,12 @@
   a {
     display: inline-block;
     margin-top: 0.7rem;
+  }
+  .season-label {
+    margin: 1rem 0 0.35rem;
+    font-size: var(--font-size-label);
+    color: var(--color-text-secondary);
+    line-height: 1.35;
   }
   .choices button[aria-pressed="true"] {
     background: var(--color-heading);

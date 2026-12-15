@@ -125,7 +125,7 @@
       const stage = calendar?.querySelector<HTMLElement>(".stage");
       if (calendar && stage) {
         const rect = calendar.getBoundingClientRect();
-        const unit = Math.max(0, rect.height - stage.offsetHeight) / 23;
+        const unit = Math.max(0, rect.height - stage.offsetHeight) / 25;
         return (
           window.scrollY +
           rect.top +

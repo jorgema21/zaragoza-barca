@@ -24,14 +24,14 @@
   const mobile = $derived(width < 680);
   const w = $derived(Math.max(260, width));
   const h = $derived(
-    mobile ? Math.round(Math.max(520, Math.min(w * 1.52, 660))) : 490,
+    mobile ? Math.round(Math.max(520, Math.min(w * 1.52, 660))) + 20 : 510,
   );
   const left = $derived(mobile ? 37 : 48);
   const right = $derived(
     w - (mobile ? Math.max(18, 82 - (w - left) * 0.21) : 18),
   );
-  const top = $derived(mobile ? 89 : 57);
-  const bottom = $derived(h - (mobile ? 74 : 48));
+  const top = $derived(mobile ? 109 : 57);
+  const bottom = $derived(h - (mobile ? 74 : 68));
   const limit = (values: number[]) =>
     Math.ceil(Math.max(0, ...values) * 2 + 0.5) / 2;
   const gf = limit(teams.map((t) => t.scored / t.played));
@@ -143,7 +143,7 @@
         {#each pointTicks.filter(Number.isInteger) as v (v)}
           {#if mobile}
             <line x1={x(v)} x2={x(v)} y1={top} y2={bottom} />
-            <text x={x(v)} y={40}>{number.format(v)}</text>
+            <text x={x(v)} y={60}>{number.format(v)}</text>
             <text x={x(v)} y={h - 12}>{number.format(v)}</text>
           {:else}
             <line x1={left} x2={right} y1={y(v)} y2={y(v)} />
@@ -165,23 +165,27 @@
           <line class="axis" x1={x(0)} x2={x(0)} y1={top} y2={bottom} />
         {/if}
         <g class="headings">
-          <text x={(left + right) / 2} y={17}>
-            {es ? "Puntos por partido" : "Points per game"}
+          <text class="unit" x={mobile ? (left + right) / 2 : x(0)} y={15}>
+            {es ? "Por partido" : "Per game"}
           </text>
-          <text
-            x={mobile ? left : (x(0) + right) / 2}
-            y={mobile ? 68 : 40}
-            text-anchor={mobile ? "start" : "middle"}
-          >
-            {es ? "Goles marcados por partido" : "Goals scored per game"}
+          <text x={mobile ? (left + right) / 2 : x(0)} y={36}>
+            {es ? "Puntos" : "Points"}
           </text>
-          <text
-            x={mobile ? left : (left + x(0)) / 2}
-            y={mobile ? h - 39 : 40}
-            text-anchor={mobile ? "start" : "middle"}
-          >
-            {es ? "Goles encajados por partido" : "Goals conceded per game"}
-          </text>
+          {#if mobile}
+            <text x={left} y={86} text-anchor="start">
+              {es ? "↑ Goles anotados" : "↑ Goals scored"}
+            </text>
+            <text x={left} y={h - 39} text-anchor="start">
+              {es ? "↓ Goles encajados" : "↓ Goals conceded"}
+            </text>
+          {:else}
+            <text x={(left + x(0)) / 2} y={bottom + 51}>
+              {es ? "← Goles encajados" : "← Goals conceded"}
+            </text>
+            <text x={(x(0) + right) / 2} y={bottom + 51}>
+              {es ? "Goles anotados →" : "Goals scored →"}
+            </text>
+          {/if}
         </g>
       </svg>
       {#each marks as mark (mark.t.id + ":" + mark.attack)}
@@ -263,7 +267,19 @@
     max-width: 54ch;
     margin: 1.4rem auto;
     text-wrap: balance;
-    font-size: 1.12rem;
+    font-size: var(--font-size-note);
+    line-height: 1.5;
+  }
+  @media (width < 48rem) {
+    p {
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
+  }
+  .headings .unit {
+    font-size: 13px;
+    font-weight: 400;
+    fill: var(--color-text-secondary);
   }
   .filters,
   label {
@@ -373,7 +389,7 @@
     max-width: 32rem;
     margin: 1rem auto 0;
     border-top: 1px solid var(--color-border);
-    padding-top: 1rem;
+    padding-top: 0.25rem;
   }
   select {
     font: inherit;

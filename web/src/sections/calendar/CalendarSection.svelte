@@ -146,7 +146,7 @@
       progress =
         distance <= 1
           ? 6
-          : Math.max(0, Math.min(23, (-rect.top / distance) * 23));
+          : Math.max(0, Math.min(25, (-rect.top / distance) * 25));
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -326,8 +326,8 @@
   );
   const breakdownText = $derived(
     language === "es"
-      ? "En Liga, el Barça casi triplica las victorias del Zaragoza. En la Copa del Rey, los dos han ganado nueve partidos."
-      : "Barcelona have won nearly three times as many league games as Zaragoza. In the Copa del Rey, both have won nine.",
+      ? "En Liga, los culés casi triplican las victorias de los maños. En las copas, en cambio, están empatados."
+      : "Barça have won nearly three times as many league games as Zaragoza. In cup competitions, the two sides are level.",
   );
 
   const cupStage = $derived(
@@ -338,7 +338,7 @@
       ? [
           [
             "22 partidos",
-            "En Copa, nueve victorias para cada equipo y cuatro empates.",
+            "En Copa del Rey, nueve victorias para cada equipo y cuatro empates.",
           ],
           [
             "12 cruces",
@@ -392,8 +392,9 @@
   const back = $derived(ramp(progress - 16, reduced));
   const focus = $derived(ramp((progress - 17.35) / 0.7, reduced));
   const change = $derived(ramp((progress - 19.25) / 0.75, reduced));
+  const reunionFocus = $derived(ramp((progress - 21) / 0.7, reduced));
   const streakScene = $derived(
-    back < 0.5 ? -1 : focus < 0.5 ? 0 : change < 0.5 ? 1 : 2,
+    back < 0.5 ? -1 : focus < 0.5 ? 0 : change < 0.5 ? 1 : reunionFocus < 0.5 ? 2 : 3,
   );
   const streakCopy = $derived(
     language === "es"
@@ -404,11 +405,15 @@
           ],
           [
             "Victorias consecutivas",
-            "El Zaragoza ganó cuatro partidos seguidos en 1965. El Barça ganó los últimos diez, de 2007 a 2013.",
+            "El Zaragoza encadenó cuatro victorias en 1965. El Barça, las diez últimas entre 2007 y 2013, en plena era Agapito Iglesias en La Romareda.",
           ],
           [
             "Partidos consecutivos sin perder",
-            "El Zaragoza enlazó ocho partidos sin perder entre 1965 y 1966. El Barça llegó a veinte entre 1976 y 1986.",
+            "Los blanquillos enlazaron ocho partidos sin perder entre 1965 y 1966. Los culés llegaron a veinte entre 1976 y 1986.",
+          ],
+          [
+            "Cuarenta años después",
+            "El Real Zaragoza puso fin a aquella racha al levantar la Copa del Rey. Cuarenta años después, esta competición vuelve a cruzar sus caminos en plena segunda peor racha de los aragoneses sin ganar al Barça.",
           ],
         ]
       : [
@@ -418,24 +423,30 @@
           ],
           [
             "Consecutive wins",
-            "Zaragoza won four games in a row in 1965. Barcelona won the last ten meetings, from 2007 to 2013.",
+            "Zaragoza won four in a row in 1965. Barça won the last ten meetings between 2007 and 2013, when Agapito Iglesias owned Zaragoza.",
           ],
           [
             "Unbeaten runs",
-            "Zaragoza went eight games unbeaten from 1965 to 1966. Barcelona went twenty games unbeaten from 1976 to 1986.",
+            "Zaragoza went eight games unbeaten between 1965 and 1966. Barça went twenty games without defeat between 1976 and 1986.",
+          ],
+          [
+            "Forty years on",
+            "Real Zaragoza ended that run when they lifted the Copa del Rey. Forty years on, the competition brings them together again as Zaragoza equal their second-longest winless run against Barça.",
           ],
         ],
   );
-  const restore = $derived(ramp((progress - 21) / 0.65, reduced));
-  const spotlight = $derived(ramp((progress - 21.85) / 0.7, reduced));
+  const restore = $derived(ramp((progress - 23) / 0.65, reduced));
+  const spotlight = $derived(ramp((progress - 23.85) / 0.7, reduced));
   const streakMarks = $derived(
     points.map((point, i) => {
       const a = winningRuns.get(point.id);
       const b = unbeatenRuns.get(point.id);
-      const amount =
+      const previous =
         Number(a !== undefined) * (1 - change) +
         Number(b !== undefined) * change;
-      const owner = change < 0.5 ? (a ?? b) : (b ?? a);
+      const featured = point.id === "515760" ? "39" : a === "1" ? "1" : undefined;
+      const amount = previous * (1 - reunionFocus) + Number(!!featured) * reunionFocus;
+      const owner = featured && reunionFocus > 0 ? featured : change < 0.5 ? (a ?? b) : (b ?? a);
       const shape = competitionLayout.targets[i].row;
       const color =
         point.winner === "39"
@@ -457,6 +468,22 @@
       };
     }),
   );
+
+  const captions = $derived([
+    ...steps[language],
+    breakdownText,
+    ...cupCopy.map((item) => item[1]),
+    ...streakCopy.map((item) => item[1]),
+    language === "es"
+      ? "De los 144 enfrentamientos, ocho protagonizan esta historia."
+      : "Eight of the 144 meetings take centre stage in this story.",
+  ]);
+  const captionIndex = $derived(
+    progress > 23.5 ? captions.length - 1
+      : streakScene >= 0 ? steps[language].length + 1 + cupCopy.length + streakScene
+      : cupStage >= 0 ? steps[language].length + 1 + cupStage
+      : split >= 0.5 ? steps[language].length : scene,
+  );
 </script>
 
 <span class="return-dot" hidden aria-hidden="true" bind:this={homeDot}></span>
@@ -464,19 +491,9 @@
 <section class="calendar" aria-labelledby="calendar-title" bind:this={section}>
   <div class="editorial-grid stage" bind:this={stage}>
     <div class="grid-item narrative" style="--column-span: 4">
-      {#each steps[language] as text, index (text)}
-        <p class:active={scene === index}>
-          {progress > 21.5 && index === 4
-            ? language === "es"
-              ? "De los 144 partidos, elegimos ocho para contar esta historia."
-              : "We picked eight of the 144 matches to tell this story."
-            : index === 4 && streakScene >= 0
-              ? streakCopy[streakScene][1]
-              : index === 4 && cupStage >= 0
-                ? cupCopy[cupStage][1]
-                : index === 4 && split >= 0.5
-                  ? breakdownText
-                  : text}
+      {#each captions as text, index (index)}
+        <p class:active={captionIndex === index} class:past={index < captionIndex}>
+          {text}
         </p>
       {/each}
     </div>
@@ -494,7 +511,7 @@
               : copy.title}
         </h2>
         <p>
-          {progress > 21.5
+          {progress > 23.5
             ? language === "es"
               ? "Ocho partidos destacados"
               : "Eight selected matches"
@@ -514,7 +531,7 @@
           {width}
           {height}
           role="img"
-          aria-label={progress > 21.5
+          aria-label={progress > 23.5
             ? language === "es"
               ? "Ocho partidos destacados"
               : "Eight selected matches"
@@ -640,9 +657,10 @@
             {/if}
           {/each}
           {#if progress > 10 && back < 1}<g
-              opacity={Math.max(0, 1 - back * 1.6)}
+              opacity={1}
             >
               <Cup
+                {back} calendar={points} endRadius={gap * 0.33 * 1.253}
                 {width}
                 {height}
                 {progress}
@@ -653,7 +671,7 @@
               />
             </g>{/if}
           {#if back > 0}
-            <g opacity={Math.max(0, (back - 0.25) / 0.75)}>
+            <g opacity={Math.max(0, (back - 0.5) / 0.5)}>
               {#each digits as digit (digit)}
                 <text x={x(digit)} y="16" text-anchor="middle">{digit}</text>
               {/each}
@@ -664,7 +682,7 @@
                 <g
                   transform={`translate(${mark.cx} ${mark.cy})`}
                   data-story-match={mark.id}
-                  opacity={mark.alpha}
+                  opacity={mark.shape === 1 && back < 1 ? 0 : mark.alpha}
                 >
                   <g
                     transform={`scale(${gap * (0.33 - mark.ring * 0.065)})`}
@@ -711,7 +729,7 @@
   .calendar::after {
     content: "";
     display: block;
-    block-size: 1610svh;
+    block-size: 1740svh;
   }
 
   .stage {
@@ -731,17 +749,37 @@
   }
 
   .narrative p {
-    grid-area: 1 / 1;
     margin: 0;
-    font-size: inherit;
-    color: inherit;
+    grid-area: 1 / 1;
     opacity: 0;
+    min-inline-size: 0;
+    padding-block: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+    font-size: calc(var(--font-size-note) * 0.9);
+    line-height: var(--line-height-note);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
   }
-
-  .narrative .active {
-    opacity: 1;
+  .narrative p.active { opacity: 1; }
+  @media (min-width: 64rem) {
+    .narrative p { padding-block: var(--space-6); }
   }
-
+  @media (min-height: 36.01rem) {
+    .narrative p:not(.active) { visibility: hidden; pointer-events: none; }
+  }
+  @media (min-height: 36.01rem) and (prefers-reduced-motion: no-preference) {
+    .narrative p {
+      transform: translateY(9px);
+      transition: opacity 190ms ease-in, transform 230ms ease-in, visibility 0s 230ms;
+    }
+    .narrative p.past {
+      transform: translateY(-9px);
+    }
+    .narrative p.active {
+      transform: translateY(0);
+      transition: opacity 290ms ease-out 150ms, transform 340ms ease-out 120ms, visibility 0s;
+    }
+  }
   @media (min-width: 64rem) {
     .narrative {
       grid-row: 1;
@@ -806,9 +844,6 @@
     stroke: var(--color-heading);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .narrative p {
-      transition: opacity 400ms ease-in-out;
-    }
 
     circle {
       transition:
