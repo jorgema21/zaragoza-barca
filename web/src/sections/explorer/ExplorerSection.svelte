@@ -369,7 +369,6 @@
     .filters .reset-button:hover {
       text-decoration-line: underline;
     }
-
   }
 
   @container (max-width: 32rem) {
@@ -554,5 +553,23 @@
     .chart {
       align-self: start;
     }
+  }
+
+  /* PF01: selectores planos */
+  .filters select {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--color-border-informative);
+    box-shadow: none;
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1L6 6L11 1' fill='none' stroke='%23332e28' stroke-width='1.3'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.2rem center;
+    background-size: 0.65rem auto;
+    padding-inline-start: 0;
+    padding-inline-end: 1.15rem;
+    min-width: 0;
   }
 </style>

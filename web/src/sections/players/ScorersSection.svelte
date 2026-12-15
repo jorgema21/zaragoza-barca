@@ -158,7 +158,7 @@
               (Math.floor(slot / 4) - 0.5) * step,
             travel,
           );
-          alpha *= 1 - reveal;
+          alpha *= 1 - smooth((p - 1.02) / 0.18);
         } else alpha *= 1 - smooth((p - 0.4) / 0.27);
         node.style.opacity = String(alpha);
         node.style.transform =
