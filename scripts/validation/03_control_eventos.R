@@ -1,0 +1,120 @@
+library(dplyr)
+library(readr)
+
+partidos <- read_csv(
+  "data/raw/partidos.csv",
+  show_col_types = FALSE
+)
+
+eventos_raw <- read_csv(
+  "data/raw/eventos.csv",
+  col_types = cols(.default = col_character())
+)
+
+alineaciones_raw <- read_csv(
+  "data/raw/alineaciones.csv",
+  col_types = cols(.default = col_character())
+)
+
+entrenadores_raw <- read_csv(
+  "data/raw/entrenadores.csv",
+  col_types = cols(.default = col_character())
+)
+
+goles_comprobacion <- eventos_raw |>
+  filter(codigo %in% c("G", "GP", "GPP")) |>
+  left_join(
+    partidos |>
+      select(url_partido, local, visitante),
+    by = "url_partido",
+    relationship = "many-to-one"
+  ) |>
+  mutate(
+    equipo_beneficiado = case_when(
+      codigo != "GPP" ~ equipo,
+      equipo == local ~ visitante,
+      equipo == visitante ~ local,
+      TRUE ~ NA_character_
+    )
+  )
+
+stopifnot(
+  !anyNA(goles_comprobacion$equipo_beneficiado)
+)
+
+marcadores_extraidos <- goles_comprobacion |>
+  group_by(url_partido) |>
+  summarise(
+    extraidos_local = sum(equipo_beneficiado == local),
+    extraidos_visitante = sum(equipo_beneficiado == visitante),
+    .groups = "drop"
+  )
+
+control_goles <- partidos |>
+  left_join(
+    marcadores_extraidos,
+    by = "url_partido",
+    relationship = "one-to-one"
+  ) |>
+  mutate(
+    extraidos_local = coalesce(extraidos_local, 0L),
+    extraidos_visitante = coalesce(extraidos_visitante, 0L),
+    coincide = goles_local == extraidos_local &
+      goles_visitante == extraidos_visitante
+  )
+
+discrepancias <- control_goles |>
+  filter(is.na(coincide) | !coincide) |>
+  select(
+    fecha, local, visitante,
+    goles_local, goles_visitante,
+    extraidos_local, extraidos_visitante
+  )
+
+if (nrow(discrepancias) > 0L) {
+  stop("Los goles extraídos no coinciden con los marcadores.")
+}
+
+stopifnot(
+  nrow(control_goles) == 144L
+)
+
+equipos_esperados <- bind_rows(
+  partidos |>
+    transmute(url_partido, equipo = local),
+  partidos |>
+    transmute(url_partido, equipo = visitante)
+)
+
+control_alineaciones <- equipos_esperados |>
+  left_join(
+    alineaciones_raw |>
+      filter(rol == "titular") |>
+      count(url_partido, equipo),
+    by = c("url_partido", "equipo"),
+    relationship = "one-to-one"
+  )
+
+control_entrenadores <- equipos_esperados |>
+  left_join(
+    entrenadores_raw |>
+      count(url_partido, equipo),
+    by = c("url_partido", "equipo"),
+    relationship = "one-to-one"
+  )
+
+stopifnot(
+  !anyNA(alineaciones_raw$id_jugador),
+  !anyNA(entrenadores_raw$id_entrenador),
+  nrow(alineaciones_raw) ==
+    n_distinct(
+      alineaciones_raw$id_partido,
+      alineaciones_raw$equipo,
+      alineaciones_raw$id_jugador
+    ),
+  nrow(control_alineaciones) == 288L,
+  all(control_alineaciones$n == 11L),
+  nrow(entrenadores_raw) == 288L,
+  nrow(control_entrenadores) == 288L,
+  all(control_entrenadores$n == 1L)
+)

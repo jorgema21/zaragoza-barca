@@ -1,0 +1,412 @@
+[
+  {
+    "id": "bar_liga_2013",
+    "clubId": "1",
+    "date": "2013-05-11",
+    "season": "2012-13",
+    "category": "sport",
+    "kind": "titulo_liga",
+    "display": "annotation",
+    "sourceUrl": "https://www.fcbarcelona.es/es/club/noticias/3345713/tercer-doblete-de-ligas-en-la-historia-del-club/featured"
+  },
+  {
+    "id": "zgz_descenso_2013",
+    "clubId": "39",
+    "date": "2013-06-01",
+    "season": "2012-13",
+    "category": "sport",
+    "kind": "descenso",
+    "display": "annotation",
+    "sourceUrl": "https://www.realzaragoza.com/noticias/derrota-ante-el-atletico-por-1-3-que-supone-el-descenso"
+  },
+  {
+    "id": "bar_bartomeu_relevo_2014",
+    "clubId": "1",
+    "date": "2014-01-23",
+    "season": "2013-14",
+    "category": "institutional",
+    "kind": "presidencia",
+    "display": "detail",
+    "sourceUrl": "https://www.fcbarcelona.es/es/noticias/672566/josep-maria-bartomeu-i-floreta-2014-2020"
+  },
+  {
+    "id": "zgz_propiedad_2014",
+    "clubId": "39",
+    "date": "2014-07-24",
+    "season": "2014-15",
+    "category": "institutional",
+    "kind": "propiedad",
+    "display": "detail",
+    "sourceUrl": "https://www.heraldo.es/noticias/deportes/futbol/real-zaragoza/2014/07/25/el-nuevo-consejo-del-real-zaragoza-pide-union-y-sacrificio-286823.html"
+  },
+  {
+    "id": "zgz_lapetra_presidencia_2014",
+    "clubId": "39",
+    "date": "2014-07-25",
+    "season": "2014-15",
+    "category": "institutional",
+    "kind": "presidencia",
+    "display": "detail",
+    "sourceUrl": "https://www.heraldo.es/noticias/deportes/futbol/real-zaragoza/2014/07/25/el-nuevo-consejo-del-real-zaragoza-pide-union-y-sacrificio-286823.html"
+  },
+  {
+    "id": "bar_liga_2015",
+    "clubId": "1",
+    "date": "2015-05-17",
+    "season": "2014-15",
+    "category": "sport",
+    "kind": "titulo_liga",
+    "display": "annotation",
+    "sourceUrl": "https://www.fcbarcelona.es/es/club/noticias/3345713/tercer-doblete-de-ligas-en-la-historia-del-club/featured"
+  },
+  {
+    "id": "bar_xavi_salida_2015",
+    "clubId": "1",
+    "date": "2015-05-21",
+    "season": "2014-15",
+    "category": "people",
+    "kind": "salida_jugador",
+    "display": "detail",
+    "sourceUrl": "https://www.laliga.com/noticias/es-el-momento-de-irme-del-fc-barcelona"
+  },
+  {
+    "id": "bar_gestora_2015",
+    "clubId": "1",
+    "date": "2015-06-09",
+    "season": "2014-15",
+    "category": "institutional",
+    "kind": "gestora",
+    "display": "detail",
+    "sourceUrl": "https://www.fcbarcelona.es/es/club/history/presidents"
+  },
+  {
+    "id": "zgz_promocion_2015",
+    "clubId": "39",
+    "date": "2015-06-21",
+    "season": "2014-15",
+    "category": "sport",
+    "kind": "promocion",
+    "display": "annotation",
+    "sourceUrl": "https://www.realzaragoza.com/noticias/el-real-zaragoza-cae-ante-las-palmas-por-dos-a-cero-y-dice-adios-al-ascenso"
+  },
+  {
+    "id": "bar_bartomeu_posesion_2015",
+    "clubId": "1",
+    "date": "2015-07-20",
+    "season": "2015-16",
+    "category": "institutional",
+    "kind": "presidencia",
+    "display": "detail",
+    "sourceUrl": "https://www.estadiodeportivo.com/futbol-primera-division/2015/07/20/bartomeu-toma-posesion-como-presidente-del-barcelona/45270.html"
+  },
+  {
+    "id": "bar_liga_2016",
+    "clubId": "1",
+    "date": "2016-05-14",
+    "season": "2015-16",
+    "category": "sport",
+    "kind": "titulo_liga",
+    "display": "annotation",
+    "sourceUrl": "https://www.laliga.com/noticias/el-fc-barcelona-campeon-de-la-liga-bbva-201516"
+  },
+  {
+    "id": "zgz_zapater_regreso_2016",
+    "clubId": "39",
+    "date": "2016-06-19",
+    "season": "2016-17",
+    "category": "people",
+    "kind": "regreso_jugador",
+    "display": "detail",
+    "sourceUrl": "https://www.heraldo.es/noticias/deportes/futbol/real-zaragoza/2016/06/19/el-real-zaragoza-hace-oficial-fichaje-zapater-918293-611027.amp.html"
+  },
+  {
+    "id": "zgz_cani_regreso_2016",
+    "clubId": "39",
+    "date": "2016-07-06",
+    "season": "2016-17",
+    "category": "people",
+    "kind": "regreso_jugador",
+    "display": "detail",
+    "sourceUrl": "https://aupazaragoza.com/articulo/cani-ficha-real-zaragoza"
+  },
+  {
+    "id": "zgz_cani_retirada_2017",
+    "clubId": "39",
+    "date": "2017-07-04",
+    "season": "2016-17",
+    "category": "people",
+    "kind": "retirada_jugador",
+    "display": "detail",
+    "sourceUrl": "https://www.aragondigital.es/articulo/deportes/cani-cuelga-botas/20170704201600567894.html"
+  },
+  {
+    "id": "bar_iniesta_salida_2018",
+    "clubId": "1",
+    "date": "2018-04-27",
+    "season": "2017-18",
+    "category": "people",
+    "kind": "salida_jugador",
+    "display": "detail",
+    "sourceUrl": "https://www.fcbarcelona.com/en/football/first-team/news/703976"
+  },
+  {
+    "id": "bar_liga_2018",
+    "clubId": "1",
+    "date": "2018-04-29",
+    "season": "2017-18",
+    "category": "sport",
+    "kind": "titulo_liga",
+    "display": "annotation",
+    "sourceUrl": "https://www.fcbarcelona.es/es/noticias/704108/este-lunes-rua-de-campeones-de-liga-y-copa-por-las-calles-de-barcelona/amp"
+  },
+  {
+    "id": "zgz_promocion_2018",
+    "clubId": "39",
+    "date": "2018-06-09",
+    "season": "2017-18",
+    "category": "sport",
+    "kind": "promocion",
+    "display": "annotation",
+    "sourceUrl": "https://www.laliga.com/partido/temporada-2017-2018-laliga-1-2-3-r-zaragoza-cd-numancia-44"
+  },
+  {
+    "id": "zgz_victor_regreso_2018",
+    "clubId": "39",
+    "date": "2018-12-17",
+    "season": "2018-19",
+    "category": "people",
+    "kind": "regreso_entrenador",
+    "display": "detail",
+    "sourceUrl": "https://www.realzaragoza.com/noticias/principio-de-acuerdo-para-la-incorporacion-de-victor-fernandez-como-nuevo-entrenador"
+  },
+  {
+    "id": "bar_liga_2019",
+    "clubId": "1",
+    "date": "2019-04-27",
+    "season": "2018-19",
+    "category": "sport",
+    "kind": "titulo_liga",
+    "display": "annotation",
+    "sourceUrl": "https://www.fcbarcelona.es/es/noticias/1196234/campeones-de-liga"
+  },
+  {
+    "id": "zgz_promocion_2020",
+    "clubId": "39",
+    "date": "2020-08-16",
+    "season": "2019-20",
+    "category": "sport",
+    "kind": "promocion",
+    "display": "annotation",
+    "sourceUrl": "https://www.realzaragoza.com/noticias/el-real-zaragoza-cae-ante-el-elche-en-un-cruel-final"
+  },
+  {
+    "id": "zgz_victor_salida_2020",
+    "clubId": "39",
+    "date": "2020-08-18",
+    "season": "2019-20",
+    "category": "people",
+    "kind": "salida_entrenador",
+    "display": "detail",
+    "sourceUrl": "https://www.europapress.es/deportes/futbol-00162/noticia-victor-fernandez-abandona-real-zaragoza-20200818125147.html"
+  },
+  {
+    "id": "bar_bartomeu_dimision_2020",
+    "clubId": "1",
+    "date": "2020-10-27",
+    "season": "2020-21",
+    "category": "institutional",
+    "kind": "presidencia",
+    "display": "detail",
+    "sourceUrl": "https://www.fcbarcelona.es/es/noticias/672566/josep-maria-bartomeu-i-floreta-2014-2020"
+  },
+  {
+    "id": "bar_tusquets_gestora_2020",
+    "clubId": "1",
+    "date": "2020-10-28",
+    "season": "2020-21",
+    "category": "institutional",
+    "kind": "gestora",
+    "display": "detail",
+    "sourceUrl": "https://www.fcbarcelona.es/es/club/noticias/1878923/los-integrantes-de-la-comision-gestora-del-fc-barcelona"
+  },
+  {
+    "id": "bar_laporta_posesion_2021",
+    "clubId": "1",
+    "date": "2021-03-17",
+    "season": "2020-21",
+    "category": "institutional",
+    "kind": "presidencia",
+    "display": "detail",
+    "sourceUrl": "https://www.fcbarcelona.es/es/futbol/primer-equipo/noticias/2070667"
+  },
+  {
+    "id": "bar_tercero_2021",
+    "clubId": "1",
+    "date": "2021-05-22",
+    "season": "2020-21",
+    "category": "sport",
+    "kind": "posicion_final",
+    "display": "annotation",
+    "sourceUrl": "https://www.fcbarcelona.es/es/noticias/2153616/eibar-fc-barcelona-griezmann-cierra-la-liga-con-victoria-0-1"
+  },
+  {
+    "id": "bar_messi_salida_2021",
+    "clubId": "1",
+    "date": "2021-08-05",
+    "season": "2021-22",
+    "category": "people",
+    "kind": "salida_jugador",
+    "display": "detail",
+    "sourceUrl": "https://www.fcbarcelona.es/es/noticias/2207655/leo-messi-no-seguira-ligado-al-fc-barcelona/amp"
+  },
+  {
+    "id": "zgz_lapetra_dimision_2022",
+    "clubId": "39",
+    "date": "2022-02-19",
+    "season": "2021-22",
+    "category": "institutional",
+    "kind": "presidencia",
+    "display": "detail",
+    "sourceUrl": "https://www.heraldo.es/noticias/deportes/futbol/real-zaragoza/2022/02/20/christian-lapetra-dimite-como-presidente-del-real-zaragoza-1554360.html"
+  },
+  {
+    "id": "zgz_mas_presidencia_2022",
+    "clubId": "39",
+    "date": "2022-05-24",
+    "season": "2021-22",
+    "category": "institutional",
+    "kind": "propiedad_y_presidencia",
+    "display": "detail",
+    "sourceUrl": "https://as.com/futbol/2022/05/24/segunda/1653411514_740049.html"
+  },
+  {
+    "id": "zgz_junta_2022",
+    "clubId": "39",
+    "date": "2022-06-27",
+    "season": "2021-22",
+    "category": "institutional",
+    "kind": "consejo",
+    "display": "detail",
+    "sourceUrl": "https://www.heraldo.es/noticias/deportes/futbol/real-zaragoza/2022/06/27/jorge-mas-asume-la-presidencia-del-real-zaragoza-1584217.html"
+  },
+  {
+    "id": "bar_liga_2023",
+    "clubId": "1",
+    "date": "2023-05-14",
+    "season": "2022-23",
+    "category": "sport",
+    "kind": "titulo_liga",
+    "display": "annotation",
+    "sourceUrl": "https://www.fcbarcelona.es/es/news/3344756"
+  },
+  {
+    "id": "zgz_zapater_despedida_2023",
+    "clubId": "39",
+    "date": "2023-05-26",
+    "season": "2022-23",
+    "category": "people",
+    "kind": "salida_jugador",
+    "display": "detail",
+    "sourceUrl": "https://www.laliga.com/videos/el-homenaje-del-real-zaragoza-a-alberto-zapater-en-su-despedida"
+  },
+  {
+    "id": "zgz_victor_regreso_2024",
+    "clubId": "39",
+    "date": "2024-03-11",
+    "season": "2023-24",
+    "category": "people",
+    "kind": "regreso_entrenador",
+    "display": "detail",
+    "sourceUrl": "https://www.eldesmarque.com/futbol/20240311/victor-fernandez-vuelve-real-zaragoza_18_017178914.html"
+  },
+  {
+    "id": "zgz_victor_salida_2024",
+    "clubId": "39",
+    "date": "2024-12-18",
+    "season": "2024-25",
+    "category": "people",
+    "kind": "salida_entrenador",
+    "display": "detail",
+    "sourceUrl": "https://www.europapress.es/deportes/futbol-00162/noticia-victor-fernandez-deja-ser-entrenador-real-zaragoza-20241218144422.html"
+  },
+  {
+    "id": "bar_liga_2025",
+    "clubId": "1",
+    "date": "2025-05-15",
+    "season": "2024-25",
+    "category": "sport",
+    "kind": "titulo_liga",
+    "display": "annotation",
+    "sourceUrl": "https://www.laliga.com/es-US/noticias/el-fc-barcelona-se-proclama-campeon-de-laliga-ea-sports-2024-25"
+  },
+  {
+    "id": "bar_yuste_presidencia_2026",
+    "clubId": "1",
+    "date": "2026-02-09",
+    "season": "2025-26",
+    "category": "institutional",
+    "kind": "presidencia",
+    "display": "detail",
+    "sourceUrl": "https://www.fcbarcelona.es/es/club/noticias/4505890/rafael-yuste-no-tomaremos-ninguna-decision-que-ponga-al-barca-en-riesgo"
+  },
+  {
+    "id": "bar_liga_2026",
+    "clubId": "1",
+    "date": "2026-05-10",
+    "season": "2025-26",
+    "category": "sport",
+    "kind": "titulo_liga",
+    "display": "annotation",
+    "sourceUrl": "https://www.fcbarcelona.es/es/futbol/primer-equipo/noticias/4501689/fc-barcelona-real-madrid-un-clasico-y-una-liga-para-flick-2-0"
+  },
+  {
+    "id": "zgz_descenso_2026",
+    "clubId": "39",
+    "date": "2026-05-24",
+    "season": "2025-26",
+    "category": "sport",
+    "kind": "descenso",
+    "display": "annotation",
+    "sourceUrl": "https://www.infobae.com/espana/agencias/2026/05/24/los-propietarios-del-real-zaragoza-empiezan-a-poner-las-bases-de-un-proyecto-de-ascenso/"
+  },
+  {
+    "id": "bar_laporta_posesion_2026",
+    "clubId": "1",
+    "date": "2026-07-01",
+    "season": "2026-27",
+    "category": "institutional",
+    "kind": "presidencia",
+    "display": "detail",
+    "sourceUrl": "https://www.fcbarcelona.es/es/club/noticias/4529331/joan-laporta-toma-posesin-de-la-presidencia-del-fc-barcelona"
+  },
+  {
+    "id": "zgz_again_gestion_2026",
+    "clubId": "39",
+    "date": "2026-07-14",
+    "season": "2026-27",
+    "category": "institutional",
+    "kind": "gestion",
+    "display": "detail",
+    "sourceUrl": "https://www.realzaragoza.com/noticias/again-rubrica-la-operacion-para-convertirse-en-accionista-mayoritario-del-real-zaragoza"
+  },
+  {
+    "id": "zgz_ander_regreso_2026",
+    "clubId": "39",
+    "date": "2026-07-14",
+    "season": "2026-27",
+    "category": "people",
+    "kind": "regreso_jugador",
+    "display": "detail",
+    "sourceUrl": "https://www.abc.com.py/deportes/futbol/internacional/2026/07/14/ander-herrera-ex-del-athletic-boca-y-manchester-united-regresa-al-real-zaragoza/?outputType=amp"
+  },
+  {
+    "id": "zgz_again_propiedad_2026",
+    "clubId": "39",
+    "date": "2026-11-04",
+    "season": "2026-27",
+    "category": "institutional",
+    "kind": "propiedad",
+    "display": "detail",
+    "sourceUrl": "https://www.realzaragoza.com/noticias/again-rubrica-la-operacion-para-convertirse-en-accionista-mayoritario-del-real-zaragoza"
+  }
+]

@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+
+  --ivory-50: #faf6ef;
+  --ivory-100: #f2ede4;
+
+  --neutral-200: #d8d2c8;
+  --neutral-400: #8c867e;
+  --neutral-500: #696560;
+  --neutral-600: #625e58;
+  --neutral-800: #302d2a;
+  --neutral-900: #211d1a;
+
+  --blue-800: #234d77;
+  --burgundy-800: #792b3b;
+  --ochre-700: #8c601d;
+
+  --color-background: var(--ivory-50);
+  --color-background-secondary: var(--ivory-100);
+
+  --color-heading: var(--neutral-900);
+  --color-text: var(--neutral-800);
+  --color-text-secondary: var(--neutral-600);
+
+  --color-border: var(--neutral-200);
+  --color-border-informative: var(--neutral-400);
+
+  --color-editorial-accent: var(--ochre-700);
+  --color-link: var(--ochre-700);
+  --color-focus: var(--ochre-700);
+
+  --color-club-zaragoza: var(--blue-800);
+  --color-club-barcelona: var(--burgundy-800);
+  --color-draw: var(--neutral-500);
+
+  --font-body: "Lato", Arial, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+
+  --font-size-display: clamp(2rem, 9.75vw, 7.5rem);
+  --font-size-score: clamp(4rem, 9vw, 7rem);
+  --font-size-stat: clamp(3.5rem, 8vw, 6rem);
+  --font-size-section: clamp(1.75rem, 3vw, 2.5rem);
+  --font-size-subheading: clamp(1.75rem, 3vw, 2.25rem);
+  --font-size-counter: clamp(1.5rem, 3vw, 2.25rem);
+
+  --font-size-lead: clamp(1.25rem, 2vw, 1.5rem);
+  --font-size-body: clamp(1.125rem, 1rem + 0.3vw, 1.25rem);
+  --font-size-note: clamp(1.0625rem, 1rem + 0.15vw, 1.125rem);
+
+  --font-size-chart-title: clamp(1.125rem, 1rem + 0.3vw, 1.25rem);
+  --font-size-annotation: clamp(0.875rem, 0.8125rem + 0.16vw, 0.9375rem);
+  --font-size-legend: clamp(0.875rem, 0.8125rem + 0.16vw, 0.9375rem);
+  --font-size-label: clamp(0.8125rem, 0.75rem + 0.16vw, 0.875rem);
+  --font-size-caption: var(--font-size-label);
+  --font-size-interface: 0.875rem;
+  --font-size-byline: var(--font-size-legend);
+
+  --line-height-display: 0.95;
+  --line-height-score: 1;
+  --line-height-section: 1.12;
+  --line-height-subheading: 1.15;
+  --line-height-lead: 1.45;
+  --line-height-body: 1.55;
+  --line-height-note: 1.45;
+  --line-height-compact: 1.3;
+}

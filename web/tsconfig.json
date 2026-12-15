@@ -4,12 +4,27 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "strict": true,
+    "resolveJsonModule": true,
     "allowJs": true,
     "checkJs": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
-    "types": ["vite/client", "node"]
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@data/*": ["../data/final/*"],
+      "@app/*": ["./src/app/*"],
+      "@core/*": ["./src/core/*"],
+      "@report/*": ["./src/report/*"],
+      "@sections/*": ["./src/sections/*"],
+      "@assets/*": ["./src/assets/*"]
+    }
   },
-  "include": ["src/**/*.js", "src/**/*.ts", "src/**/*.svelte", "vite.config.js", "eslint.config.js"]
+  "include": [
+    "src/**/*.js",
+    "src/**/*.ts",
+    "src/**/*.svelte",
+    "vite.config.js",
+    "eslint.config.js"
+  ]
 }

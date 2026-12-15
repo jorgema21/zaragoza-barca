@@ -1,0 +1,102 @@
+[
+  {
+    "clubId": "1",
+    "date": "2026-12-12",
+    "competition": "Primera División",
+    "home": "Málaga",
+    "away": "Barcelona",
+    "homeGoals": 0,
+    "awayGoals": 6,
+    "atHome": false
+  },
+  {
+    "clubId": "1",
+    "date": "2026-12-08",
+    "competition": "Liga de Campeones",
+    "home": "Barcelona",
+    "away": "Manchester City",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "atHome": true
+  },
+  {
+    "clubId": "1",
+    "date": "2026-12-05",
+    "competition": "Primera División",
+    "home": "Barcelona",
+    "away": "Celta de Vigo",
+    "homeGoals": 4,
+    "awayGoals": 1,
+    "atHome": true
+  },
+  {
+    "clubId": "1",
+    "date": "2026-12-02",
+    "competition": "Primera División",
+    "home": "Barcelona",
+    "away": "Atlético de Madrid",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "atHome": true
+  },
+  {
+    "clubId": "1",
+    "date": "2026-11-29",
+    "competition": "Primera División",
+    "home": "Deportivo de A Coruña",
+    "away": "Barcelona",
+    "homeGoals": 1,
+    "awayGoals": 5,
+    "atHome": false
+  },
+  {
+    "clubId": "39",
+    "date": "2026-12-12",
+    "competition": "Primera Federación",
+    "home": "Real Madrid Castilla",
+    "away": "Zaragoza",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "atHome": false
+  },
+  {
+    "clubId": "39",
+    "date": "2026-12-07",
+    "competition": "Primera Federación",
+    "home": "Zaragoza",
+    "away": "Águilas FC",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "atHome": true
+  },
+  {
+    "clubId": "39",
+    "date": "2026-12-03",
+    "competition": "Copa del Rey",
+    "home": "Zaragoza",
+    "away": "Burgos CF",
+    "homeGoals": 5,
+    "awayGoals": 0,
+    "atHome": true
+  },
+  {
+    "clubId": "39",
+    "date": "2026-11-28",
+    "competition": "Primera Federación",
+    "home": "Alcorcón",
+    "away": "Zaragoza",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "atHome": false
+  },
+  {
+    "clubId": "39",
+    "date": "2026-11-21",
+    "competition": "Primera Federación",
+    "home": "Zaragoza",
+    "away": "Rayo Majadahonda",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "atHome": true
+  }
+]

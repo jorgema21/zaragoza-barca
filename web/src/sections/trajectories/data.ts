@@ -1,17 +1,31 @@
-import { csvParse } from 'd3'
-import csvText from '../../../../data/clean/trayectorias_grafico.csv?raw'
+import rows from "@data/trajectories.json";
+import { clubName, validDate } from "@report/data/lastMeeting";
 
-export const trajectories = csvParse(csvText, (row) => ({
-  clubId: row.id_equipo,
-  club: row.equipo,
-  season: row.temporada,
-  startYear: Number(row.anio_inicio),
-  division: row.categoria,
-  position: Number(row.posicion),
-  teamCount: Number(row.participantes),
-  group: row.grupo === 'NA' ? null : row.grupo,
-  status: row.estado,
-  cutoffDate: row.fecha_corte,
-}))
+const seasons = new Set<string>();
 
-export type Trajectory = (typeof trajectories)[number]
+export const trajectories = rows.map((row) => {
+  const key = row.clubId + "/" + row.season;
+  if (
+    seasons.has(key) ||
+    !Number.isInteger(row.startYear) ||
+    row.season !== `${row.startYear}-${String(row.startYear + 1).slice(-2)}` ||
+    !Number.isInteger(row.position) ||
+    !Number.isInteger(row.teamCount) ||
+    row.teamCount < 2 ||
+    row.position < 1 ||
+    row.position > row.teamCount ||
+    !["Primera División", "Segunda División", "Primera Federación"].includes(
+      row.division,
+    ) ||
+    !(
+      (row.status === "final" && row.cutoffDate === null) ||
+      (row.status === "provisional" && validDate(row.cutoffDate))
+    )
+  ) {
+    throw new Error(`Invalid trajectory: ${key}`);
+  }
+  seasons.add(key);
+  return { ...row, club: clubName(row.clubId) };
+});
+
+export type Trajectory = (typeof trajectories)[number];

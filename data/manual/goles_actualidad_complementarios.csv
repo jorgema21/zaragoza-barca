@@ -1,3 +1,11 @@
-fecha,local,visitante,equipo_autor,id_jugador,jugador_original,minuto_original,es_penalti,es_propia_puerta,equipo_beneficiado,origen_gol,url_fuente_gol,fecha_revision_fuente
-2026-12-08,Barcelona,Manchester City,Barcelona,110654,Fermín,34,FALSE,FALSE,Barcelona,Complemento,https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/barcelona-v-man-city-8-dec-2026,2026-12-11
-2026-12-08,Barcelona,Manchester City,Barcelona,70294,Raphinha,78,FALSE,FALSE,Barcelona,Complemento,https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/barcelona-v-man-city-8-dec-2026,2026-12-11
+fecha,local,visitante,equipo_autor,id_jugador,jugador_original,minuto_original,es_penalti,fecha_revision_fuente,es_propia_puerta,equipo_beneficiado,origen_gol,url_fuente_gol
+2026-12-08,Barcelona,Manchester City,Barcelona,110654,Fermín,34,FALSE,2026-12-11,FALSE,Barcelona,Complemento,https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/barcelona-v-man-city-8-dec-2026
+2026-12-08,Barcelona,Manchester City,Barcelona,70294,Raphinha,78,FALSE,2026-12-11,FALSE,Barcelona,Complemento,https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/barcelona-v-man-city-8-dec-2026
+2026-12-12,Málaga,Barcelona,Barcelona,110654,Fermín,16,FALSE,2026-12-13,FALSE,Barcelona,Complemento,https://www.malagacf.com/noticias/el-lider-se-impone-en-la-rosaleda-0-6
+2026-12-12,Málaga,Barcelona,Barcelona,110654,Fermín,33,FALSE,2026-12-13,FALSE,Barcelona,Complemento,https://www.malagacf.com/noticias/el-lider-se-impone-en-la-rosaleda-0-6
+2026-12-12,Málaga,Barcelona,Barcelona,70294,Raphinha,45+4,TRUE,2026-12-13,FALSE,Barcelona,Complemento,https://www.malagacf.com/noticias/el-lider-se-impone-en-la-rosaleda-0-6
+2026-12-12,Málaga,Barcelona,Barcelona,25286,Gabriel Jesus,77,FALSE,2026-12-13,FALSE,Barcelona,Complemento,https://www.malagacf.com/noticias/el-lider-se-impone-en-la-rosaleda-0-6
+2026-12-12,Málaga,Barcelona,Barcelona,25286,Gabriel Jesus,80,FALSE,2026-12-13,FALSE,Barcelona,Complemento,https://www.malagacf.com/noticias/el-lider-se-impone-en-la-rosaleda-0-6
+2026-12-12,Málaga,Barcelona,Barcelona,43777,Adeyemi,85,FALSE,2026-12-13,FALSE,Barcelona,Complemento,https://www.malagacf.com/noticias/el-lider-se-impone-en-la-rosaleda-0-6
+2026-12-12,Real Madrid Castilla,Zaragoza,Zaragoza,404871,Sans,18,FALSE,2026-12-13,FALSE,Zaragoza,Complemento,https://www.realmadrid.com/en-US/news/football/academy/reports/cronica-castilla-zaragoza-j16-liga-12-12-2026
+2026-12-12,Real Madrid Castilla,Zaragoza,Zaragoza,209181,Saidu,82,FALSE,2026-12-13,FALSE,Zaragoza,Complemento,https://www.realmadrid.com/en-US/news/football/academy/reports/cronica-castilla-zaragoza-j16-liga-12-12-2026

@@ -24,7 +24,10 @@ Thumbs.db
 *.tmp
 *.log
 
-# Photoshop
+# Graphic source files
+/assets/originals/
+/assets/photoshop/
+*.psd
 *.psb
 
 # VS Code
@@ -42,3 +45,16 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# CSV locales del análisis
+/data/raw/candidatos_activos.csv
+/data/raw/clasificaciones_actuales.csv
+/data/raw/registro_jugadores.csv
+/data/raw/trayectorias_jugadores.csv
+
+# Copias de seguridad locales
+backups/
+PF01-backups/
+*.bak
+*.backup
+*~

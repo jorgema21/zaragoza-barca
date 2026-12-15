@@ -1,0 +1,4421 @@
+[
+  {
+    "matchId": "10098",
+    "goalOrder": 1,
+    "player": "García Castany",
+    "minute": "11",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10098",
+    "goalOrder": 2,
+    "player": "Marcial",
+    "minute": "42",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10098",
+    "goalOrder": 3,
+    "player": "García Castany",
+    "minute": "72",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10098",
+    "goalOrder": 4,
+    "player": "Marcial",
+    "minute": "73",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10245",
+    "goalOrder": 1,
+    "player": "Asensi",
+    "minute": "14",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10245",
+    "goalOrder": 2,
+    "player": "Asensi",
+    "minute": "49",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1034",
+    "goalOrder": 1,
+    "player": "Emilín",
+    "minute": "7",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1034",
+    "goalOrder": 2,
+    "player": "Antón",
+    "minute": "43",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1034",
+    "goalOrder": 3,
+    "player": "Deva",
+    "minute": "66",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1034",
+    "goalOrder": 4,
+    "player": "Doro",
+    "minute": "70",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10537",
+    "goalOrder": 1,
+    "player": "Diarte",
+    "minute": "17",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10537",
+    "goalOrder": 2,
+    "player": "Rubial",
+    "minute": "22",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10537",
+    "goalOrder": 3,
+    "player": "Asensi",
+    "minute": "35",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10537",
+    "goalOrder": 4,
+    "player": "Neeskens",
+    "minute": "51",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10696",
+    "goalOrder": 1,
+    "player": "Rexach",
+    "minute": "29",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10696",
+    "goalOrder": 2,
+    "player": "Diarte",
+    "minute": "44",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10696",
+    "goalOrder": 3,
+    "player": "Arrúa",
+    "minute": "50",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10943",
+    "goalOrder": 1,
+    "player": "Marcial",
+    "minute": "8",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10943",
+    "goalOrder": 2,
+    "player": "Diarte",
+    "minute": "11",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10943",
+    "goalOrder": 3,
+    "player": "Cruyff",
+    "minute": "21",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10943",
+    "goalOrder": 4,
+    "player": "Rexach",
+    "minute": "27",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10943",
+    "goalOrder": 5,
+    "player": "Diarte",
+    "minute": "28",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10943",
+    "goalOrder": 6,
+    "player": "Asensi",
+    "minute": "53",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10943",
+    "goalOrder": 7,
+    "player": "Diarte",
+    "minute": "55",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "10943",
+    "goalOrder": 8,
+    "player": "Porta",
+    "minute": "88",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1097",
+    "goalOrder": 1,
+    "player": "Primo",
+    "minute": "13",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1097",
+    "goalOrder": 2,
+    "player": "Herrerita",
+    "minute": "26",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1097",
+    "goalOrder": 3,
+    "player": "Herrerita",
+    "minute": "89",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "11090",
+    "goalOrder": 1,
+    "player": "Arrúa",
+    "minute": "42",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "11090",
+    "goalOrder": 2,
+    "player": "Neeskens",
+    "minute": "60",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "11090",
+    "goalOrder": 3,
+    "player": "Neeskens",
+    "minute": "72",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "11445",
+    "goalOrder": 1,
+    "player": "Clares",
+    "minute": "13",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "11445",
+    "goalOrder": 2,
+    "player": "Víctor Muñoz",
+    "minute": "26",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "11445",
+    "goalOrder": 3,
+    "player": "Olmo",
+    "minute": "41",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12118",
+    "goalOrder": 1,
+    "player": "Krankl",
+    "minute": "14",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12118",
+    "goalOrder": 2,
+    "player": "Krankl",
+    "minute": "20",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12118",
+    "goalOrder": 3,
+    "player": "Asensi",
+    "minute": "25",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12118",
+    "goalOrder": 4,
+    "player": "Asensi",
+    "minute": "45",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12118",
+    "goalOrder": 5,
+    "player": "Heredia",
+    "minute": "46",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1212",
+    "goalOrder": 1,
+    "player": "Ruiz",
+    "minute": "33",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1212",
+    "goalOrder": 2,
+    "player": "Martín",
+    "minute": "43",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1212",
+    "goalOrder": 3,
+    "player": "Ruiz",
+    "minute": "67",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12272",
+    "goalOrder": 1,
+    "player": "Pichi Alonso",
+    "minute": "14",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12272",
+    "goalOrder": 2,
+    "player": "Rexach",
+    "minute": "27",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12408",
+    "goalOrder": 1,
+    "player": "Lasa",
+    "minute": "11",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12408",
+    "goalOrder": 2,
+    "player": "Krankl",
+    "minute": "21",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12408",
+    "goalOrder": 3,
+    "player": "Valdano",
+    "minute": "70",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12408",
+    "goalOrder": 4,
+    "player": "Simonsen",
+    "minute": "87",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12557",
+    "goalOrder": 1,
+    "player": "Zuviría",
+    "minute": "16",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12557",
+    "goalOrder": 2,
+    "player": "Simonsen",
+    "minute": "32",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1279",
+    "goalOrder": 1,
+    "player": "Llácer",
+    "minute": "29",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1279",
+    "goalOrder": 2,
+    "player": "Vergara",
+    "minute": "66",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12907",
+    "goalOrder": 1,
+    "player": "Schuster",
+    "minute": "13",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12907",
+    "goalOrder": 2,
+    "player": "Quini",
+    "minute": "35",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "12907",
+    "goalOrder": 3,
+    "player": "Trobbiani",
+    "minute": "80",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14298",
+    "goalOrder": 1,
+    "player": "Amarilla",
+    "minute": "4",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14298",
+    "goalOrder": 2,
+    "player": "Pichi Alonso",
+    "minute": "6",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14298",
+    "goalOrder": 3,
+    "player": "Alexanco",
+    "minute": "55",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14298",
+    "goalOrder": 4,
+    "player": "Quini",
+    "minute": "65",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14443",
+    "goalOrder": 1,
+    "player": "Quini",
+    "minute": "59",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14443",
+    "goalOrder": 2,
+    "player": "Pérez Aguerri",
+    "minute": "81",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14443",
+    "goalOrder": 3,
+    "player": "Morán",
+    "minute": "89",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14628",
+    "goalOrder": 1,
+    "player": "Valdano",
+    "minute": "67",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14628",
+    "goalOrder": 2,
+    "player": "Pichi Alonso",
+    "minute": "77",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14788",
+    "goalOrder": 1,
+    "player": "Schuster",
+    "minute": "11",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14788",
+    "goalOrder": 2,
+    "player": "Amarilla",
+    "minute": "26",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14788",
+    "goalOrder": 3,
+    "player": "Carrasco",
+    "minute": "29",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "14788",
+    "goalOrder": 4,
+    "player": "Valdano",
+    "minute": "82",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15270",
+    "goalOrder": 1,
+    "player": "Carrasco",
+    "minute": "74",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15410",
+    "goalOrder": 1,
+    "player": "Milla",
+    "minute": "19",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15410",
+    "goalOrder": 2,
+    "player": "Lobo",
+    "minute": "24",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15410",
+    "goalOrder": 3,
+    "player": "Bueno",
+    "minute": "59",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15410",
+    "goalOrder": 4,
+    "player": "Martín Domínguez",
+    "minute": "70",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15569",
+    "goalOrder": 1,
+    "player": "Šurjak",
+    "minute": "8",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15569",
+    "goalOrder": 2,
+    "player": "Clos",
+    "minute": "10",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15569",
+    "goalOrder": 3,
+    "player": "Esteban Vigo",
+    "minute": "12",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15569",
+    "goalOrder": 4,
+    "player": "Archibald",
+    "minute": "22",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15569",
+    "goalOrder": 5,
+    "player": "Šurjak",
+    "minute": "84",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15569",
+    "goalOrder": 6,
+    "player": "Archibald",
+    "minute": "86",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15810",
+    "goalOrder": 1,
+    "player": "Schuster",
+    "minute": "41",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15810",
+    "goalOrder": 2,
+    "player": "Archibald",
+    "minute": "72",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15970",
+    "goalOrder": 1,
+    "player": "Schuster",
+    "minute": "41",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15970",
+    "goalOrder": 2,
+    "player": "Archibald",
+    "minute": "48",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15970",
+    "goalOrder": 3,
+    "player": "Carrasco",
+    "minute": "75",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "15970",
+    "goalOrder": 4,
+    "player": "Señor",
+    "minute": "85",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1627",
+    "goalOrder": 1,
+    "player": "Sauer II",
+    "minute": "58",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1627",
+    "goalOrder": 2,
+    "player": "Valle",
+    "minute": "66",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16469",
+    "goalOrder": 1,
+    "player": "Señor",
+    "minute": "32",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16469",
+    "goalOrder": 2,
+    "player": "Mejías",
+    "minute": "85",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16550",
+    "goalOrder": 1,
+    "player": "Lineker",
+    "minute": "56",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16550",
+    "goalOrder": 2,
+    "player": "Pineda",
+    "minute": "71",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16550",
+    "goalOrder": 3,
+    "player": "Señor",
+    "minute": "84",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16588",
+    "goalOrder": 1,
+    "player": "Yáñez",
+    "minute": "2",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16588",
+    "goalOrder": 2,
+    "player": "Robert",
+    "minute": "5",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16588",
+    "goalOrder": 3,
+    "player": "Lineker",
+    "minute": "31",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16588",
+    "goalOrder": 4,
+    "player": "Amarilla",
+    "minute": "39",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16588",
+    "goalOrder": 5,
+    "player": "Señor",
+    "minute": "87",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16779",
+    "goalOrder": 1,
+    "player": "Casuco",
+    "minute": "15",
+    "home": false,
+    "penalty": false,
+    "ownGoal": true
+  },
+  {
+    "matchId": "16779",
+    "goalOrder": 2,
+    "player": "Pardeza",
+    "minute": "71",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16961",
+    "goalOrder": 1,
+    "player": "Calderé",
+    "minute": "11",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16961",
+    "goalOrder": 2,
+    "player": "Pardeza",
+    "minute": "20",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16961",
+    "goalOrder": 3,
+    "player": "Lineker",
+    "minute": "42",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16961",
+    "goalOrder": 4,
+    "player": "Lineker",
+    "minute": "59",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16961",
+    "goalOrder": 5,
+    "player": "Rubén Sosa",
+    "minute": "63",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "16961",
+    "goalOrder": 6,
+    "player": "Urbano",
+    "minute": "65",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "17082",
+    "goalOrder": 1,
+    "player": "Robert",
+    "minute": "20",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1713",
+    "goalOrder": 1,
+    "player": "Rey",
+    "minute": "40",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1713",
+    "goalOrder": 2,
+    "player": "Martín",
+    "minute": "53",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1713",
+    "goalOrder": 3,
+    "player": "Bravo",
+    "minute": "65",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1713",
+    "goalOrder": 4,
+    "player": "Bravo",
+    "minute": "66",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "1713",
+    "goalOrder": 5,
+    "player": "Martín",
+    "minute": "70",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "17583",
+    "goalOrder": 1,
+    "player": "Koeman",
+    "minute": "3",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "17583",
+    "goalOrder": 2,
+    "player": "Juanito",
+    "minute": "8",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "17583",
+    "goalOrder": 3,
+    "player": "Julio Salinas",
+    "minute": "42",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "17583",
+    "goalOrder": 4,
+    "player": "Robert",
+    "minute": "61",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "17779",
+    "goalOrder": 1,
+    "player": "Pardeza",
+    "minute": "6",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "17779",
+    "goalOrder": 2,
+    "player": "Sirakov",
+    "minute": "50",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "17937",
+    "goalOrder": 1,
+    "player": "Bakero",
+    "minute": "28",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "17937",
+    "goalOrder": 2,
+    "player": "Amor",
+    "minute": "89",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18123",
+    "goalOrder": 1,
+    "player": "Koeman",
+    "minute": "23",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18123",
+    "goalOrder": 2,
+    "player": "Julio Salinas",
+    "minute": "43",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18123",
+    "goalOrder": 3,
+    "player": "Poyet",
+    "minute": "54",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18221",
+    "goalOrder": 1,
+    "player": "Eusebio",
+    "minute": "12",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18221",
+    "goalOrder": 2,
+    "player": "Higuera",
+    "minute": "30",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18221",
+    "goalOrder": 3,
+    "player": "Bakero",
+    "minute": "50",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18221",
+    "goalOrder": 4,
+    "player": "Begiristain",
+    "minute": "88",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18410",
+    "goalOrder": 1,
+    "player": "Koeman",
+    "minute": "30",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18410",
+    "goalOrder": 2,
+    "player": "Bakero",
+    "minute": "62",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18410",
+    "goalOrder": 3,
+    "player": "Koeman",
+    "minute": "73",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18410",
+    "goalOrder": 4,
+    "player": "Laudrup",
+    "minute": "85",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18701",
+    "goalOrder": 1,
+    "player": "Koeman",
+    "minute": "21",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18701",
+    "goalOrder": 2,
+    "player": "Koeman",
+    "minute": "25",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18701",
+    "goalOrder": 3,
+    "player": "Begiristain",
+    "minute": "41",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18701",
+    "goalOrder": 4,
+    "player": "Begiristain",
+    "minute": "45+1",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18701",
+    "goalOrder": 5,
+    "player": "Stoichkov",
+    "minute": "51",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18701",
+    "goalOrder": 6,
+    "player": "Pardeza",
+    "minute": "54",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18701",
+    "goalOrder": 7,
+    "player": "Stoichkov",
+    "minute": "67",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "18893",
+    "goalOrder": 1,
+    "player": "Laudrup",
+    "minute": "4",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19035",
+    "goalOrder": 1,
+    "player": "Begiristain",
+    "minute": "9",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19035",
+    "goalOrder": 2,
+    "player": "Begiristain",
+    "minute": "12",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19035",
+    "goalOrder": 3,
+    "player": "Higuera",
+    "minute": "18",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19035",
+    "goalOrder": 4,
+    "player": "Begiristain",
+    "minute": "45",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19035",
+    "goalOrder": 5,
+    "player": "Quique Estebaranz",
+    "minute": "52",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19229",
+    "goalOrder": 1,
+    "player": "Cáceres",
+    "minute": "5",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19229",
+    "goalOrder": 2,
+    "player": "Gay",
+    "minute": "15",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19229",
+    "goalOrder": 3,
+    "player": "Romário",
+    "minute": "31",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19229",
+    "goalOrder": 4,
+    "player": "Esnáider",
+    "minute": "39",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19229",
+    "goalOrder": 5,
+    "player": "Esnáider",
+    "minute": "44",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19229",
+    "goalOrder": 6,
+    "player": "Laudrup",
+    "minute": "47",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19229",
+    "goalOrder": 7,
+    "player": "Higuera",
+    "minute": "65",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19229",
+    "goalOrder": 8,
+    "player": "Poyet",
+    "minute": "74",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19229",
+    "goalOrder": 9,
+    "player": "Romário",
+    "minute": "76",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19449",
+    "goalOrder": 1,
+    "player": "Esnáider",
+    "minute": "11",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19449",
+    "goalOrder": 2,
+    "player": "Geli",
+    "minute": "22",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19449",
+    "goalOrder": 3,
+    "player": "Koeman",
+    "minute": "75",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19632",
+    "goalOrder": 1,
+    "player": "Koeman",
+    "minute": "15",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19632",
+    "goalOrder": 2,
+    "player": "Begiristain",
+    "minute": "46",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19632",
+    "goalOrder": 3,
+    "player": "Amor",
+    "minute": "89",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19832",
+    "goalOrder": 1,
+    "player": "Jordi Cruyff",
+    "minute": "51",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19832",
+    "goalOrder": 2,
+    "player": "Kodro",
+    "minute": "70",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "19832",
+    "goalOrder": 3,
+    "player": "Figo",
+    "minute": "73",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20056",
+    "goalOrder": 1,
+    "player": "Òscar",
+    "minute": "12",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20056",
+    "goalOrder": 2,
+    "player": "De la Peña",
+    "minute": "57",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20056",
+    "goalOrder": 3,
+    "player": "Higuera",
+    "minute": "58",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20056",
+    "goalOrder": 4,
+    "player": "De la Peña",
+    "minute": "60",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20353",
+    "goalOrder": 1,
+    "player": "Poyet",
+    "minute": "10",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20353",
+    "goalOrder": 2,
+    "player": "Figo",
+    "minute": "21",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20353",
+    "goalOrder": 3,
+    "player": "Luis Enrique",
+    "minute": "36",
+    "home": true,
+    "penalty": false,
+    "ownGoal": true
+  },
+  {
+    "matchId": "20353",
+    "goalOrder": 4,
+    "player": "Gustavo López",
+    "minute": "46",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20353",
+    "goalOrder": 5,
+    "player": "Ronaldo",
+    "minute": "53",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20353",
+    "goalOrder": 6,
+    "player": "Popescu",
+    "minute": "72",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20353",
+    "goalOrder": 7,
+    "player": "Luis Enrique",
+    "minute": "81",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20353",
+    "goalOrder": 8,
+    "player": "Ronaldo",
+    "minute": "85",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20577",
+    "goalOrder": 1,
+    "player": "Abelardo",
+    "minute": "10",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20577",
+    "goalOrder": 2,
+    "player": "Ronaldo",
+    "minute": "40",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20577",
+    "goalOrder": 3,
+    "player": "Ronaldo",
+    "minute": "44",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20577",
+    "goalOrder": 4,
+    "player": "Ronaldo",
+    "minute": "72",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20577",
+    "goalOrder": 5,
+    "player": "Garitano",
+    "minute": "81",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20943",
+    "goalOrder": 1,
+    "player": "Sergi",
+    "minute": "17",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20943",
+    "goalOrder": 2,
+    "player": "Rivaldo",
+    "minute": "30",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "20943",
+    "goalOrder": 3,
+    "player": "Aragón",
+    "minute": "54",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "21130",
+    "goalOrder": 1,
+    "player": "Giovanni",
+    "minute": "77",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "21382",
+    "goalOrder": 1,
+    "player": "Cocu",
+    "minute": "8",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "21382",
+    "goalOrder": 2,
+    "player": "Rivaldo",
+    "minute": "57",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "21382",
+    "goalOrder": 3,
+    "player": "Milošević",
+    "minute": "66",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "21382",
+    "goalOrder": 4,
+    "player": "Rivaldo",
+    "minute": "87",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "21579",
+    "goalOrder": 1,
+    "player": "Milošević",
+    "minute": "6",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "21579",
+    "goalOrder": 2,
+    "player": "Milošević",
+    "minute": "76",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "21604",
+    "goalOrder": 1,
+    "player": "Figo",
+    "minute": "75",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "21604",
+    "goalOrder": 2,
+    "player": "Dani",
+    "minute": "77",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22109",
+    "goalOrder": 1,
+    "player": "Lanna",
+    "minute": "42",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22109",
+    "goalOrder": 2,
+    "player": "Jamelli",
+    "minute": "50",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22109",
+    "goalOrder": 3,
+    "player": "José Ignacio",
+    "minute": "57",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22109",
+    "goalOrder": 4,
+    "player": "Gerard",
+    "minute": "89",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22290",
+    "goalOrder": 1,
+    "player": "Esnáider",
+    "minute": "8",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22290",
+    "goalOrder": 2,
+    "player": "Jamelli",
+    "minute": "44",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22290",
+    "goalOrder": 3,
+    "player": "Overmars",
+    "minute": "52",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22290",
+    "goalOrder": 4,
+    "player": "José Ignacio",
+    "minute": "74",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22290",
+    "goalOrder": 5,
+    "player": "Kluivert",
+    "minute": "77",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22290",
+    "goalOrder": 6,
+    "player": "Esnáider",
+    "minute": "79",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22290",
+    "goalOrder": 7,
+    "player": "Kluivert",
+    "minute": "80",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22290",
+    "goalOrder": 8,
+    "player": "Rivaldo",
+    "minute": "92",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22585",
+    "goalOrder": 1,
+    "player": "Kluivert",
+    "minute": "45",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22585",
+    "goalOrder": 2,
+    "player": "Saviola",
+    "minute": "55",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22779",
+    "goalOrder": 1,
+    "player": "Aragón",
+    "minute": "8",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "22779",
+    "goalOrder": 2,
+    "player": "Saviola",
+    "minute": "43",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23384",
+    "goalOrder": 1,
+    "player": "Saviola",
+    "minute": "24",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23384",
+    "goalOrder": 2,
+    "player": "Ronaldinho",
+    "minute": "45",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23384",
+    "goalOrder": 3,
+    "player": "Xavi",
+    "minute": "65",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23579",
+    "goalOrder": 1,
+    "player": "Saviola",
+    "minute": "9",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23579",
+    "goalOrder": 2,
+    "player": "Cani",
+    "minute": "41",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23579",
+    "goalOrder": 3,
+    "player": "Soriano",
+    "minute": "59",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23639",
+    "goalOrder": 1,
+    "player": "Villa",
+    "minute": "14",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23639",
+    "goalOrder": 2,
+    "player": "Eto'o",
+    "minute": "26",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23639",
+    "goalOrder": 3,
+    "player": "Eto'o",
+    "minute": "46",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23639",
+    "goalOrder": 4,
+    "player": "Xavi",
+    "minute": "66",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23639",
+    "goalOrder": 5,
+    "player": "Van Bronckhorst",
+    "minute": "78",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23821",
+    "goalOrder": 1,
+    "player": "Toledo",
+    "minute": "1",
+    "home": false,
+    "penalty": false,
+    "ownGoal": true
+  },
+  {
+    "matchId": "23821",
+    "goalOrder": 2,
+    "player": "Giuly",
+    "minute": "29",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23821",
+    "goalOrder": 3,
+    "player": "Eto'o",
+    "minute": "39",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23821",
+    "goalOrder": 4,
+    "player": "Galletti",
+    "minute": "62",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "23821",
+    "goalOrder": 5,
+    "player": "Márquez",
+    "minute": "71",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24050",
+    "goalOrder": 1,
+    "player": "Milito",
+    "minute": "47",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24050",
+    "goalOrder": 2,
+    "player": "Diego Milito",
+    "minute": "52",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24050",
+    "goalOrder": 3,
+    "player": "Ronaldinho",
+    "minute": "78",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24050",
+    "goalOrder": 4,
+    "player": "Eto'o",
+    "minute": "89",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24241",
+    "goalOrder": 1,
+    "player": "Ronaldinho",
+    "minute": "79",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24241",
+    "goalOrder": 2,
+    "player": "Larsson",
+    "minute": "81",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24492",
+    "goalOrder": 1,
+    "player": "Milito",
+    "minute": "16",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24492",
+    "goalOrder": 2,
+    "player": "Ronaldinho",
+    "minute": "30",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24492",
+    "goalOrder": 3,
+    "player": "Ronaldinho",
+    "minute": "85",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24492",
+    "goalOrder": 4,
+    "player": "Saviola",
+    "minute": "95",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24681",
+    "goalOrder": 1,
+    "player": "Diego Milito",
+    "minute": "56",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24842",
+    "goalOrder": 1,
+    "player": "Messi",
+    "minute": "4",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24842",
+    "goalOrder": 2,
+    "player": "Zapater",
+    "minute": "9",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24842",
+    "goalOrder": 3,
+    "player": "Messi",
+    "minute": "10",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24842",
+    "goalOrder": 4,
+    "player": "Iniesta",
+    "minute": "21",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "24842",
+    "goalOrder": 5,
+    "player": "Márquez",
+    "minute": "45",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25032",
+    "goalOrder": 1,
+    "player": "Henry",
+    "minute": "33",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25032",
+    "goalOrder": 2,
+    "player": "Oliveira",
+    "minute": "52",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25032",
+    "goalOrder": 3,
+    "player": "Ronaldinho",
+    "minute": "82",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25676",
+    "goalOrder": 1,
+    "player": "Keita",
+    "minute": "24",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25676",
+    "goalOrder": 2,
+    "player": "Ibrahimović",
+    "minute": "29",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25676",
+    "goalOrder": 3,
+    "player": "Keita",
+    "minute": "41",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25676",
+    "goalOrder": 4,
+    "player": "Ibrahimović",
+    "minute": "56",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25676",
+    "goalOrder": 5,
+    "player": "Jorge López",
+    "minute": "78",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25676",
+    "goalOrder": 6,
+    "player": "Messi",
+    "minute": "80",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25676",
+    "goalOrder": 7,
+    "player": "Keita",
+    "minute": "86",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25866",
+    "goalOrder": 1,
+    "player": "Messi",
+    "minute": "5",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25866",
+    "goalOrder": 2,
+    "player": "Messi",
+    "minute": "65",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25866",
+    "goalOrder": 3,
+    "player": "Messi",
+    "minute": "78",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25866",
+    "goalOrder": 4,
+    "player": "Adrián Colunga",
+    "minute": "85",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25866",
+    "goalOrder": 5,
+    "player": "Adrián Colunga",
+    "minute": "89",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "25866",
+    "goalOrder": 6,
+    "player": "Ibrahimović",
+    "minute": "91",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26071",
+    "goalOrder": 1,
+    "player": "Messi",
+    "minute": "42",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26071",
+    "goalOrder": 2,
+    "player": "Messi",
+    "minute": "66",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26261",
+    "goalOrder": 1,
+    "player": "Keita",
+    "minute": "42",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26410",
+    "goalOrder": 1,
+    "player": "Rexach",
+    "minute": "8",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26410",
+    "goalOrder": 2,
+    "player": "Oliveros",
+    "minute": "40",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26410",
+    "goalOrder": 3,
+    "player": "Rexach",
+    "minute": "41",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26410",
+    "goalOrder": 4,
+    "player": "Zabalza",
+    "minute": "42",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26410",
+    "goalOrder": 5,
+    "player": "Juan Carlos",
+    "minute": "43",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26410",
+    "goalOrder": 6,
+    "player": "Juan Carlos",
+    "minute": "64",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26410",
+    "goalOrder": 7,
+    "player": "Pepe Juan",
+    "minute": "87",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26535",
+    "goalOrder": 1,
+    "player": "Martín",
+    "minute": "26",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26535",
+    "goalOrder": 2,
+    "player": "Marcial",
+    "minute": "64",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26535",
+    "goalOrder": 3,
+    "player": "Pujol",
+    "minute": "84",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26761",
+    "goalOrder": 1,
+    "player": "Piqué",
+    "minute": "18",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26761",
+    "goalOrder": 2,
+    "player": "Messi",
+    "minute": "42",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26761",
+    "goalOrder": 3,
+    "player": "Puyol",
+    "minute": "53",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26761",
+    "goalOrder": 4,
+    "player": "Villa",
+    "minute": "74",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26953",
+    "goalOrder": 1,
+    "player": "Aranda",
+    "minute": "30",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26953",
+    "goalOrder": 2,
+    "player": "Puyol",
+    "minute": "36",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26953",
+    "goalOrder": 3,
+    "player": "Messi",
+    "minute": "38",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26953",
+    "goalOrder": 4,
+    "player": "Messi",
+    "minute": "84",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "26953",
+    "goalOrder": 5,
+    "player": "Pedro",
+    "minute": "89",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "27133",
+    "goalOrder": 1,
+    "player": "Messi",
+    "minute": "15",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "27133",
+    "goalOrder": 2,
+    "player": "Montañés",
+    "minute": "23",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "27133",
+    "goalOrder": 3,
+    "player": "Song",
+    "minute": "28",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "27133",
+    "goalOrder": 4,
+    "player": "Messi",
+    "minute": "60",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "27328",
+    "goalOrder": 1,
+    "player": "Thiago Alcántara",
+    "minute": "19",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "27328",
+    "goalOrder": 2,
+    "player": "Tello",
+    "minute": "38",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "27328",
+    "goalOrder": 3,
+    "player": "Tello",
+    "minute": "52",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3566",
+    "goalOrder": 1,
+    "player": "Kubala",
+    "minute": "17",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3566",
+    "goalOrder": 2,
+    "player": "Daví",
+    "minute": "18",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3566",
+    "goalOrder": 3,
+    "player": "Aldecoa",
+    "minute": "28",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3566",
+    "goalOrder": 4,
+    "player": "Manchón",
+    "minute": "29",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3566",
+    "goalOrder": 5,
+    "player": "César",
+    "minute": "73",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3691",
+    "goalOrder": 1,
+    "player": "Basora",
+    "minute": "18",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3691",
+    "goalOrder": 2,
+    "player": "Zubeldia",
+    "minute": "20",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3691",
+    "goalOrder": 3,
+    "player": "Vila",
+    "minute": "35",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3691",
+    "goalOrder": 4,
+    "player": "Riera",
+    "minute": "43",
+    "home": false,
+    "penalty": false,
+    "ownGoal": true
+  },
+  {
+    "matchId": "3691",
+    "goalOrder": 5,
+    "player": "Belló",
+    "minute": "76",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3691",
+    "goalOrder": 6,
+    "player": "Vila",
+    "minute": "88",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3855",
+    "goalOrder": 1,
+    "player": "Aldecoa",
+    "minute": "17",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3855",
+    "goalOrder": 2,
+    "player": "Sárosi",
+    "minute": "40",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3855",
+    "goalOrder": 3,
+    "player": "Basora",
+    "minute": "59",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3855",
+    "goalOrder": 4,
+    "player": "César",
+    "minute": "62",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3855",
+    "goalOrder": 5,
+    "player": "César",
+    "minute": "65",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3855",
+    "goalOrder": 6,
+    "player": "César",
+    "minute": "83",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3970",
+    "goalOrder": 1,
+    "player": "Moreno",
+    "minute": "3",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3970",
+    "goalOrder": 2,
+    "player": "Moreno",
+    "minute": "5",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3970",
+    "goalOrder": 3,
+    "player": "Manchón",
+    "minute": "21",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3970",
+    "goalOrder": 4,
+    "player": "Basora",
+    "minute": "36",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3970",
+    "goalOrder": 5,
+    "player": "Manchón",
+    "minute": "57",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3970",
+    "goalOrder": 6,
+    "player": "Kubala",
+    "minute": "68",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3970",
+    "goalOrder": 7,
+    "player": "Moreno",
+    "minute": "81",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "3970",
+    "goalOrder": 8,
+    "player": "César",
+    "minute": "86",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "470135",
+    "goalOrder": 1,
+    "player": "Canario",
+    "minute": "40",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "470136",
+    "goalOrder": 1,
+    "player": "Pujol",
+    "minute": "3",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "470136",
+    "goalOrder": 2,
+    "player": "Marcelino",
+    "minute": "24",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "470136",
+    "goalOrder": 3,
+    "player": "Zaballa",
+    "minute": "70",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "470136",
+    "goalOrder": 4,
+    "player": "Pujol",
+    "minute": "85",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "470136",
+    "goalOrder": 5,
+    "player": "Marcelino",
+    "minute": "87",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "470136",
+    "goalOrder": 6,
+    "player": "Pujol",
+    "minute": "120",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "490080",
+    "goalOrder": 1,
+    "player": "Stoichkov",
+    "minute": "45",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "490080",
+    "goalOrder": 2,
+    "player": "Amor",
+    "minute": "64",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "490081",
+    "goalOrder": 1,
+    "player": "Belsué",
+    "minute": "10",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "490081",
+    "goalOrder": 2,
+    "player": "Begiristain",
+    "minute": "13",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "490081",
+    "goalOrder": 3,
+    "player": "Esnáider",
+    "minute": "32",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "490081",
+    "goalOrder": 4,
+    "player": "Higuera",
+    "minute": "33",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "490081",
+    "goalOrder": 5,
+    "player": "Stoichkov",
+    "minute": "50",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "490081",
+    "goalOrder": 6,
+    "player": "Stoichkov",
+    "minute": "69",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "490081",
+    "goalOrder": 7,
+    "player": "Higuera",
+    "minute": "77",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "490081",
+    "goalOrder": 8,
+    "player": "Begiristain",
+    "minute": "87",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "490081",
+    "goalOrder": 9,
+    "player": "Higuera",
+    "minute": "89",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500851",
+    "goalOrder": 1,
+    "player": "Diogo",
+    "minute": "77",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500855",
+    "goalOrder": 1,
+    "player": "Xavi",
+    "minute": "18",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500855",
+    "goalOrder": 2,
+    "player": "Iniesta",
+    "minute": "25",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500855",
+    "goalOrder": 3,
+    "player": "Piqué",
+    "minute": "79",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500971",
+    "goalOrder": 1,
+    "player": "Diego Milito",
+    "minute": "22",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500971",
+    "goalOrder": 2,
+    "player": "Ewerthon",
+    "minute": "24",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500971",
+    "goalOrder": 3,
+    "player": "Ewerthon",
+    "minute": "27",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500971",
+    "goalOrder": 4,
+    "player": "Larsson",
+    "minute": "37",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500971",
+    "goalOrder": 5,
+    "player": "Ronaldinho",
+    "minute": "61",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500971",
+    "goalOrder": 6,
+    "player": "Diego Milito",
+    "minute": "93",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500974",
+    "goalOrder": 1,
+    "player": "Messi",
+    "minute": "41",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500974",
+    "goalOrder": 2,
+    "player": "Óscar",
+    "minute": "65",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "500974",
+    "goalOrder": 3,
+    "player": "Larsson",
+    "minute": "92",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "501312",
+    "goalOrder": 1,
+    "player": "Villa",
+    "minute": "74",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "501317",
+    "goalOrder": 1,
+    "player": "Luis García",
+    "minute": "11",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "501317",
+    "goalOrder": 2,
+    "player": "Yordi",
+    "minute": "84",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "502156",
+    "goalOrder": 1,
+    "player": "Garitano",
+    "minute": "1",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "502156",
+    "goalOrder": 2,
+    "player": "Rivaldo",
+    "minute": "3",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "502156",
+    "goalOrder": 3,
+    "player": "Rivaldo",
+    "minute": "6",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "502156",
+    "goalOrder": 4,
+    "player": "Giovanni",
+    "minute": "11",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "502156",
+    "goalOrder": 5,
+    "player": "Luis Enrique",
+    "minute": "20",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "502156",
+    "goalOrder": 6,
+    "player": "Garitano",
+    "minute": "40",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "502156",
+    "goalOrder": 7,
+    "player": "Rivaldo",
+    "minute": "47",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503020",
+    "goalOrder": 1,
+    "player": "Manolín",
+    "minute": "24",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503020",
+    "goalOrder": 2,
+    "player": "Murillo",
+    "minute": "40",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503020",
+    "goalOrder": 3,
+    "player": "Luis Suárez",
+    "minute": "46",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503020",
+    "goalOrder": 4,
+    "player": "Luis Suárez",
+    "minute": "59",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503020",
+    "goalOrder": 5,
+    "player": "Luis Suárez",
+    "minute": "72",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503020",
+    "goalOrder": 6,
+    "player": "Kubala",
+    "minute": "73",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503020",
+    "goalOrder": 7,
+    "player": "Lara",
+    "minute": "84",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503028",
+    "goalOrder": 1,
+    "player": "Kubala",
+    "minute": "10",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503028",
+    "goalOrder": 2,
+    "player": "Kubala",
+    "minute": "34",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503028",
+    "goalOrder": 3,
+    "player": "Eulogio Martínez",
+    "minute": "43",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503028",
+    "goalOrder": 4,
+    "player": "Luis Suárez",
+    "minute": "46",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503028",
+    "goalOrder": 5,
+    "player": "Kubala",
+    "minute": "49",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503028",
+    "goalOrder": 6,
+    "player": "Tejada",
+    "minute": "52",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503028",
+    "goalOrder": 7,
+    "player": "Eulogio Martínez",
+    "minute": "65",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503028",
+    "goalOrder": 8,
+    "player": "Luis Suárez",
+    "minute": "73",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503560",
+    "goalOrder": 1,
+    "player": "Pereda",
+    "minute": "9",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503560",
+    "goalOrder": 2,
+    "player": "Kocsis",
+    "minute": "18",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503560",
+    "goalOrder": 3,
+    "player": "Zaldúa",
+    "minute": "59",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503560",
+    "goalOrder": 4,
+    "player": "Villa",
+    "minute": "61",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503655",
+    "goalOrder": 1,
+    "player": "Fusté",
+    "minute": "4",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503655",
+    "goalOrder": 2,
+    "player": "Pepín",
+    "minute": "32",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503655",
+    "goalOrder": 3,
+    "player": "Fusté",
+    "minute": "46",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503655",
+    "goalOrder": 4,
+    "player": "Kocsis",
+    "minute": "64",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503655",
+    "goalOrder": 5,
+    "player": "Duca",
+    "minute": "77",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503657",
+    "goalOrder": 1,
+    "player": "Isasi",
+    "minute": "16",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503657",
+    "goalOrder": 2,
+    "player": "Isasi",
+    "minute": "90",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503750",
+    "goalOrder": 1,
+    "player": "Canario",
+    "minute": "7",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503750",
+    "goalOrder": 2,
+    "player": "Seminario",
+    "minute": "20",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503750",
+    "goalOrder": 3,
+    "player": "Eladio",
+    "minute": "23",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503750",
+    "goalOrder": 4,
+    "player": "Violeta",
+    "minute": "35",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503750",
+    "goalOrder": 5,
+    "player": "Vergés",
+    "minute": "47",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503750",
+    "goalOrder": 6,
+    "player": "Marcelino",
+    "minute": "50",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503750",
+    "goalOrder": 7,
+    "player": "Fusté",
+    "minute": "53",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503750",
+    "goalOrder": 8,
+    "player": "Isasi",
+    "minute": "60",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503750",
+    "goalOrder": 9,
+    "player": "Santos",
+    "minute": "70",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503750",
+    "goalOrder": 10,
+    "player": "Villa",
+    "minute": "73",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503752",
+    "goalOrder": 1,
+    "player": "Marcelino",
+    "minute": "41",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503856",
+    "goalOrder": 1,
+    "player": "Marcelino",
+    "minute": "47",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503856",
+    "goalOrder": 2,
+    "player": "Rifé",
+    "minute": "69",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503856",
+    "goalOrder": 3,
+    "player": "Reija",
+    "minute": "77",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503856",
+    "goalOrder": 4,
+    "player": "Fusté",
+    "minute": "79",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "503858",
+    "goalOrder": 1,
+    "player": "Lapetra",
+    "minute": "57",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5087",
+    "goalOrder": 1,
+    "player": "Domingo",
+    "minute": "2",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5087",
+    "goalOrder": 2,
+    "player": "Wilson",
+    "minute": "34",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512017",
+    "goalOrder": 1,
+    "player": "Planas II",
+    "minute": "64",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512367",
+    "goalOrder": 1,
+    "player": "Mariano",
+    "minute": "22",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512367",
+    "goalOrder": 2,
+    "player": "Escolà",
+    "minute": "54",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512367",
+    "goalOrder": 3,
+    "player": "Valle",
+    "minute": "72",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512367",
+    "goalOrder": 4,
+    "player": "César",
+    "minute": "75",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512367",
+    "goalOrder": 5,
+    "player": "Escolà",
+    "minute": "79",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512367",
+    "goalOrder": 6,
+    "player": "Martín",
+    "minute": "83",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512380",
+    "goalOrder": 1,
+    "player": "César",
+    "minute": "2",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512380",
+    "goalOrder": 2,
+    "player": "César",
+    "minute": "51",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512380",
+    "goalOrder": 3,
+    "player": "Bravo",
+    "minute": "57",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512380",
+    "goalOrder": 4,
+    "player": "César",
+    "minute": "61",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "512380",
+    "goalOrder": 5,
+    "player": "César",
+    "minute": "83",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "515760",
+    "goalOrder": 1,
+    "player": "Rubén Sosa",
+    "minute": "34",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5202",
+    "goalOrder": 1,
+    "player": "Basora",
+    "minute": "22",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5202",
+    "goalOrder": 2,
+    "player": "Wilson",
+    "minute": "22",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5202",
+    "goalOrder": 3,
+    "player": "Basora",
+    "minute": "43",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5202",
+    "goalOrder": 4,
+    "player": "Wilson",
+    "minute": "54",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5202",
+    "goalOrder": 5,
+    "player": "Basora",
+    "minute": "59",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5202",
+    "goalOrder": 6,
+    "player": "Basora",
+    "minute": "86",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5403",
+    "goalOrder": 1,
+    "player": "Serer",
+    "minute": "17",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5403",
+    "goalOrder": 2,
+    "player": "Bosch",
+    "minute": "63",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5516",
+    "goalOrder": 1,
+    "player": "Evaristo",
+    "minute": "24",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5516",
+    "goalOrder": 2,
+    "player": "Evaristo",
+    "minute": "31",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5516",
+    "goalOrder": 3,
+    "player": "Sampedro",
+    "minute": "52",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5516",
+    "goalOrder": 4,
+    "player": "Murillo",
+    "minute": "60",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5516",
+    "goalOrder": 5,
+    "player": "Evaristo",
+    "minute": "78",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5516",
+    "goalOrder": 6,
+    "player": "Tejada",
+    "minute": "85",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5695",
+    "goalOrder": 1,
+    "player": "Murillo",
+    "minute": "31",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5695",
+    "goalOrder": 2,
+    "player": "Tejada",
+    "minute": "87",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5695",
+    "goalOrder": 3,
+    "player": "Rubio",
+    "minute": "88",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5809",
+    "goalOrder": 1,
+    "player": "Czibor",
+    "minute": "6",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5809",
+    "goalOrder": 2,
+    "player": "Kocsis",
+    "minute": "78",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "5809",
+    "goalOrder": 3,
+    "player": "Eulogio Martínez",
+    "minute": "81",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6019",
+    "goalOrder": 1,
+    "player": "Csabai",
+    "minute": "15",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6019",
+    "goalOrder": 2,
+    "player": "Villaverde",
+    "minute": "16",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6019",
+    "goalOrder": 3,
+    "player": "Murillo",
+    "minute": "32",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6019",
+    "goalOrder": 4,
+    "player": "Wilson",
+    "minute": "53",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6133",
+    "goalOrder": 1,
+    "player": "Gensana",
+    "minute": "25",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6133",
+    "goalOrder": 2,
+    "player": "Luis Suárez",
+    "minute": "52",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6133",
+    "goalOrder": 3,
+    "player": "Segarra",
+    "minute": "69",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6133",
+    "goalOrder": 4,
+    "player": "Eulogio Martínez",
+    "minute": "73",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6133",
+    "goalOrder": 5,
+    "player": "Evaristo",
+    "minute": "84",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6303",
+    "goalOrder": 1,
+    "player": "Luis Suárez",
+    "minute": "45",
+    "home": false,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6303",
+    "goalOrder": 2,
+    "player": "Murillo",
+    "minute": "84",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6417",
+    "goalOrder": 1,
+    "player": "Marcelino",
+    "minute": "2",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6542",
+    "goalOrder": 1,
+    "player": "Vicente",
+    "minute": "7",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6542",
+    "goalOrder": 2,
+    "player": "Marcelino",
+    "minute": "61",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6667",
+    "goalOrder": 1,
+    "player": "Villaverde",
+    "minute": "10",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6667",
+    "goalOrder": 2,
+    "player": "Pereda",
+    "minute": "53",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6667",
+    "goalOrder": 3,
+    "player": "Benítez",
+    "minute": "55",
+    "home": true,
+    "penalty": false,
+    "ownGoal": true
+  },
+  {
+    "matchId": "6667",
+    "goalOrder": 4,
+    "player": "Seminario",
+    "minute": "80",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6667",
+    "goalOrder": 5,
+    "player": "Murillo",
+    "minute": "84",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6895",
+    "goalOrder": 1,
+    "player": "Murillo",
+    "minute": "12",
+    "home": true,
+    "penalty": true,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6895",
+    "goalOrder": 2,
+    "player": "Villa",
+    "minute": "42",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "6895",
+    "goalOrder": 3,
+    "player": "Gracia",
+    "minute": "46",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7139",
+    "goalOrder": 1,
+    "player": "Murillo",
+    "minute": "69",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7139",
+    "goalOrder": 2,
+    "player": "Murillo",
+    "minute": "73",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7252",
+    "goalOrder": 1,
+    "player": "Villa",
+    "minute": "3",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7252",
+    "goalOrder": 2,
+    "player": "Vicente",
+    "minute": "35",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7252",
+    "goalOrder": 3,
+    "player": "Kocsis",
+    "minute": "54",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7252",
+    "goalOrder": 4,
+    "player": "Cayetano Ré",
+    "minute": "57",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7252",
+    "goalOrder": 5,
+    "player": "Canario",
+    "minute": "71",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7252",
+    "goalOrder": 6,
+    "player": "Isasi",
+    "minute": "77",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7506",
+    "goalOrder": 1,
+    "player": "Seminario",
+    "minute": "65",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7506",
+    "goalOrder": 2,
+    "player": "Cayetano Ré",
+    "minute": "78",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7631",
+    "goalOrder": 1,
+    "player": "Marcelino",
+    "minute": "60",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7631",
+    "goalOrder": 2,
+    "player": "Endériz",
+    "minute": "89",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "7766",
+    "goalOrder": 1,
+    "player": "Canario",
+    "minute": "15",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8063",
+    "goalOrder": 1,
+    "player": "Zaballa",
+    "minute": "78",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8178",
+    "goalOrder": 1,
+    "player": "Fusté",
+    "minute": "22",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8178",
+    "goalOrder": 2,
+    "player": "Pereda",
+    "minute": "55",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8178",
+    "goalOrder": 3,
+    "player": "Reija",
+    "minute": "79",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8307",
+    "goalOrder": 1,
+    "player": "Rexach",
+    "minute": "10",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8307",
+    "goalOrder": 2,
+    "player": "Villa",
+    "minute": "21",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8307",
+    "goalOrder": 3,
+    "player": "Fusté",
+    "minute": "33",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8307",
+    "goalOrder": 4,
+    "player": "Canario",
+    "minute": "79",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8307",
+    "goalOrder": 5,
+    "player": "Canario",
+    "minute": "89",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8420",
+    "goalOrder": 1,
+    "player": "Zaldúa",
+    "minute": "9",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8420",
+    "goalOrder": 2,
+    "player": "Mendonça",
+    "minute": "11",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8420",
+    "goalOrder": 3,
+    "player": "Mendonça",
+    "minute": "23",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8420",
+    "goalOrder": 4,
+    "player": "Rifé",
+    "minute": "77",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8642",
+    "goalOrder": 1,
+    "player": "Mendonça",
+    "minute": "19",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8642",
+    "goalOrder": 2,
+    "player": "Zaldúa",
+    "minute": "33",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8642",
+    "goalOrder": 3,
+    "player": "Mendonça",
+    "minute": "68",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "8642",
+    "goalOrder": 4,
+    "player": "Rexach",
+    "minute": "80",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9003",
+    "goalOrder": 1,
+    "player": "Planas II",
+    "minute": "37",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9003",
+    "goalOrder": 2,
+    "player": "Santos",
+    "minute": "59",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9003",
+    "goalOrder": 3,
+    "player": "Zabalza",
+    "minute": "66",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9118",
+    "goalOrder": 1,
+    "player": "Rexach",
+    "minute": "18",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9118",
+    "goalOrder": 2,
+    "player": "Alfonseda",
+    "minute": "23",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9118",
+    "goalOrder": 3,
+    "player": "Quirós",
+    "minute": "28",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9118",
+    "goalOrder": 4,
+    "player": "Villa",
+    "minute": "37",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9118",
+    "goalOrder": 5,
+    "player": "Alfonseda",
+    "minute": "53",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9118",
+    "goalOrder": 6,
+    "player": "Eladio",
+    "minute": "73",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9752",
+    "goalOrder": 1,
+    "player": "De la Cruz",
+    "minute": "60",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9752",
+    "goalOrder": 2,
+    "player": "Rexach",
+    "minute": "64",
+    "home": false,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9899",
+    "goalOrder": 1,
+    "player": "Martí Filosia",
+    "minute": "59",
+    "home": true,
+    "penalty": false,
+    "ownGoal": false
+  },
+  {
+    "matchId": "9899",
+    "goalOrder": 2,
+    "player": "Martí Filosia",
+    "minute": "63",
+    "home": false,
+    "penalty": false,
+    "ownGoal": true
+  }
+]

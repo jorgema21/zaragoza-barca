@@ -1,0 +1,28 @@
+{
+  "clubs": [
+    {
+      "id": "39",
+      "name": "Real Zaragoza"
+    },
+    {
+      "id": "1",
+      "name": "FC Barcelona"
+    }
+  ],
+  "lastMeeting": {
+    "id": "27328",
+    "date": "2013-04-14",
+    "homeClubId": "39",
+    "awayClubId": "1",
+    "homeGoals": 0,
+    "awayGoals": 3
+  },
+  "nextMeeting": {
+    "date": "2026-12-15"
+  },
+  "elapsed": {
+    "days": 4993,
+    "months": 164,
+    "years": 13
+  }
+}
