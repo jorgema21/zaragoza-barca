@@ -401,7 +401,7 @@
   .illustration {
     aspect-ratio: 16/9;
     width: 100%;
-    background: color-mix(in srgb, var(--color-border) 28%, transparent);
+    background: transparent;
   }
   img {
     display: block;

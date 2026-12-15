@@ -304,7 +304,7 @@
   }
   .portrait {
     aspect-ratio: 16/9;
-    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    background: transparent;
   }
   img {
     width: 100%;
