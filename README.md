@@ -56,6 +56,8 @@ Additional sources and methodological notes are available within the interactive
 
 ## Credits
 
+**[Jorge Marzo](https://www.jorgema21.github.io.com)**
+
 An independent data journalism project combining reporting, statistical analysis, editorial design, illustration and web development.
 
 AI assisted with research, programming, editorial review and English translation.

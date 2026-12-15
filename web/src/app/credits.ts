@@ -1,2 +1,2 @@
-export const author = "Nombre y apellidos";
-export const portfolioUrl: string = "";
+export const author = "Jorge Marzo";
+export const portfolioUrl: string = "https://www.jorgema21.github.io.com";
